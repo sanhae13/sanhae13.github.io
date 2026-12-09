@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HD현대중공업 재무제표 심화 분석</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 조선 기업 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}
+.chip.bad::before{background:var(--risk)}
+#segments li{grid-template-columns:120px minmax(0,1fr) 64px 56px}
+#mix26 li{grid-template-columns:132px minmax(0,1fr) 40px}
+#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 150px;gap:8px}
+#costmix li{grid-template-columns:150px minmax(0,1fr) 64px 48px}
+@media (max-width:600px){#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 112px}#segments li,#costmix li{grid-template-columns:96px minmax(0,1fr) 56px 48px}#mix26 li{grid-template-columns:108px minmax(0,1fr) 32px}}
+
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+.sec.alt details.range{background:var(--card)}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">HD현대중공업 심화 분석</div>
+    <div class="links">
+      <a href="#check">대조</a><a href="#quality">이익의 질</a><a href="#nonop">영업 밖 이익</a><a href="#cost">원가·인력</a><a href="#cash">자금 흐름</a><a href="#fsrisk">리스크·기회</a><a href="#revise">수정 사항</a><a href="index.html">기본 분석</a><a href="../" target="_top">산업 기초</a>
+    </div>
+  </div>
+</nav>
+
+<header class="dhero">
+  <div class="in">
+    <span class="kick">기업 분석 02 · 조선 · 심화</span>
+    <h1><span class="logo" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFMAAABgCAYAAABhXE4DAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjAyYmZkN2JiLTk1ZTMtNDk3Ni1hZDY2LTZiZjFiNzU1MjM5NwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoWk9Qk+S4AOdTyE7NSBRrXAAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6MzY2ZGJhN2EtMDg1NS00OWU4LTk0MTItZmY0MTNlOGJkOWY2bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaO8/mq9wM5anN2dgdZrR6GIAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIPu9P2dD6MxHBX4AaUg8fYnBYLzws8KJHkT4fBiAzyOOpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2iWyhKH4XNvMim2NA5jQk7iAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggi1wNbxeW24lzQeBXbYYa1xEiymhWyIw2uoiWunQQJ4NkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTowMmJmZDdiYi05NWUzLTQ5NzYtYWQ2Ni02YmYxYjc1NTIzOTcvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo5NTdkYTViMC02ZWIyLTQ5OWEtYTM1Zi0zZWFmN2JiYTVlNzByY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg+70/Z0PozEcFfgBpSDx9icFgvPCzwokeRPh8GIDPI46iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIEZesFEHuRL+Itr+6oOF9pbnPHTKKUC30YaP76wJYvotomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYICX1vz6+zPsokvP2+csvTZrjDUQFnTr+mRwT+6eoiMujdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt=""></span>HD현대중공업 재무제표 심화 분석</h1>
+    <p class="sub">현금은 넉넉하지만 선수금과 함께 움직이고, 지분 구조는 모회사의 매물 부담으로 남는다</p>
+    <div class="meta-row"><span>KRX 329180</span><span>2026-11-28 작성</span><span>2026년은 3Q26 연결 잠정실적 기준 · 사업보고서·분기보고서 주석 일부 미확인</span></div>
+    <div class="ctas"><a class="btn alt" href="index.html">기본 분석으로</a><a class="btn alt" href="../" target="_top">조선 산업 기초</a></div>
+  </div>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">주가와 판단 · 2026-11-27 종가 기준</span></div>
+  <div class="in row judge c3" id="judge"></div>
+  <div class="in fgroup"><span class="gl">주가와 목표 주가 추이 · 2025년 12월 합병 출범 ~ 12개월 목표 기간</span></div>
+  <div class="in"><div class="panel pxp">
+    <div class="flow-scroll px" id="pxchart"></div>
+    <div class="pxlg"><span><i class="ln"></i>주가, 일별 종가</span><span><i class="ln dash"></i>5월 27일 이전은 보고서·기사 기준일 주가만 연결</span><span><i class="ln mid"></i>iM증권 목표가</span><span><i class="dot"></i>증권사 평균 목표가</span><span><i class="ln peri"></i>필자 12개월 목표와 경로 [추측]</span><span><i class="ln peri dot2"></i>시장 기대 반영 주가 경로</span><span><i class="band"></i>시장 기대 반영 주가의 조건에 따른 가능 범위</span><span><i class="dia"></i>실적 발표</span><span><i class="dia risk"></i>제도·사업 일정</span></div>
+    <p class="cap">주가는 5월 27일 이후 일별 종가(<a class="cite" href="#src-judal">주닭</a>)이고, 그 이전은 보고서와 기사에 적힌 기준일 주가다(<a class="cite" href="#src-im">iM증권</a>, <a class="cite" href="#src-mirae">미래에셋증권</a>, <a class="cite" href="#src-edaily">이데일리</a>, <a class="cite" href="#src-mdb">mydailybyte</a>). 1월 주가의 기준일은 1월 16일 전후로 추정한다 [확인 필요]. iM증권 목표가는 4월 1일 이전에 860,000원으로 올랐으나 상향일은 확인하지 못해 4월 1일부터 그렸다(<a class="cite" href="#src-edaily">이데일리</a>). 증권사 평균 목표가는 머니랜드 집계 10건에서 중복 1건을 뺀 9곳 평균이다(<a class="cite" href="#src-mland">머니랜드</a>, 필자 계산). 점선 경로는 실적 발표 때마다 목표가가 조금씩 반영된다고 가정한 필자의 그림이며 예측이 아니다. 2026년 4분기와 2027년 실적 발표일은 2026년 일정을 기준으로 한 [추정]이고, 4Q25 발표일(2월 9일 전후)도 [추정]이며 1Q26 발표일은 출처마다 4월 28일과 5월 7일로 갈린다 [확인 필요].</p>
+  </div></div>
+  <div class="in fgroup"><span class="gl">밸류에이션 · 2027E, 메리츠증권 11-06 (11-05 주가 271,000원 기준으로 현재가보다 약 8% 높을 때의 배수) · 막대는 동종 3사 범위, 세로선은 HD현대중공업</span></div>
+  <div class="in row val c3" id="val"></div>
+  <div class="in fgroup"><span class="gl">실적 · 연결 기준</span></div>
+  <div class="in row perf" id="kpis"></div>
+  <div class="in"><div class="note">출처: 주가(<a class="cite" href="#src-judal">주닭</a>), 밸류 배수(<a class="cite" href="#src-meritz">메리츠증권</a>), 실적(<a class="cite" href="#src-dtoday">디지털투데이</a>, <a class="cite" href="#src-newdaily">뉴데일리</a>), 수주잔고(<a class="cite" href="#src-hana">하나증권</a>), 목표가와 하향 폭(<a class="cite" href="#src-mland">머니랜드</a>, <a class="cite" href="#src-sedaily">서울경제</a>, <a class="cite" href="#src-meritz">메리츠증권</a>, <a class="cite" href="#src-samsung">삼성증권</a>). 동종 3사는 메리츠증권이 같은 표에 넣은 국내 상장 조선사 세 곳이다. 하단값은 모두 지주 할인이 반영된 모회사 HD한국조선해양 값이고, PER 상단 18.4배는 2027E ROE가 7.2%로 낮아진 회사의 값이어서 범위 판정은 참고용이다(<a class="cite" href="#src-meritz">메리츠증권</a>). 출처 간 차이: 전일비는 주닭 일별표 +4.17%, 위젯 +4.82%이고, 5월 고점은 765,000~768,000원(<a class="cite" href="#src-judal">주닭</a>, <a class="cite" href="#src-tsn">톱스타뉴스</a>), 후행 PER은 9.3~9.9배다(<a class="cite" href="#src-judal">주닭</a>, <a class="cite" href="#src-tsn">톱스타뉴스</a>). 2026년 실적에는 2025년 12월 합병한 옛 HD현대미포가 들어 있어 전년 대비 증감률이 부풀려져 있다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 등락률과 PBR은 필자 계산이며, 목표 주가와 시장 분위기는 필자의 판단이다.</div></div>
+</section>
+
+<section class="sec alt" id="summary">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>요약</h2></div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">맞는 것</span><span class="g">이익 회복은 현금으로도 확인된다. 2024년 영업현금흐름은 2.88조원으로 영업이익 7,052억원의 약 4배였고(<a class="cite" href="#src-sangsang">상상인증권</a>, 필자 계산), 9월 말 순현금은 5.07조원이다(<a class="cite" href="#src-newdaily">뉴데일리</a>).</span></li>
+      <li><span class="n">2</span><span class="t">다른 것</span><span class="g">2026년의 높은 성장률은 상당 부분 합병 효과다. 3분기 영업이익 증가율은 공시 기준 61.3%, 합산 기준 약 18.6%다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 3분기 순이익은 외환 손실로 영업이익의 39%에 그쳤다(<a class="cite" href="#src-dtoday">디지털투데이</a>, 필자 계산).</span></li>
+      <li><span class="n">3</span><span class="t">숫자에서만 보이는 것</span><span class="g">확인한 범위에서 넷마블-코웨이 같은 지분 이익 의존은 없다. 2024~25년 관계기업 손익은 사실상 0이다(<a class="cite" href="#src-sangsang">상상인증권</a>). 다만 2026년 지분법 손익과 HD Hyundai Asia Holdings의 성격은 확인하지 못했다 [확인 필요]. 눈여겨볼 구조는 모회사 쪽이다. HD한국조선해양이 HD현대중공업 주식을 교환 대상으로 교환사채를 두 차례 발행해(<a class="cite" href="#src-bizwatch">비즈워치</a>) 소액주주에게는 매물 부담이 된다.</span></li>
+    </ol>
+    <div class="prose">
+      <span class="tagline">2026-11-28 작성 · 작성 시점 기준</span>
+      <p>HD현대중공업의 이익은 장부와 현금이 같은 방향을 가리킨다. 영업현금흐름은 2023년 1,688억원에서 2024년 2.88조원, 2025년 약 3.5조원으로 늘었고(<a class="cite" href="#src-bull">Bullstory</a>, <a class="cite" href="#src-sangsang">상상인증권</a>), 선수금 성격의 계약부채는 6월 말 11.08조원으로 자본총계 10.22조원보다 크다(<a class="cite" href="#src-bong">bongstocks</a>). 고선가 수주가 몰린 2023~25년에 고객이 낸 계약금이 회사 금고에 먼저 들어온 결과다. 이 현금의 일부는 아직 배를 짓지 않은 대가다 [추정]. 계약자산·재고와 상계한 순운전자본은 확인하지 못해, 현금 중 고객 돈의 비중은 말할 수 없다 [확인 필요]. 발주가 줄고 매출 인식이 수주보다 빨라지면 운전자본이 거꾸로 빠져나갈 수 있다. 상상인증권은 1월에 2026년 운전자본 증감을 −2,131억원으로 추정했지만(<a class="cite" href="#src-sangsang">상상인증권</a>), 실제로는 순현금이 1분기 말 약 3.7조원에서 9월 말 5.07조원으로 늘어 아직 역회전 신호는 없다(<a class="cite" href="#src-mt">머니투데이</a>, <a class="cite" href="#src-newdaily">뉴데일리</a>).</p>
+      <p>영업 밖에서 회사를 떠받치는 자산은 없다. 보유 지분은 HD Hyundai Asia Holdings(40%)와 소규모 국내 자회사, 언론사 소수 지분 정도다(<a class="cite" href="#src-etf">ETF쇼핑</a>). 오히려 HD현대중공업이 그룹을 떠받친다. 최대주주 HD한국조선해양은 2025년 2월 6,000억원(교환가 346,705원), 2026년 3월 최대 20억 달러(교환가 540,000원)의 교환사채를 HD현대중공업 주식으로 발행했다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 현재 주가는 두 교환가보다 낮아 당장 매물 압력은 작지만, 주가가 오르면 위쪽에 물량이 대기한다. 7월에 결정한 분기배당 총 6,390억원 가운데 약 4,420억원이 HD한국조선해양 몫이다(<a class="cite" href="#src-bong">bongstocks</a>, 필자 계산). 이는 지분율대로 나뉜 배당이며 회사 현금이 따로 모회사로 빠져나가는 경로는 아니다. 특수관계자 거래 내역은 확인하지 못했다 [확인 필요].</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="check">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>기본 분석과 재무제표 대조</h2><p>기본 분석의 주장 하나마다 확인할 재무제표 항목을 정하고, 일치하는지 표시한다. 다르면 왜 다른지 적는다.</p></div>
+    <div class="prose">
+      <p>재무제표와 일치하는 주장은 이익과 재무 건전성이다. 2026년 1~3분기 영업이익 2조8,445억원, 순이익 1조9,502억원이 연결 잠정실적 공시로 확인되고(<a class="cite" href="#src-dtoday">디지털투데이</a>), 차입금 4,655억원에 순현금 5조720억원이다(<a class="cite" href="#src-newdaily">뉴데일리</a>). 엔진이 두 번째 이익 축이라는 주장도 부문 실적으로 확인된다. 3분기 엔진기계 영업이익 2,299억원은 전사의 25.6%다(<a class="cite" href="#src-newdaily">뉴데일리</a>, 필자 계산).</p>
+      <p>성장과 관련된 주장은 기준을 바로잡아야 한다. 2025년 실적에는 옛 HD현대미포의 12월 한 달분만 들어 있어(<a class="cite" href="#src-bizwatch">비즈워치</a>), 2026년 분기 증가율은 회사 발표 그대로 쓰면 크게 부풀려진다. 기본 분석은 합산 기준 증가율을 함께 적었다. 부채비율 173.5%도 그대로 읽으면 오해를 낳는다. 이자를 내는 차입금은 4,655억원으로 자본총계의 약 4.6%이고(<a class="cite" href="#src-newdaily">뉴데일리</a>, <a class="cite" href="#src-bong">bongstocks</a>, 필자 계산), 밸류라인의 차입금비율 7.55%와는 산식 기준이 다르다 [확인 필요]. 부채의 대부분은 계약부채다. 미국 사업은 아직 재무제표에 거의 나타나지 않는다. HD Hyundai USA는 2026년 5월 36.7억원으로 설립됐고(<a class="cite" href="#src-investor">The Investor</a>) 어느 법인의 종속회사인지는 확인하지 못했으며 [확인 필요], HD키위트 합작 법인의 지분율과 투자액은 공개되지 않았다(<a class="cite" href="#src-bdef">Breaking Defense</a>).</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>기본 분석의 주장</th><th>확인한 항목</th><th>결과</th><th>차이와 이유</th></tr></thead>
+      <tbody>
+        <tr><td>이익이 사상 최대 구간이다</td><td class="ph-cell">연결 영업이익, 순이익</td><td><span class="chip ok">일치</span></td><td class="ph-cell">1~3Q26 영업이익 28,445억원, 순이익 19,502억원. 다만 3Q 순이익 3,543억원은 영업이익의 39% (<a class="cite" href="#src-dtoday">디지털투데이</a>, 필자 계산)</td></tr>
+        <tr><td>엔진이 두 번째 이익 축이다</td><td class="ph-cell">부문별 매출·영업이익</td><td><span class="chip ok">일치</span></td><td class="ph-cell">3Q26 엔진기계 매출 9,511억원(16.5%), 영업이익 2,299억원(25.6%) (<a class="cite" href="#src-newdaily">뉴데일리</a>, 필자 계산)</td></tr>
+        <tr><td>2026년 성장률이 높다</td><td class="ph-cell">합병 전후 비교 기준</td><td><span class="chip part">부분</span></td><td class="ph-cell">3Q26 영업이익 +61.3%는 HD현대중공업 단독 2025년과 비교한 값. 합산 기준 약 +18.6% (<a class="cite" href="#src-bizwatch">비즈워치</a>)</td></tr>
+        <tr><td>재무구조가 탄탄하다</td><td class="ph-cell">차입금, 현금, 부채 구성</td><td><span class="chip ok">일치</span></td><td class="ph-cell">차입금 4,655억원, 순현금 50,720억원, 이자보상배율 41.2배. 부채비율 173.5%의 대부분은 계약부채 11.08조원 (<a class="cite" href="#src-newdaily">뉴데일리</a>, <a class="cite" href="#src-vline">밸류라인</a>, <a class="cite" href="#src-bong">bongstocks</a>)</td></tr>
+        <tr><td>미국 사업이 기회다</td><td class="ph-cell">종속·관계사, 투자액</td><td><span class="chip no">다름</span></td><td class="ph-cell">HD Hyundai USA 설립 자본 36.7억원. HD키위트 지분율·투자액 미공개. MRO 매출 규모 미공개 (<a class="cite" href="#src-investor">The Investor</a>, <a class="cite" href="#src-bdef">Breaking Defense</a>)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="quality">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>이익의 질</h2><p>조선사는 공사 진행률에 따라 매출을 인식하고, 대금은 계약 조건에 따라 따로 들어온다. 그래서 장부상 이익과 실제로 들어온 현금이 크게 다를 수 있다.</p></div>
+    <div class="prose">
+      <p>HD현대중공업은 이익보다 현금이 더 많이 들어온 쪽이다. 2024년 영업이익은 7,052억원이었지만 영업현금흐름은 2.88조원이었고, 운전자본에서만 2.11조원이 들어왔다(<a class="cite" href="#src-sangsang">상상인증권</a>). 계약금을 앞당겨 받는 수주가 늘면서 선수금이 매출 인식보다 빨리 쌓인 것이다. 2025년 영업현금흐름은 출처에 따라 약 3.5조원(<a class="cite" href="#src-bull">Bullstory</a>, OpenDART 기반)과 4.71조원(<a class="cite" href="#src-sk">SK증권</a>, 사업보고서 제출 전 추정)으로 갈린다. 필자는 공시 기반 수치를 우선하되 확정치는 사업보고서로 확인이 필요하다 [확인 필요]. 2026년 1~3분기 현금흐름표는 확보하지 못했다 [확인 필요].</p>
+      <p>이 구조의 약점은 방향이 바뀔 때 드러난다. 계약부채는 배를 지어 인도하면서 매출로 바뀌고 현금은 이미 들어와 있으므로, 신규 수주의 계약금이 줄면 영업이익보다 영업현금흐름이 먼저 약해진다 [추정]. 주당현금흐름은 2025년 9월 59,189원에서 2026년 9월 32,001원으로 낮아졌다(<a class="cite" href="#src-vline">밸류라인</a>). 다만 그사이 합병으로 주식수가 18% 늘었고 산식(분기·연간)이 공개되지 않아 비교에는 한계가 있다 [확인 필요]. 확인된 일회성 항목은 4Q25 초과 성과급, 4Q25 해양 변경계약 이익 471억원(<a class="cite" href="#src-kiwoom">키움증권</a>), 3Q26 해양 변경계약 이익 180억원과 임단협 비용 75% 선반영이다(<a class="cite" href="#src-newdaily">뉴데일리</a>).</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>영업이익과 영업활동현금흐름</h3><span class="dm">억원 · 2025 현금흐름은 공시 기반 근삿값, 출처 간 차이 있음</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>영업이익</span><span><i style="background:var(--peri)"></i>영업활동현금흐름</span></div>
+        <div class="chart" id="ocf"></div>
+        <p class="cap">2022년은 HD현대중공업 단독 기준 영업이익 −2,892억원, 영업현금흐름 712억원이다(<a class="cite" href="#src-bull">Bullstory</a>, <a class="cite" href="#src-sangsang">상상인증권</a>). 기본 분석의 매출 차트는 매출·이익률 출처를 확보하지 못해 2020~22년을 뺐다.</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>현금 전환 지표</h3><span class="dm">상상인증권, Bullstory, bongstocks, 밸류라인</span></div>
+        <ul class="adj" id="contract"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nonop">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>영업 밖 이익과 보유 지분</h2><p>본업 밖에서 들어오는 돈이 회사를 받쳐 주는지, 반대로 회사의 돈이 어디로 나가는지 본다. 넷마블이 코웨이 지분에서 나오는 이익으로 본업 부진을 버틴 것 같은 구조가 있는지가 질문이다.</p></div>
+    <div class="prose">
+      <p>영업 밖 손익을 흔드는 것은 환율 하나다. 2026년 1분기와 2분기에는 세전이익이 영업이익보다 각각 1,510억원, 1,165억원 많았지만, 3분기에는 영업외손익이 −4,243억원으로 돌아섰고 그중 외환 관련 손실이 4,006억원이었다(<a class="cite" href="#src-dtoday">디지털투데이</a>, <a class="cite" href="#src-newdaily">뉴데일리</a>). 모회사 HD한국조선해양도 3분기 외환 관련 손실 6,102억원을 냈다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 1분기에는 헤지 비율이 예상보다 높았다는 평가가 나왔다(<a class="cite" href="#src-mt">머니투데이</a>). 달러 수주분에 선물환을 걸면 환율 변동이 공사 진행 이익과 파생상품 평가 손익에 시차를 두고 반대로 나타난다 [추정]. 선물환 잔액과 만기 구조는 분기보고서 주석으로 확인해야 한다 [확인 필요]. 관계기업 손익은 2024년 −2억원, 2025년 추정 −21억원으로 무시할 만하다(<a class="cite" href="#src-sangsang">상상인증권</a>).</p>
+      <p>돈이 흐르는 방향은 모회사 쪽이다. HD한국조선해양의 지분율은 합병으로 74.2%에서 69.3%로 낮아졌고(<a class="cite" href="#src-bizwatch">비즈워치</a>), 2026년 6월 말 69.21%다(<a class="cite" href="#src-bong">bongstocks</a>). 1차 교환사채(2025년 2월, 6,000억원)는 1월까지 14차례 교환 청구가 들어와 남은 교환 대상이 894,134주다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 2차 교환사채(2026년 3월 공시, 최대 20억 달러, 5,613,704주)가 모두 교환되면 지분율은 약 63.9%까지 내려간다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 최종 발행액이 15.5억 달러라는 법률 자문사 자료도 있어 주식수와 지분율은 달라질 수 있다 [확인 필요]. 2차 교환사채 자금의 절반은 해외 조선소, SMR, MASGA 등 타법인 지분 취득에 쓴다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 그룹의 미국·해외 투자는 HD현대중공업 주식을 교환 대상으로 모회사 단에서 이뤄지는 셈이다. 교환사채는 모회사가 보유 주식으로 발행한 것이어서 HD현대중공업의 현금은 움직이지 않는다. 주가가 교환가 아래에 머물면 만기에 모회사가 현금으로 갚아야 해, 모회사가 배당이나 출자를 더 요구할 유인이 생긴다 [추측].</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>영업이익, 세전이익, 순이익, 2026년 분기</h3><span class="dm">억원 · 연결 잠정 · 디지털투데이</span></div>
+      <div class="legend"><span><i style="background:var(--bar)"></i>영업이익</span><span><i style="background:var(--bar-2)"></i>세전이익</span><span><i style="background:var(--peri)"></i>순이익</span></div>
+      <div class="chart" id="ni-bridge"></div>
+      <p class="cap">1분기 세전이익과 순이익은 1~3분기 누계에서 2·3분기를 빼서 구했다(필자 계산).</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>보유 지분·자금 흐름</th><th>지분율·규모</th><th>장부·조건</th><th>회사에 주는 것</th><th>성격</th></tr></thead>
+      <tbody>
+        <tr><td>HD Hyundai Asia Holdings</td><td>40%</td><td>총자산 1.9조원, 순손실 105억원</td><td class="ph-cell">성격(옛 미포의 해외 조선소 지주 여부)은 [확인 필요]</td><td><span class="chip mit">확인 필요</span></td></tr>
+        <tr><td>HD현대엔진 · HD현대이엔티 · HD현대엠엔에스</td><td>각 100%</td><td>순이익 36억 · 61억 · −30억원</td><td class="ph-cell">본업 보조(엔진·설계·물류)</td><td><span class="chip mit">본업 보조</span></td></tr>
+        <tr><td>한국경제신문 · 매일방송</td><td>3.25% · 1.03%</td><td class="ph-cell">[확인 필요]</td><td class="ph-cell">소규모 금융성 지분</td><td><span class="chip mit">작음</span></td></tr>
+        <tr><td>모회사 1차 교환사채</td><td>남은 894,134주</td><td>교환가 346,705원, 2030년까지</td><td class="ph-cell">주가가 교환가를 넘으면 매물</td><td><span class="chip risk">오버행</span></td></tr>
+        <tr><td>모회사 2차 교환사채</td><td>5,613,704주(5.35%)</td><td>교환가 540,000원, 2031년 만기</td><td class="ph-cell">전량 교환 시 모회사 지분 약 63.9%</td><td><span class="chip risk">오버행</span></td></tr>
+        <tr><td>분기배당(7-29 결정)</td><td>주당 6,090원</td><td>총 6,390억원</td><td class="ph-cell">지분율대로 약 69%인 4,420억원이 모회사 몫 (필자 계산)</td><td><span class="chip mit">지분율 배당</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">지분·실적은 2025년 사업보고서 기준(<a class="cite" href="#src-etf">ETF쇼핑</a>), 교환사채는 비즈워치, 배당은 bongstocks. 분기배당 총 6,390억원은 2026년 상반기 순이익 1조5,959억원의 40%와 맞고(<a class="cite" href="#src-dtoday">디지털투데이</a>, 필자 계산), 9월 말 자본총계와도 대략 맞아 상반기분 배당으로 본다 [추정].</p>
+  </div>
+</section>
+
+<section class="sec alt" id="cost">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>원가와 인력</h2><p>조선 원가는 재료비, 외주가공비, 인건비가 대부분이다. 사업보고서의 직원 현황과 노사 협상 결과로 인력 문제가 숫자에 어떻게 나타나는지 본다.</p></div>
+    <div class="prose">
+      <p>원가의 성격별 구성은 이번에 확인하지 못했다 [확인 필요]. 대신 인건비는 확인된다. 2025년 직원 18,880명(정규직 15,353명, 계약직 3,527명)의 총급여는 1.8조원, 1인 평균 급여는 9,470만원이다(<a class="cite" href="#src-etf">ETF쇼핑</a>). 미포 합병으로 직원은 1년 새 4,343명 늘었고, 인건비는 별도 매출의 10.2%로 2024년(9.8%)과 비슷하다(<a class="cite" href="#src-etf">ETF쇼핑</a>). 직영 인력 밖에는 약 270개 사내하청 업체의 2만3,900명이 있고(<a class="cite" href="#src-segye">세계일보</a>), 외국인 임직원은 2025년 1,752명으로 전체의 9.3%다(<a class="cite" href="#src-hsn">Hellenic Shipping News</a>). 1인당 별도 영업이익은 2024년 4,833만원에서 2025년 1.1억원으로 늘었다(<a class="cite" href="#src-etf">ETF쇼핑</a>).</p>
+      <p>인건비 리스크는 금액보다 반복성에 있다. 2026년 임단협은 9월 파업과 1차 잠정합의 부결을 거쳐 2차 잠정합의가 55.06% 찬성으로 가결됐다. 기본급은 12만원 올랐고, 노조는 일시금과 성과급을 합쳐 1인당 약 4,136만원으로 추산했다(<a class="cite" href="#src-khan">경향신문</a>). 노조는 영업이익의 30% 이상을 성과급으로 요구했다(<a class="cite" href="#src-ddaily">디지털데일리</a>). 회사는 3분기에 추가비용 가능액의 75%를 반영했고 나머지는 4분기에 반영한다(<a class="cite" href="#src-newdaily">뉴데일리</a>). 하청 쪽에서는 대법원이 구법 사건에서 원청의 교섭 의무를 부정했지만 노란봉투법 아래 판단은 새 기준을 따른다고 밝혔고(<a class="cite" href="#src-hankyung">한국경제</a>), 하청지회는 원청과 같은 성과금을 요구하고 있다(<a class="cite" href="#src-segye">세계일보</a>). 원청 성과급이 커질수록 하청 격차 문제도 함께 커지는 구조다 [추정].</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>인력 구성</h3><span class="dm">명 · 직영은 2025년 말 사업보고서, 사내하청은 2026년 5월 기사 · 집계 시점 다름</span></div>
+        <ul class="blist wide" id="costmix"></ul>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>인력 지표</h3><span class="dm">ETF쇼핑, 경향신문, Hellenic Shipping News</span></div>
+        <ul class="adj" id="people"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cash">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>자금 흐름과 조달</h2><p>번 돈과 빌린 돈이 어디로 가는지. 큰 투자가 영업 현금으로 감당되는지, 차입이나 증자에 기대는지 본다.</p></div>
+    <div class="prose">
+      <p>투자 자금은 대부분 회사 안에서 조달된다. 순차입금은 2023년 말 2.07조원(<a class="cite" href="#src-samsung">삼성증권</a>)에서 2026년 1분기 말 순현금 약 3.7조원(<a class="cite" href="#src-mt">머니투데이</a>), 9월 말 순현금 5.07조원으로 바뀌었다(<a class="cite" href="#src-newdaily">뉴데일리</a>). 2024년 말 수치는 출처 간 차이가 커서(삼성증권 순현금 2,380억원, 상상인증권 순차입 약 1.07조원) 차트에서 뺐다 [확인 필요]. 9월에는 가스터빈·엔진 공장 8,336억원과 SMR 기자재 공장 2,386억원 투자를 결정했는데(<a class="cite" href="#src-bong">bongstocks</a>), 순현금의 약 21%로 자체 조달할 수 있다(필자 계산). 차입금비율은 7.55%, 이자보상배율은 41.2배다(<a class="cite" href="#src-vline">밸류라인</a>).</p>
+      <p>배당은 별도 순이익의 30% 이상이 정책이고, 2025년 배당성향은 40%였다(<a class="cite" href="#src-bong">bongstocks</a>) [확인 필요]. 목표 주가 산정에서 12개월 이익의 40%를 배당으로 빼고 선행 BPS를 계산한 근거다. 해외 조선소와 미국 투자는 주로 모회사가 교환사채 자금으로 진행한다(<a class="cite" href="#src-bizwatch">비즈워치</a>). HD현대중공업 단독으로 미국 합작 조선소에 얼마를 낼지는 정해지지 않았다 [확인 필요]. 유동비율은 101.5%로 높지 않은데(<a class="cite" href="#src-vline">밸류라인</a>), 이는 계약부채가 유동부채에 잡히기 때문이다 [추정]. 신용등급과 선수금환급보증(RG) 한도는 확인하지 못했다 [확인 필요].</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>순현금, 시점별</h3><span class="dm">억원 · 음수는 순차입 · 삼성증권, 머니투데이, 뉴데일리</span></div>
+        <div class="chart" id="cf3"></div>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>재무 지표</h3><span class="dm">밸류라인, bongstocks, 뉴데일리</span></div>
+        <ul class="adj" id="debt"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="fsrisk">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>재무제표에서 나온 리스크와 기회</h2><p>재무제표에서 드러나는 리스크와 기회를 모은다. 외환은 기본 분석의 R4와 겹치지만 주석 확인이 필요한 항목이라 다시 적었다. 리스크를 줄여 주는 완화 요소도 따로 표시한다.</p></div>
+    <div class="prose">
+      <p>가장 큰 재무 리스크는 선수금의 역회전이다. 계약부채 11.08조원(6월 말, <a class="cite" href="#src-bong">bongstocks</a>)은 앞으로 배를 지어 갚아야 하는 의무다. 2027년 발주가 Clarksons 등의 전망대로 약 30% 줄면(<a class="cite" href="#src-herald">헤럴드경제</a>) 새 계약금 유입이 인도에 따른 소진보다 작아지고, 영업이익이 유지돼도 순현금은 줄 수 있다 [추정]. 회사는 감소 뒤에도 평년을 크게 웃돈다고 설명했고(<a class="cite" href="#src-herald">헤럴드경제</a>), 9월까지는 순현금이 늘었다(<a class="cite" href="#src-newdaily">뉴데일리</a>). 그다음은 환율이다. 3분기처럼 원화가 움직이면 분기 순이익이 절반 이하로 줄 수 있다(<a class="cite" href="#src-newdaily">뉴데일리</a>).</p>
+      <p>완화 요소도 여럿이다. 차입금이 4,655억원뿐이고(<a class="cite" href="#src-newdaily">뉴데일리</a>), 엔진·SMR 공장 투자를 자체 현금으로 감당할 수 있으며, 확인한 범위에서 지분 이익에 기대는 구조가 없다. 기본 분석의 목표 주가에는 이 장점을 별도 가산 요소로 넣지 않았다. 순현금은 이미 BPS에 들어 있어 이중 반영이 되기 때문이다. 교환사채 오버행도 교환가가 현재 주가보다 높아 조정 요소에서 뺐다.</p>
+    </div>
+    <div class="cards">
+      <div class="rcard"><span class="chip risk">리스크</span><h3>선수금 역회전</h3><p>계약부채 11.08조원(6월 말)이 자본총계보다 크다. 발주 감소기에는 영업현금흐름이 영업이익보다 먼저 약해진다 [추정]. 9월까지는 순현금 증가</p><span class="src">bongstocks, 상상인증권</span></div>
+      <div class="rcard"><span class="chip risk">리스크</span><h3>외환 손익 변동</h3><p>3Q26 외환 관련 손실 4,006억원. 선물환 잔액·만기는 주석 확인 필요 [확인 필요]</p><span class="src">뉴데일리, 머니투데이</span></div>
+      <div class="rcard"><span class="chip risk">리스크</span><h3>모회사 교환사채 오버행</h3><p>교환사채 2건, 교환가 346,705원·540,000원. 주가 회복 구간마다 매물이 대기하고, 교환가 아래면 모회사의 현금 상환 부담이 커진다</p><span class="src">비즈워치</span></div>
+      <div class="rcard"><span class="chip opp">기회</span><h3>자력 투자 여력</h3><p>순현금 5.07조원으로 엔진 8,336억원·SMR 2,386억원 공장을 차입 없이 짓는다</p><span class="src">뉴데일리, bongstocks</span></div>
+      <div class="rcard"><span class="chip mit">완화 요소</span><h3>낮은 이자 부담</h3><p>차입금비율 7.55%, 이자보상배율 41.2배</p><span class="src">밸류라인</span></div>
+      <div class="rcard"><span class="chip mit">완화 요소</span><h3>확인한 범위에서 지분 의존 없음</h3><p>2024~25년 관계기업 손익은 사실상 0. 2026년 지분법 손익과 HD Hyundai Asia Holdings는 [확인 필요]</p><span class="src">상상인증권, ETF쇼핑</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="revise">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>기본 분석에서 고칠 점</h2></div>
+    <div class="prose">
+      <p>재무제표 검토 후 기본 분석에 반영한 점은 세 가지다. 2026년 증가율은 합산 기준(3분기 영업이익 약 +18.6%)을 함께 적었고, 부채비율 173.5%를 '대부분 선수금'으로 풀어 썼으며, 목표 주가의 선행 BPS 계산에서 배당 40%를 뺐다. 순현금과 교환사채는 조정 요소에 넣지 않았다. 앞의 것은 BPS와 이중 반영이 되고, 뒤의 것은 교환가가 현재 주가보다 높아 12개월 안의 영향이 작다고 봤다. 선수금 역회전은 기본 분석의 R3(발주 감소)에 포함해 별도 조정을 두지 않았다. 기본 분석의 밸류 카드에서는 P/B가 동종사보다 높은 이유로 순현금을 들지 않도록 고쳤다.</p>
+      <p>이익 회복과 엔진에 대한 판단은 유지했다. 남은 의문은 현금의 지속성이다. 선수금이 쌓이며 생긴 현금이 발주 감소기에 얼마나 빨리 줄어드는지는 2026년 사업보고서의 현금흐름표와 2027년 상반기 수주가 판가름할 것이다.</p>
+    </div>
+    <div class="cta">
+      <div><span class="k">기본 분석</span><h3>목표 주가 산정으로 돌아가기</h3><p>조정 요소와 다른 방식 비교를 다시 확인한다</p></div>
+      <a class="btn line" href="index.html#target">목표 주가 산정 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="src">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>출처와 남은 공백</h2></div>
+    <div class="prose"><p>확인하지 못한 항목: 계약자산·재고를 상계한 순운전자본, 특수관계자 거래, 2026년 지분법 손익, 원가의 성격별 구성, 2026년 1~3분기 현금흐름표, 2025년 영업현금흐름 확정치, 선물환 잔액, 합병 회계처리, 충당부채(공사손실·하자보수), 신용등급과 RG 한도, 9월 말 선종별 수주잔고. DART 분기보고서 주석으로 확인해야 한다.</p></div>
+    <div class="ph"><span class="lab">주요 출처 · 확인하지 못한 내용은 [확인 필요], 필자의 추론은 [추측]·[추정]</span><ul class="srcs">
+      <li id="src-judal"><b>주닭</b>: <a href="https://www.judal.co.kr/stock/code/329180/quote">HD현대중공업 일별 시세 (2026-05-27~11-27)</a></li>
+      <li id="src-im"><b>iM증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/company-report/_02071428-329180.pdf">2026 조선업 전망, 합병·목표가 이력 (2025-12)</a></li>
+      <li id="src-mirae"><b>미래에셋증권</b>: <a href="https://securities.miraeasset.com/bbs/download/2141786.pdf?attachmentId=2141786">HD현대중공업 리포트 (01-19)</a></li>
+      <li id="src-edaily"><b>이데일리</b>: <a href="https://v.daum.net/v/0pcxsdpXE0?f=p">HD한국조선해양 EB 발행, 교환가 (04-01)</a></li>
+      <li id="src-mdb"><b>mydailybyte</b>: <a href="https://www.mydailybyte.com/littlebit/plus/weekly-report-329180-2026-05-25">5월 주간 시세 (05-25)</a></li>
+      <li id="src-mland"><b>머니랜드</b>: <a href="https://moneyland.co.kr/stock/329180.html">증권사 목표가 집계 (11-28 조회)</a></li>
+      <li id="src-meritz"><b>메리츠증권</b>: <a href="https://home.imeritz.com/include/resource/research/WorkFlow/20261104152618505K_02.pdf">조선 2027 Outlook (11-06)</a></li>
+      <li id="src-dtoday"><b>디지털투데이</b>: <a href="https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=708241">9월 누계 수주 공시 (10-19)</a>, <a href="https://www.digitaltoday.co.kr/disclosure/articleView.html?idxno=710594">3Q26 연결 잠정실적 공시 (10-28)</a></li>
+      <li id="src-newdaily"><b>뉴데일리</b>: <a href="https://biz.newdaily.co.kr/site/data/html/2026/10/28/2026102800302.html">3Q26 실적·순현금·일회성 요인 (10-28)</a>, <a href="https://biz.newdaily.co.kr/site/data/html/2026/04/08/2026040800080.html">후판 인상과 원가 부담 (04-08)</a></li>
+      <li id="src-hana"><b>하나증권</b>: <a href="https://file.hanaw.com/download/research/FileServer/WEB/industry/enterprise/2026/05/07/HD_HHI_260508_1Q26Re.pdf">1Q26 Earnings Review, 수주잔고 (05-08)</a></li>
+      <li id="src-sedaily"><b>서울경제</b>: <a href="https://www.sedaily.com/article/20107511">3Q26 뒤 목표가 하향 (10-29)</a></li>
+      <li id="src-samsung"><b>삼성증권</b>: <a href="https://www.samsungpop.com/common.do?cmd=down&contentType=application/pdf&inlineYn=Y&saveKey=research.pdf&fileName=2010/2026020913583912K_02_02.pdf">4Q25 리포트 (02-09)</a></li>
+      <li id="src-tsn"><b>톱스타뉴스</b>: <a href="https://www.topstarnews.net/news/articleView.html?idxno=16279691">주가·PER·PBR·BPS (11-18)</a></li>
+      <li id="src-bizwatch"><b>비즈워치</b>: <a href="https://news.bizwatch.co.kr/article/market/2025/08/28/0006">합병비율·지분율 (2025-08-28)</a>, <a href="https://news.bizwatch.co.kr/article/industry/2026/10/28/0031">3Q26 합산 기준 증가율, 그룹 외환손실 (10-28)</a>, <a href="https://news.bizwatch.co.kr/article/industry/2026/01/23/0030">1차 EB 교환 현황 (01-23)</a>, <a href="https://news.bizwatch.co.kr/article/industry/2026/03/31/0045">2차 EB 용도 (04-01)</a></li>
+      <li id="src-sangsang"><b>상상인증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/company-report/CM0079_4263_1.pdf">HD현대중공업 리포트, 현금흐름·영업외 (01-19)</a></li>
+      <li id="src-bull"><b>Bullstory</b>: <a href="https://bullstory.io/stocks/329180/financials">OpenDART 현금흐름</a></li>
+      <li id="src-bong"><b>bongstocks</b>: <a href="https://bongstocks.com/s/329180">9월 말 재무상태·계약부채·배당</a></li>
+      <li id="src-mt"><b>머니투데이</b>: <a href="https://www.mt.co.kr/article/2026050808381416863">1Q26 실적, 순현금 3.7조, 삼성증권 목표가 (05-08)</a></li>
+      <li id="src-etf"><b>ETF쇼핑</b>: <a href="https://etfshopping.com/stock/329180/company">직원 현황·종속회사·주주 (03-30 갱신)</a></li>
+      <li id="src-investor"><b>The Investor</b>: <a href="https://m.theinvestor.co.kr/article/10856497">미국 조선소 인수 검토, 8-13 대통령 각서 (08-30)</a></li>
+      <li id="src-bdef"><b>Breaking Defense</b>: <a href="https://breakingdefense.com/2026/10/hd-hyundai-kiewit-unveil-plans-for-new-us-shipyard/">HD키위트 미국 조선소 (10-23)</a></li>
+      <li id="src-vline"><b>밸류라인</b>: <a href="https://www.valueline.co.kr/finance/investment/329180">발행주식수·분기 재무비율</a></li>
+      <li id="src-sk"><b>SK증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/company-report/20260113194320351_0_ko.pdf">HD현대중공업 리포트, 2025 추정 현금흐름 (01-14)</a></li>
+      <li id="src-kiwoom"><b>키움증권</b>: <a href="https://bbn.kiwoom.com/rfCR11922">4Q25 Review (02-11)</a>, <a href="https://bbn.kiwoom.com/rfCR12079">1Q26 Review (05-08)</a></li>
+      <li id="src-segye"><b>세계일보</b>: <a href="https://www.segye.com/newsView/20260513509760">사내하청 규모·하청지회 요구 (05-13)</a></li>
+      <li id="src-hsn"><b>Hellenic Shipping News</b>: <a href="https://www.hellenicshippingnews.com/?p=1141189">외국인 인력, 지속가능경영보고서 (07-17)</a></li>
+      <li id="src-khan"><b>경향신문</b>: <a href="https://khan.co.kr/article/202610271807001">2026 임단협 가결 (10-27)</a></li>
+      <li id="src-ddaily"><b>디지털데일리</b>: <a href="https://www.ddaily.co.kr/page/view/2026111615532526772">그룹 수주 선종 구성 (11-16)</a>, <a href="https://www.ddaily.co.kr/page/view/2026090215081337057">임단협 파업 일정과 요구 (09-02)</a>, <a href="https://www.ddaily.co.kr/page/view/2026051816402032788">KDDX 가처분 경과 (05-18)</a>, <a href="https://www.ddaily.co.kr/page/view/2025120117264878480">통합 법인 방산 계획 (2025-12-01)</a></li>
+      <li id="src-hankyung"><b>한국경제</b>: <a href="https://www.hankyung.com/article/202605269237i">대법원 하청 교섭 판결 (05-26)</a></li>
+      <li id="src-herald"><b>헤럴드경제</b>: <a href="https://biz.heraldcorp.com/article/10917904">3Q26 컨퍼런스콜, 2027 발주 전망 (10-28)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 기업 분석 02 심화 · 2026-11-28 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* figures */
+const kpis=[
+ {k:'수주잔고, 2026년 1분기 말 추정',v:'$56.2',u:'bn',d:'인도 기준 · 매출 기준은 41.2 (<a class="cite" href="#src-hana">하나증권</a>)'},
+ {k:'매출, 2026년 1~3분기',v:'18.00',u:'조원',d:'2025년 연간 17.58조원의 102%'},
+ {k:'영업이익률, 2026년 1~3분기',v:'15.8',u:'%',d:'+4.2%p vs 2025년 11.6%'},
+ {k:'순현금, 2026년 9월 말',v:'5.07',u:'조원',d:'부채비율 173.5%는 대부분 선수금(계약부채)'}];
+$('judge').innerHTML=`
+ <div class="fig"><span class="k">현재 주가</span><span class="v">250,000<small>원</small></span><span class="d"><span class="up">+4.2%</span> vs 11-26 종가 · 5월 고점 대비 −67%</span></div>
+ <div class="fig tgt2"><div class="pair"><div><span class="k">12개월 목표 주가 · 2027년 실적 기반</span><span class="v">349,877<small>원</small></span><span class="d"><span class="up">+40.0%</span> vs 현재 주가 (필자 추정)</span></div><div><span class="k">시장 기대 반영 주가 · 2028년 실적 기대 포함</span><span class="v">462,404<small>원</small></span><span class="d"><span class="up">+85.0%</span> · 증권사 평균 약 567,600원</span></div></div><details class="rv"><summary>조건에 따른 가능 범위<span class="rg"><b>12개월</b>294,497~358,176원</span><span class="rg"><b>시장 기대</b>338,882~480,899원</span></summary><ul><li class="hd"><span>조건</span><span>12개월 목표</span><span>시장 기대 반영</span></li><li><span>최저 · 잔여이익모형<small>ROE 26→24→20→17→14%, COE 8.5%, g 3%</small></span><span>294,497원</span><span>338,882원</span></li><li><span>최고 · P/B 3.25배<small>ROE 22%, COE 8.5%, g 2.5%, 조정 0%</small></span><span>358,176원</span><span>480,899원</span></li><li><span>필자 · P/B 3.125배<small>지속 ROE 18%, COE 7.8%, g 3%, 조정 0%</small></span><span>349,877원</span><span>462,404원</span></li></ul><p>필자와 검토자 4명(사실·출처, 요청·규칙, 반박 Opus, 반박 Sonnet)의 산식 조합으로 계산한 값 중 최저와 최고다. 목표가를 따로 낸 검토자는 반박 검토자 2명이다. 시장 기대 반영 값은 같은 산식에서 BPS만 본문과 같은 2028년 말 147,969원(메리츠증권 ROE 경로)으로 옮겨 다시 계산했다(필자 계산). 잔여이익모형은 2029년 이후 ROE가 20%, 17%, 14%로 내려가는 경로를 그대로 둬서 상승 폭이 작다. 차트의 띠는 시장 기대 반영 범위다.</p></details><a class="more" href="index.html#target">산정 방식과 범위 보기</a></div>
+ <div class="fig"><span class="k">시장 분위기, 필자 판단</span><div class="senti" role="img" aria-label="약세"><span class="bull">강세</span><span class="neu">중립</span><span class="on bear">약세</span></div><span class="d">3분기 실적 뒤 증권사 목표가 0~38% 하향(<a class="cite" href="#src-sedaily">서울경제</a>, <a class="cite" href="#src-meritz">메리츠증권</a>, <a class="cite" href="#src-samsung">삼성증권</a>). 종가는 20·60·120일 평균 아래(<a class="cite" href="#src-judal">주닭</a>, 필자 계산)</span></div>`;
+const vals=[
+ {k:'PER',u:'배',v:7.4,lo:4.8,hi:18.4,min:0,max:20,d:'2026E 11.0배 · 현재 후행 약 9.3~9.9배 (<a class="cite" href="#src-judal">주닭</a>, <a class="cite" href="#src-tsn">톱스타뉴스</a>)'},
+ {k:'P/B',u:'배',v:2.20,lo:1.01,hi:2.08,min:0,max:3,d:'2026E 2.70배 · 현재 2.57배 (필자 계산)',dp:2},
+ {k:'EV/EBITDA',u:'배',v:4.8,lo:2.1,hi:8.9,min:0,max:10,d:'2026E 6.2배 · 순현금이 시가총액의 약 19% (필자 계산)'}];
+$('val').innerHTML=vals.map(o=>{const pc=x=>((x-o.min)/(o.max-o.min)*100).toFixed(1)+'%';const hi=o.v>o.hi,lo=o.v<o.lo;
+ return `<div class="fig${hi?' warn':''}"><span class="k">${o.k}</span><span class="v">${o.v.toFixed(o.dp||1)}<small>${o.u}</small></span><span class="d">${o.d}</span>
+ <div class="rng" aria-hidden="true"><span class="b" style="left:${pc(o.lo)};width:calc(${pc(o.hi)} - ${pc(o.lo)})"></span><span class="m" style="left:${pc(o.v)}"></span></div>
+ <div class="rng-l"><span>동종 3사 ${o.lo}~${o.hi}배</span></div>
+ <span class="flag${hi?' warn':''}">${hi?'동종사보다 높음, 하단은 모회사(지주 할인) 값':lo?'동종사보다 낮음':'동종사 범위 안'}</span></div>`;}).join('');
+$('kpis').innerHTML=kpis.map(o=>`<div class="fig"><span class="k">${o.k}</span><span class="v">${o.v}<small>${o.u}</small></span><span class="d">${o.d}</span></div>`).join('');
+
+/* price + target chart, day 0 = 2025-12-01 */
+(function(){
+const DAY=s=>Math.round((new Date(s+'T00:00:00Z')-Date.UTC(2025,11,1))/864e5);
+const daily=[[177,7440],[178,7040],[179,6960],[182,6840],[183,6730],[185,6510],[186,6640],[189,6210],[190,6120],[191,6410],[192,6460],[193,6500],[196,7140],[197,6980],[198,7070],[199,6840],[200,6670],[203,6360],[204,5880],[205,5870],[206,5820],[207,5640],[210,5920],[211,5920],[212,6150],[213,5900],[214,5770],[217,5830],[218,5520],[219,5170],[220,5070],[221,5040],[224,4875],[225,4660],[226,4710],[227,4840],[231,4485],[232,4515],[233,4645],[234,4980],[235,4855],[238,4865],[239,4510],[240,4340],[241,4480],[242,4810],[245,4705],[246,4830],[247,5090],[248,5070],[249,5060],[252,5320],[253,5030],[254,4960],[255,4960],[256,5100],[260,4895],[261,4740],[262,4755],[263,4530],[266,4555],[267,4645],[268,4645],[269,4700],[270,4570],[273,4495],[274,4530],[275,4220],[276,4350],[277,4365],[280,4490],[281,4445],[282,4635],[283,4535],[284,4790],[287,4700],[288,4525],[289,4425],[290,4700],[291,4620],[294,4520],[295,4540],[296,4440],[301,4390],[302,4305],[303,4345],[304,4320],[305,4260],[309,4215],[310,3995],[311,3845],[315,3600],[316,3680],[317,3710],[318,3480],[319,3515],[322,3475],[323,3140],[324,3185],[325,3055],[326,3040],[329,2895],[330,2935],[331,2845],[332,2715],[333,2690],[336,2875],[337,2890],[338,2875],[339,2695],[340,2620],[343,2530],[344,2645],[345,2635],[346,2680],[347,2720],[350,2690],[351,2545],[352,2580],[353,2610],[354,2470],[357,2405],[358,2430],[359,2375],[360,2400],[361,2500]].map(([t,v])=>[t,v*100]);
+const sparse=[['2025-12-01',515000],['2026-01-16',630000],['2026-03-31',465000],['2026-05-18',625000],['2026-05-21',674000],['2026-05-22',680000],['2026-05-27',744000]].map(([s,v])=>[DAY(s),v]);
+const im=[['2025-12-02',668000],['2026-04-01',860000],['2026-10-29',530000],['2026-11-27',460000]].map(([s,v])=>[DAY(s),v]);
+const cons=[['2026-11-28',567600,'9곳 평균 약 567,600']];
+const now=DAY('2026-11-28'),end=DAY('2027-11-28'),cur=250000,tgt=349877,mkt=462404,rlo=294497,rhi=358176,mlo=338882,mhi=480899;
+const ev=[['2026-02-09','4Q25','e',0],['2026-05-07','1Q26','e',0],['2026-07-29','2Q26','e',0],['2026-10-28','3Q26','e',0],
+ ['2026-03-31','EB 발행','p',1],['2026-06-11','KDDX 탈락','p',1],['2026-10-23','HD키위트','p',2],['2026-12-31','KDDX 감점 종료','p',1],['2027-01-10','미·중 유예 만료','p',2],
+ ['2027-02-10','4Q26','f',0],['2027-05-07','1Q27','f',0],['2027-07-29','2Q27','f',0],['2027-10-28','3Q27','f',0]];
+const w=1100,h=400,P={l:52,r:120,t:20,b:84},t0=0,t1=DAY('2028-01-01'),ih=h-P.t-P.b,YM=900000;
+const x=t=>P.l+(t-t0)/(t1-t0)*(w-P.l-P.r),y=v=>P.t+(1-v/YM)*ih;let s='';
+[0,300000,600000,900000].forEach(v=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(v)+4,v?(v/10000)+'만':'0',{a:'end'});});
+for(let m=0;m<25;m+=2){const yr=2025+Math.floor((m+11)/12),mo=(m+11)%12;const t=DAY(`${yr}-${String(mo+1).padStart(2,'0')}-01`);s+=T(x(t),h-P.b+18,`${String(yr).slice(2)}.${String(mo+1).padStart(2,'0')}`);}
+s+=`<rect x="${x(now)}" y="${P.t}" width="${x(end)-x(now)}" height="${ih}" style="fill:var(--raised)" opacity=".6"/>`;
+s+=`<line x1="${x(now)}" x2="${x(now)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--t3)" stroke-dasharray="2 3"/>`+T(x(now)-6,P.t+14,'작성일 11-28',{a:'end',f:'var(--f)',s:12})+T(x(end)-6,P.t+14,'12개월 목표 기간',{a:'end',f:'var(--f)',s:12});
+const pl=a=>a.map(([t,v],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+let st='';im.forEach(([t,v],i)=>{const nx=i<im.length-1?im[i+1][0]:now;st+=`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)} L${x(nx).toFixed(1)},${y(v).toFixed(1)} `;});
+s+=`<path d="${st}" fill="none" style="stroke:var(--bar-2)" stroke-width="1.5"><title>iM증권 목표가 이력</title></path>`+T(x(im[1][0])+4,y(860000)-8,'iM증권 목표가',{a:'start',f:'var(--f)',s:12});
+s+=`<path d="${pl(sparse)}" fill="none" style="stroke:var(--t2)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+sparse.slice(0,6).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="3" style="fill:var(--t2)"><title>${v.toLocaleString('ko-KR')}원</title></circle>`;});
+s+=`<path d="${pl(daily)}" fill="none" style="stroke:var(--t1)" stroke-width="1.6"/>`;
+s+=T(x(DAY('2026-06-20')),y(714000)-12,'주가',{f:'var(--f)',s:12,c:'var(--t1)',w:500});
+cons.forEach(([s0,v,l])=>{const t=DAY(s0);s+=`<circle cx="${x(t)}" cy="${y(v)}" r="4.5" style="fill:var(--card);stroke:var(--t2)" stroke-width="1.5"><title>${l}원</title></circle>`+T(x(t)+8,y(v)-10,l,{a:'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+const fut=ev.filter(e=>e[2]==='f').map(e=>DAY(e[0]));const lin=(v,t)=>cur+(v-cur)*(t-now)/(end-now);const path=[[now,cur],...fut.map(t=>[t,lin(tgt,t)]),[end,tgt]];const mpath=[[now,cur],...fut.map(t=>[t,lin(mkt,t)]),[end,mkt]];
+const rib=(lo,hi)=>{const ts=[now,...fut,end];return pl(ts.map(t=>[t,lin(hi,t)]))+' '+ts.slice().reverse().map(t=>`L${x(t).toFixed(1)},${y(lin(lo,t)).toFixed(1)}`).join(' ')+' Z';};
+s+=`<path d="${rib(mlo,mhi)}" style="fill:var(--peri)" opacity=".16"><title>조건에 따른 시장 기대 반영 가능 범위 338,882~480,899원</title></path>`;
+
+s+=`<line x1="${x(now)}" x2="${x(end)}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--peri)" stroke-width="2"/>`;
+s+=`<path d="${pl(path)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+path.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" style="fill:var(--peri)"/>`;});
+s+=`<circle cx="${x(now)}" cy="${y(cur)}" r="4" style="fill:var(--t1)"/>`;
+s+=`<path d="${pl(mpath)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="2 3"><title>시장 기대 반영 주가 경로 462,404원</title></path>`;
+mpath.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="2.5" style="fill:var(--card);stroke:var(--peri)" stroke-width="1.2"><title>${Math.round(v).toLocaleString('ko-KR')}원</title></circle>`;});
+s+=T(x(end)+8,y(mkt)+4,'462,404',{a:'start',c:'var(--peri-ink)',w:400,s:13})+T(x(end)+8,y(mkt)+20,'시장 기대 반영',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(end)+8,y(tgt)+4,'349,877',{a:'start',c:'var(--peri-ink)',w:500,s:13})+T(x(end)+8,y(tgt)+20,'12개월 목표',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(now)-8,y(cur)+18,'250,000',{a:'end',c:'var(--t1)',w:500});
+const by=h-P.b+38;s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${by-14}" y2="${by-14}" style="stroke:var(--hair)"/>`;
+ev.forEach(([d0,l,k,row])=>{const t=DAY(d0),xx=x(t),yy=by+row*16;const c=k==='p'?'var(--risk)':k==='f'?'var(--peri)':'var(--bar-2)';
+ s+=`<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${h-P.b}" style="stroke:${c}" stroke-width="1" opacity="${k==='p'?.45:.2}"/>`;
+ s+=`<rect x="${xx-4}" y="${by-18}" width="8" height="8" transform="rotate(45 ${xx} ${by-14})" style="fill:${c}"/>`+T(xx,yy+6,l,{f:'var(--f)',s:11.5,c:k==='p'?'var(--t1)':'var(--t2)',a:row?'start':'middle'});});
+$('pxchart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="HD현대중공업 주가와 목표 주가 추이, 2025년 12월부터 12개월 목표 기간까지">${s}</svg>`;const el=$('pxchart');requestAnimationFrame(()=>{el.scrollLeft=Math.max(0,x(now)/w*el.scrollWidth-el.clientWidth*.6);});})();
+
+function frame(w,h,P,yMin,yMax,ticks,labels,yFmt){
+  const iw=w-P.l-P.r, ih=h-P.t-P.b, y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;let s='';
+  ticks.forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:${t===0?'var(--bar-2)':'var(--hair)'}" stroke-width="1"/>`+T(P.l-8,y(t)+4,yFmt(t),{a:'end'});});
+  const bw=iw/labels.length;labels.forEach((l,i)=>{s+=T(P.l+bw*i+bw/2,h-P.b+20,l);});
+  return {s,y,bw,iw,ih};}
+const kr=v=>Math.round(v).toLocaleString('ko-KR');
+const sgn=v=>(v<0?'−':'')+kr(Math.abs(v));
+function bars(id,L,series,yMin,yMax,ticks,yFmt,label,w=640,h=300){
+ const P={l:56,r:16,t:24,b:32};const F=frame(w,h,P,yMin,yMax,ticks,L,yFmt);let s=F.s;const n=series.length,bw=F.bw*(n>2?.2:.3);
+ L.forEach((l,i)=>{const x=P.l+F.bw*i+(F.bw-(bw*n+4*(n-1)))/2;
+  series.forEach(([vals,c,nm,ink],j)=>{const v=vals[i];if(v==null)return;const xx=x+j*(bw+4),y0=F.y(Math.max(0,v)),y1=F.y(Math.min(0,v));
+   s+=`<rect x="${xx}" y="${y0}" width="${bw}" height="${Math.max(1,y1-y0)}" rx="3" style="fill:${c}"><title>${l} ${nm} ${sgn(v)}억원</title></rect>`;
+   s+=T(xx+bw/2,v>=0?y0-6:y1+14,sgn(v),{c:ink?'var(--peri-ink)':'var(--t2)',w:ink?500:400,s:10});});});
+ $(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg>`;}
+
+/* operating profit vs operating cash flow */
+bars('ocf',['2022','2023','2024','2025'],[[[-2892,1786,7052,20375],'var(--bar)','영업이익'],[[712,1688,28839,35000],'var(--peri)','영업현금흐름',1]],-10000,40000,[-10000,0,10000,20000,30000,40000],v=>(v/10000)+'조','영업이익과 영업활동현금흐름');
+
+/* cash conversion indicators */
+(function(){const rows=[['2023','영업현금흐름 1,688억원 ÷ 영업이익 1,786억원','0.9배',''],['2024','운전자본 유입 2.11조원','4.1배',''],['2025','공시 기반 약 3.5조원, SK 추정 4.71조원','1.7~2.3배',''],['계약부채(선수금), 6월 말','자본총계 10.22조원(9월 말)보다 큼','11.08조원','down'],['주당현금흐름','2025년 9월 59,189원 → 2026년 9월','32,001원','down'],['2026E 운전자본 증감','상상인증권 추정','−2,131억원','down']];
+ $('contract').innerHTML=`<li class="tot"><span class="an">영업현금흐름 ÷ 영업이익</span><span class="ap"></span><span class="aw"></span></li>`+rows.map(([n,d,v,c])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap ${c}"></span><span class="aw">${v}</span></li>`).join('');})();
+
+/* quarterly OP, pre-tax, net */
+bars('ni-bridge',['1Q26','2Q26','3Q26'],[[[9054,10399,8992],'var(--bar)','영업이익'],[[10564,11564,4749],'var(--bar-2)','세전이익'],[[7738,8221,3543],'var(--peri)','순이익',1]],0,14000,[0,3500,7000,10500,14000],v=>kr(v),'2026년 분기별 영업이익, 세전이익, 순이익',1100,300);
+
+/* workforce */
+(function(){const rows=[['직영(2025년 말)',18880,44],['사내하청(2026년 5월)',23900,56]];
+ $('costmix').innerHTML=rows.map(([n,v,p],i)=>`<li class="${i===1?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v/23900*100}%"></span></span><span class="vl">${kr(v)}</span><span class="vl">${p}%</span></li>`).join('')+`<li><span class="nm">외국인 임직원</span><span class="tr"><span style="width:${1752/23900*100}%"></span></span><span class="vl">1,752</span><span class="vl">9.3%</span></li>`;})();
+
+/* people */
+(function(){const rows=[['직원 수','정규직 15,353명, 계약직 3,527명. 2024년 14,537명','18,880명'],['1인당 평균 급여','2024년 9,757만원','9,470만원'],['총급여','별도 매출의 10.2%','1.8조원'],['2026 임단협','2차 잠정합의 55.06% 찬성, 기본급 +12만원','1인당 약 4,136만원(노조 추산)'],['파업','2023년부터','4년 연속'],['외국인 임직원','2023년 493명 → 2025년','1,752명']];
+ $('people').innerHTML=rows.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');})();
+
+/* net cash over time */
+(function(){const L=['2023말','2026.3','2026.9'],v=[-20670,37000,50720];
+ const w=640,h=300,P={l:56,r:16,t:24,b:32};const F=frame(w,h,P,-30000,60000,[-30000,0,30000,60000],L,v=>(v/10000)+'조');let s=F.s;
+ L.forEach((l,i)=>{const bw=F.bw*.4,x=P.l+F.bw*i+(F.bw-bw)/2,y0=F.y(Math.max(0,v[i])),y1=F.y(Math.min(0,v[i]));
+  s+=`<rect x="${x}" y="${y0}" width="${bw}" height="${Math.max(1,y1-y0)}" rx="3" style="fill:${v[i]<0?'var(--bar-2)':i===L.length-1?'var(--peri)':'var(--bar)'}"><title>${l} ${sgn(v[i])}억원</title></rect>`;
+  s+=T(x+bw/2,v[i]>=0?y0-6:y1+14,(v[i]/10000).toFixed(2)+'조',{c:i===L.length-1?'var(--peri-ink)':'var(--t2)',w:500,s:11});});
+ s+=T(P.l+F.bw*1-2,P.t+12,'2024말·2025말은 출처 차이로 생략',{a:'middle',f:'var(--f)',s:11});
+ $('cf3').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="시점별 순현금">${s}</svg>`;})();
+
+/* key financial ratios */
+(function(){const rows=[['부채비율','2025.9 221.6% → 2025.12 180.1% → 2026.6 178.6%','173.5%'],['차입금','9월 말, 차입금비율 7.55%','4,655억원'],['현금성자산','9월 말','5조5,375억원'],['유동비율','계약부채가 유동부채에 포함','101.5%'],['이자보상배율','2025년 9월 15.4배','41.2배'],['배당 정책','FY2025~27 별도 순이익의 30% 이상, 2025년 40%','분기배당 6,090원 [확인 필요]'],['신용등급·RG 한도','신용평가 보고서','[확인 필요]']];
+ $('debt').innerHTML=rows.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');})();
+
+})();
+</script>
+</body>
+</html>

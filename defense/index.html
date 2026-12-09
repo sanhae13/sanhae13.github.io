@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>방산 산업 기초</title>
+<meta name="claude:search" content="세계 방위산업의 시장 구조와 제도 쟁점을 정리한 산업 기초 보고서. 군사비·방산 매출·무기 이전 지표, 중요도 순 쟁점 11개, 쟁점 연결 지도, 국가별 정책 표, 일정, 국제정치경제 질문 카드를 담았다. 보라색 히어로에 자주포·전차·방공 발사대 실루엣이 있는 대시보드형 리포트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 한화오션 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0}
+.pol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;background:var(--page);border-radius:16px;padding:28px;margin-bottom:28px;align-items:start}
+.pol-txt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pol-txt h3{font-size:17px;margin:0}
+.pol-lede{margin:0;font-size:15px;color:var(--t1);text-wrap:pretty}
+.pred{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.pred li{font-size:14px;color:var(--t2);padding-left:16px;position:relative}
+.pred li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--peri)}
+.pred summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.pred summary::-webkit-details-marker{display:none}
+.pred b{color:var(--t1);font-weight:600}
+.pred .more{font-size:12.5px;color:var(--peri-ink);width:max-content}
+.pred summary:hover .more{text-decoration:underline}
+.pred summary:focus-visible{outline:2px solid var(--peri);outline-offset:2px;border-radius:4px}
+.pred .m2{display:none}.pred details[open] .m1{display:none}.pred details[open] .m2{display:inline}
+.pred details p{margin:6px 0 2px;text-wrap:pretty}
+.pol-fig{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pf-scroll{overflow-x:auto}
+.pf-scroll svg{width:100%;min-width:560px;height:auto;display:block}
+.pol-fig figcaption{font-size:12.5px;color:var(--t3)}
+.pf-k{font-family:var(--mono);font-size:11.5px;fill:var(--peri-ink)}
+.pf-k.risk{fill:var(--t2)}
+.pf-h{font-size:13.5px;font-weight:600;fill:var(--t1)}
+.pf-hb{font-size:13px;font-weight:600;fill:var(--peri-ink)}
+.pf-t{font-size:12.5px;fill:var(--t2)}
+.pf-n{font-family:var(--mono);font-size:11.5px;fill:var(--t2)}
+.pf-s{font-size:11.5px;fill:var(--t3)}
+.pf-node{fill:var(--card);stroke:var(--bar-2);stroke-width:1.2}
+.pf-hub{fill:var(--peri-soft);stroke:none}
+.pf-e{fill:none;stroke-width:1.4}
+.pf-e.push{stroke:var(--risk)}
+.pf-e.hold{stroke:var(--peri);stroke-dasharray:4 3}
+.pf-e.tie{stroke:var(--bar-2);stroke-dasharray:2 3}
+.pf-fd.push{fill:var(--risk)}.pf-fd.hold{fill:var(--peri)}
+.pf-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--t2)}
+.pf-lg i{display:inline-block;width:18px;height:0;border-top:1.5px solid var(--risk);vertical-align:middle;margin-right:6px}
+.pf-lg i.hold{border-top:1.5px dashed var(--peri)}
+.pred-all>summary{list-style:none;cursor:pointer;margin-top:4px}
+.pred-all>summary::-webkit-details-marker{display:none}
+.pred-all>summary .more{font-size:13px;color:var(--peri-ink)}
+.pred-all>summary:hover .more{text-decoration:underline}
+.pred-all .m2{display:none}.pred-all[open]>summary .m1{display:none}.pred-all[open]>summary .m2{display:inline}
+.pred-all .pred .m1{display:inline}.pred-all .pred .m2{display:none}.pred-all .pred details[open] .m1{display:none}.pred-all .pred details[open] .m2{display:inline}
+.pol.stack{grid-template-columns:minmax(0,1fr);gap:20px}
+.pol-fig.wide .pf-scroll svg{min-width:640px;max-width:760px}
+.pf-c{fill:var(--card);stroke:var(--bar-2);stroke-width:1.2}
+.pf-c.cn{fill:var(--risk-soft);stroke:var(--risk)}
+.pf-c.us{fill:var(--peri-soft)}
+.pf-c.gain{stroke:var(--peri);stroke-width:2.5}
+.pf-e{fill:none;stroke:var(--bar-2)}
+.pf-e.dash{stroke-dasharray:4 3}
+.pf-e.risk{stroke:var(--risk)}
+.pf-gt{font-size:12.5px;font-weight:600;fill:var(--peri-ink)}
+.pf-mk{fill:var(--risk)}
+.pf-mkt{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--risk-ink)}
+.pf-leg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;font-size:13px;color:var(--t2)}
+.pf-leg2 ul,.pf-leg2 ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.pf-leg2 ol li::marker{color:var(--risk);font-family:var(--mono);font-weight:600}
+.pf-leg2 ul{list-style:none;padding-left:0}
+.pf-leg2 b{color:var(--t1);font-weight:600;margin-right:6px}
+.lg-h{margin:0;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:8px}
+.lg-h::before{content:"";width:10px;height:10px;border-radius:50%}
+.lg-h.gain::before{background:var(--peri-soft);box-shadow:inset 0 0 0 2.5px var(--peri)}
+.lg-h.risk::before{background:var(--risk)}
+@media (max-width:700px){.pf-leg2{grid-template-columns:minmax(0,1fr)}}
+.keyl{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px}
+.keyl .kh{margin:6px 0 0;font-size:12.5px;font-family:var(--mono);color:var(--peri-ink)}
+.keyl ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.keyl li::before{display:none}
+.keyl li{padding-left:0}
+.pf-leg2 ul.risk li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--risk);margin-right:8px;vertical-align:middle}
+.pf-leg2 ul:not(.risk) li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--peri);margin-right:8px;vertical-align:middle}
+.pol-sub{font-size:15px;margin:0 0 14px;color:var(--t1)}
+@media (max-width:1000px){.pol{grid-template-columns:minmax(0,1fr);padding:20px;gap:24px}}
+.outlook{display:flex;flex-direction:column;gap:16px;margin-bottom:24px}
+.ol-top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;background:var(--page);border-radius:16px;padding:24px;box-shadow:inset 0 0 0 1.5px var(--peri)}
+.ol-top .k{font-size:13px;color:var(--peri-ink)}
+.thesis{font-size:21px;line-height:1.5;color:var(--t1);font-weight:500;margin:6px 0 0;text-wrap:pretty}
+.ol-mood{display:flex;flex-direction:column;gap:4px}
+.ol-mood .k{color:var(--t3)}
+.ol-mood .d{font-size:13px;color:var(--t2);margin-top:6px}
+.phase{background:var(--page);border-radius:16px;padding:16px 16px 8px}
+.flow-scroll.ph{background:none;padding:0}.flow-scroll.ph svg{min-width:720px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mini .panel{gap:10px}
+.mini .chart svg{width:100%;height:auto;display:block}
+@media (max-width:900px){.ol-top{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:minmax(0,1fr)}.thesis{font-size:18px}}
+.hero.ind .in{min-height:0;padding-block:72px 260px}
+@media (max-width:767px){.hero.ind .in{padding-block:48px 190px}}
+.cos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.co{background:var(--card);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 0 1.5px var(--peri)}
+.co.next{box-shadow:none;background:var(--raised)}
+.co.next h3,.co.next p{color:var(--t3)}
+.co-top{display:flex;gap:14px;align-items:flex-start}
+.co-n{font-family:var(--mono);font-size:22px;line-height:1.2;color:var(--peri-ink)}
+.co.next .co-n{color:var(--t3)}
+.co h3{font-size:19px}
+.co-m{font-size:12.5px;color:var(--t3)}
+.co p{margin:0;font-size:14px}
+.co-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+@media (max-width:900px){.cos{grid-template-columns:minmax(0,1fr)}}
+.co-mark{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:.26em;background:var(--scene);color:#fff;font-size:.78em;vertical-align:.1em;margin-right:.35em}
+.co.next .logo{opacity:.7}
+.blist .vl.sm{font-family:var(--f);font-size:12px;color:var(--t3)}
+.stk{display:flex;flex-direction:column;gap:20px}
+.stk-r{display:flex;flex-direction:column;gap:8px}
+.stk-t{font-size:14px;color:var(--t1)}
+.stk-b{display:flex;height:32px;border-radius:8px;overflow:hidden;gap:2px}
+.stk-b .sg{display:flex;align-items:center;padding-left:10px;min-width:0}
+.stk-b em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--t1)}
+.stk-b .sg-kr em{color:#fff}
+.stk-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--t2)}
+.stk-lg span{display:inline-flex;align-items:center;gap:6px}
+.stk-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.iss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.iss>li{background:var(--page);border-radius:16px;padding:24px;display:grid;grid-template-columns:48px minmax(0,1fr) 200px;gap:8px 24px;scroll-margin-top:72px}
+.iss>li.top{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.iss>li:target{background:var(--peri-soft)}
+.iss .rk{font-family:var(--mono);font-size:22px;color:var(--t3);line-height:1.2}
+.iss>li.top .rk{color:var(--peri-ink)}
+.iss .cat{font-size:12.5px;color:var(--t3)}
+.iss h3{font-size:18px;margin:2px 0 8px}
+.iss p{margin:0 0 8px;font-size:14.5px}
+.iss p.hit{margin:0;color:var(--t1);padding-left:12px;border-left:2px solid var(--bar)}
+.iss>li.top p.hit{border-left-color:var(--peri)}
+.iss .meta{display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--t2)}
+.iss .meta b{display:block;font-weight:400;font-size:12px;color:var(--t3)}
+.lk a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:28px;margin:2px 6px 0 0;border-radius:8px;background:var(--raised);color:var(--peri-ink);font-family:var(--mono);font-size:12px;text-decoration:none}
+.sec.alt .lk a{background:var(--card)}
+.lk a:hover{background:var(--peri-soft)}
+#issuemap .edge{fill:none;stroke:var(--bar-2);stroke-width:1.4;marker-end:url(#ah);transition:opacity .16s var(--ease),stroke .16s var(--ease)}
+#issuemap .node rect{fill:var(--raised);stroke:var(--bar);stroke-width:1;transition:opacity .16s var(--ease)}
+#issuemap .node.top rect{stroke:var(--peri);stroke-width:2}
+#issuemap .node{cursor:pointer;transition:opacity .16s var(--ease)}
+#issuemap .node:focus{outline:none}
+#issuemap .node:focus-visible rect{stroke:var(--peri-ink);stroke-width:2.5}
+.map.dim .edge:not(.hl){opacity:.1}
+.map.dim .node:not(.hl){opacity:.3}
+.map .edge.hl{stroke:var(--peri);stroke-width:2.2;marker-end:url(#ahh)}
+.map .node.hl rect{fill:var(--peri-soft)}
+.edges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;font-size:13.5px}
+.edges li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;padding:6px 8px;border-radius:8px}
+.edges li.hl{background:var(--peri-soft)}
+.edges .pr{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+.edges .pr a{color:var(--peri-ink);text-decoration:none}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:144px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.tl li:last-child{border-bottom:0}
+.tl .dt{font-family:var(--mono);font-size:13px;color:var(--t3);font-variant-numeric:tabular-nums}
+.tl li.lead .dt{color:var(--peri-ink)}
+.tl b{display:block;font-weight:500;color:var(--t1)}
+.tl small{font-size:13px;color:var(--t2)}
+@media (max-width:900px){.iss>li{grid-template-columns:36px minmax(0,1fr)}.iss .meta{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:8px 20px}.edges{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.blist.lg li{grid-template-columns:84px minmax(0,1fr) 44px 68px;gap:8px}.iss>li{padding:20px 16px;grid-template-columns:minmax(0,1fr)}.iss .meta{grid-column:1}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.flow-scroll.map svg{min-width:900px}
+.stk-n{font-size:12.5px;color:var(--t3)}
+.co h3 .logo{display:none}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">방산 산업 기초</div>
+    <div class="links">
+      <a href="#cos">기업</a><a href="#tldr">전망</a><a href="#market">시장 구조</a><a href="#issues">쟁점</a><a href="#map">연결 지도</a><a href="#players">국가별</a><a href="#calendar">일정</a><a href="#ipe">정치·제도</a><a href="#apply">점검표</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero ind">
+  <div class="in">
+    <div class="txt">
+      <span class="kick">산업 기초 · 방위산업 · 글로벌</span>
+    <h1>세계 방위산업의 시장과 제도 쟁점</h1>
+    <p class="sub">세계 군사비는 11년째 늘었고 나토는 GDP 5%를 약속했다. 그런데 그 돈이 누구의 주문으로 바뀌는지는 예산보다 동맹과 조달 규칙이 정한다.</p>
+    <div class="meta-row"><span>2026-12-08 작성</span><span>방산 산업 현황과 쟁점 정리</span><span>개인 견해, 투자 권유 아님</span></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="전투기, 자주포, 전차, 방공 발사대 측면 실루엣">
+    <rect x="0" y="0" width="1600" height="320" style="fill:var(--scene)"/>
+    <path d="M0 226 L160 212 L330 220 L520 204 L700 216 L880 206 L1060 218 L1250 202 L1430 214 L1600 206 L1600 250 L0 250Z" style="fill:var(--scene-far)" fill-opacity=".6"/>
+    <rect x="0" y="246" width="1600" height="74" style="fill:var(--sea)"/>
+    <!-- fighter jet, high and small -->
+    <g transform="translate(860,40) scale(.8)" style="fill:var(--deck)" fill-opacity=".85">
+      <path d="M0 22 L118 16 L150 20 L118 24 Z"/>
+      <path d="M52 19 L84 -6 L96 -6 L80 19 Z"/>
+      <path d="M52 21 L84 44 L96 44 L80 21 Z"/>
+      <path d="M8 19 L20 4 L28 4 L22 19 Z"/>
+      <path d="M6 21 L18 32 L26 32 L20 21 Z"/>
+      <path d="M112 17 L126 12 L134 18 Z" style="fill:var(--peri-soft)"/>
+    </g>
+    <!-- self-propelled howitzer with elevation scale (signature) -->
+    <g transform="translate(240,0)">
+      <path d="M40 252 L320 252 Q334 252 334 240 L334 232 L26 232 L26 240 Q26 252 40 252Z" style="fill:var(--hull)"/>
+      <g style="fill:var(--scene)"><circle cx="60" cy="242" r="7"/><circle cx="100" cy="242" r="7"/><circle cx="140" cy="242" r="7"/><circle cx="180" cy="242" r="7"/><circle cx="220" cy="242" r="7"/><circle cx="260" cy="242" r="7"/><circle cx="300" cy="242" r="7"/></g>
+      <path d="M30 232 L330 232 L322 210 L44 210 Z" style="fill:var(--hull)"/>
+      <path d="M110 210 L300 210 L300 168 Q300 160 292 160 L130 160 Q114 160 110 172 Z" style="fill:var(--deck)"/>
+      <rect x="148" y="150" width="30" height="10" rx="2" style="fill:var(--deck)"/>
+      <path d="M120 176 L-10 92 L-4 84 L126 166 Z" style="fill:var(--hull)"/>
+      <rect x="-22" y="80" width="22" height="12" rx="2" transform="rotate(33 -11 86)" style="fill:var(--hull)"/>
+      <g style="stroke:var(--peri-soft);fill:none" stroke-width="1.4" stroke-opacity=".85">
+        <path d="M60 176 A64 64 0 0 1 70 138"/>
+      </g>
+      <g style="fill:var(--peri-soft)" fill-opacity=".9" font-family="IBM Plex Mono, monospace" font-size="10">
+        <rect x="56" y="173" width="8" height="1.6" transform="rotate(0 60 174)"/>
+        <rect x="58" y="157" width="8" height="1.6" transform="rotate(-16 62 158)"/>
+        <rect x="64" y="142" width="8" height="1.6" transform="rotate(-32 68 143)"/>
+        <text x="36" y="178">0</text><text x="36" y="160">15</text><text x="44" y="142">30</text>
+      </g>
+    </g>
+    <!-- main battle tank -->
+    <g transform="translate(660,8)">
+      <path d="M30 244 L360 244 Q376 244 376 230 L376 222 L14 222 L14 230 Q14 244 30 244Z" style="fill:var(--hull)"/>
+      <g style="fill:var(--scene)"><circle cx="54" cy="233" r="8"/><circle cx="96" cy="233" r="8"/><circle cx="138" cy="233" r="8"/><circle cx="180" cy="233" r="8"/><circle cx="222" cy="233" r="8"/><circle cx="264" cy="233" r="8"/><circle cx="306" cy="233" r="8"/><circle cx="346" cy="233" r="8"/></g>
+      <path d="M16 222 L374 222 L360 196 L40 192 Z" style="fill:var(--hull)"/>
+      <path d="M120 194 L300 194 L312 172 L292 160 L150 160 L122 170 Z" style="fill:var(--deck)"/>
+      <rect x="-46" y="170" width="170" height="8" rx="2" style="fill:var(--hull)"/>
+      <rect x="230" y="150" width="34" height="10" rx="2" style="fill:var(--deck)"/>
+    </g>
+    <!-- air defence launcher truck -->
+    <g transform="translate(1110,40) scale(.86)">
+      <path d="M20 232 L420 232 L420 212 L20 212 Z" style="fill:var(--hull)"/>
+      <path d="M332 212 L420 212 L420 176 Q420 168 412 168 L360 168 Q348 168 342 178 L332 196 Z" style="fill:var(--deck)"/>
+      <rect x="374" y="176" width="34" height="14" rx="2" style="fill:var(--scene)"/>
+      <g style="fill:var(--scene)"><circle cx="70" cy="238" r="13"/><circle cx="110" cy="238" r="13"/><circle cx="270" cy="238" r="13"/><circle cx="380" cy="238" r="13"/></g>
+      <g transform="rotate(-38 70 206)">
+        <rect x="40" y="148" width="250" height="58" rx="4" style="fill:var(--hull)"/>
+        <g style="fill:var(--scene-far)"><rect x="276" y="154" width="10" height="20" rx="2"/><rect x="276" y="180" width="10" height="20" rx="2"/></g>
+        <rect x="40" y="176" width="236" height="2" style="fill:var(--peri-soft)" fill-opacity=".45"/>
+      </g>
+    </g>
+  </svg>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">세계 시장 · 2025년 기준, 2026년 발표</span></div>
+  <div class="in row perf">
+    <div class="fig"><span class="k">세계 군사비, 2025년</span><span class="v">2.89<small>조 달러</small></span><span class="d">실질 +2.9%, GDP 대비 2.5% (<a class="cite" href="#src-sipri">SIPRI</a>)</span></div>
+    <div class="fig"><span class="k">100대 방산 기업 매출</span><span class="v">7,660<small>억 달러</small></span><span class="d">실질 +7.7%, 사상 최대 (<a class="cite" href="#src-sipri">SIPRI</a>)</span></div>
+    <div class="fig"><span class="k">세계 무기 이전, 2021~25년</span><span class="v">+9.2<small>%</small></span><span class="d">2016~20년 대비. 유럽 수입 +210% (<a class="cite" href="#src-sipri">SIPRI</a>)</span></div>
+    <div class="fig"><span class="k">나토 국방 지출 공약</span><span class="v">5<small>% of GDP</small></span><span class="d">2035년까지, 핵심 국방 3.5% + 관련 1.5% (<a class="cite" href="#src-csis">CSIS</a>)</span></div>
+  </div>
+  <div class="in"><div class="note">SIPRI 수치는 매출은 2025년 불변 달러, 무기 이전은 수량 지표(TIV) 기준이라 금액으로 직접 비교할 수 없다. 군사비는 당해 달러 기준이다.</div></div>
+</section>
+
+<section class="sec" id="cos">
+  <div class="in">
+    <div class="head"><span class="no">—</span><h2>분석한 기업</h2><p>이 페이지를 바탕으로 작성할 방산 기업 분석이다. 글이 게시되면 카드가 채워진다.</p></div>
+    <div class="cos">
+      <div class="co next"><div class="co-top"><span class="co-n">01</span><div><h3>한화에어로스페이스</h3><span class="co-m">KRX 012450 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">02</span><div><h3>현대로템</h3><span class="co-m">KRX 064350 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">03</span><div><h3>LIG D&amp;A</h3><span class="co-m">KRX 079550 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">04</span><div><h3>Rheinmetall</h3><span class="co-m">XETRA RHM · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">05</span><div><h3>Lockheed Martin</h3><span class="co-m">NYSE LMT · 예정</span></div></div>
+        <p>분석 예정</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="tldr">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>전망과 요약</h2></div>
+    <div class="outlook">
+      <div class="ol-top">
+        <div class="ol-thesis"><span class="k">필자의 전망 · 2029년까지</span>
+          <p class="thesis">재무장 예산은 2030년대 중반까지 늘지만, 그 돈은 자국과 역내 기업에 먼저 간다 [추정]. 수출국의 성장은 예산 총액이 아니라 현지화 비용을 치르고 들어갈 수 있는 시장의 크기에서 나온다.</p></div>
+        <div class="ol-mood"><span class="k">산업 분위기, 필자 판단</span><div class="senti" role="img" aria-label="중립"><span class="bull">강세</span><span class="on neu">중립</span><span class="bear">약세</span></div><span class="d">예산은 강세, 신규 수주와 주가는 약세. 두 흐름이 2027년에 다시 만나는지가 관건 [추정]</span></div>
+      </div>
+      <div class="phase" id="phase"></div>
+      <div class="mini">
+        <div class="panel"><div class="ptop"><h3>예산: 세계 군사비</h3><span class="dm">조 달러, 당해 달러 · SIPRI</span></div><div class="chart" id="m-mil"></div>
+          <p class="cap">세계 군사비는 2021년 2조1,130억 달러에서 2025년 2조8,870억 달러로 늘었다(<a class="cite" href="#src-sipri">SIPRI</a>). 2025년 증가율은 2.9%로 2024년(9.7%)보다 낮았는데, 미국이 7.5% 줄었기 때문이다. 유럽은 14% 늘었다(<a class="cite" href="#src-sipri">SIPRI</a>). 필자는 증가의 중심이 미국에서 유럽·아시아로 옮겨 가는 흐름이 2029년 나토 재검토 전까지 이어진다고 본다 [추정].</p></div>
+        <div class="panel"><div class="ptop"><h3>주문: 한국 상장 4사의 수주 공백</h3><span class="dm">조 원 · 연합뉴스</span></div><div class="chart" id="m-ord"></div>
+          <p class="cap">4사의 신규 수주는 2025년 39조2천억 원에서 2026년 1~10월 6조5천억 원으로 줄었고, 수주잔고는 101조3천억 원에서 3분기 말 95조2,600억 원으로 6% 감소했다(<a class="cite" href="#src-yna">연합뉴스</a>). 매출은 잔고로 버티지만 잔고가 줄기 시작했다는 점이 핵심이다. 필자는 이를 수요 소멸보다 계약 전환의 지연으로 본다 [추정].</p></div>
+        <div class="panel"><div class="ptop"><h3>주가: 고점 대비 하락</h3><span class="dm">% · 연합뉴스, Morningstar</span></div><div class="chart" id="m-stk"></div>
+          <p class="cap">한국 4사 합산 시가총액은 52주 고점 대비 59.6% 줄었다(<a class="cite" href="#src-yna">연합뉴스</a>). 유럽에서도 라인메탈·렝크가 2025년 고점 대비 최대 50%, BAE·레오나르도·탈레스가 약 20% 내렸다(<a class="cite" href="#src-morningstar">Morningstar</a>). 지역과 무관하게 예산 약속과 주가가 갈라졌다는 점에서, 이번 조정은 한국만의 문제가 아니라 산업 전체의 '전환 지연'이다.</p></div>
+      </div>
+    </div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">국면</span><span class="g">예산은 늘었지만 주문이 따라오지 못하는 구간이다. 나토는 2035년까지 GDP 5%를 약속했고(<a class="cite" href="#src-csis">CSIS</a>) 유럽 군사비는 2025년 14% 늘었지만(<a class="cite" href="#src-sipri">SIPRI</a>), 유럽 방산주와 한국 방산주는 모두 고점 대비 크게 내렸다(<a class="cite" href="#src-morningstar">Morningstar</a>, <a class="cite" href="#src-yna">연합뉴스</a>). 필자는 2027년 하반기부터 유럽의 국가 계획과 SAFE 대출이 계약으로 넘어오기 시작한다고 본다 [추정].</span></li>
+      <li><span class="n">2</span><span class="t">가장 큰 변수</span><span class="g">돈의 행선지를 정하는 규칙이다. SAFE는 부품 원가의 65% 이상을 역내에서 조달하도록 요구하고(<a class="cite" href="#src-newdaily">뉴데일리</a>), 루마니아는 보병전투차 298대 중 232대를 SAFE 자금으로 유럽 업체에서 산다(<a class="cite" href="#src-dn">Defense News</a>). 미국은 자국 방위에 투자한 동맹을 우선하는 무기 이전 전략을 내놨다(<a class="cite" href="#src-wh">백악관</a>).</span></li>
+      <li><span class="n">3</span><span class="t">한국의 위치</span><span class="g">한국은 2021~25년 세계 수출 9위(3.0%)지만 수출의 58%가 폴란드에 몰려 있다(<a class="cite" href="#src-sipri">SIPRI</a>). 유럽의 역내 우선 조달이 이 집중을 위험으로 바꾸고 있고, 중동 방공 수요가 첫 번째 분산 경로다(<a class="cite" href="#src-keia">KEIA</a>). 한국이 쥔 카드는 가격과 납기, 그리고 현지 생산을 받아들일 의지다.</span></li>
+    </ol>
+    <div class="prose">
+      <p>필자가 이 산업을 보는 기준은 '예산'과 '접근권'의 차이다. 예산은 분명히 늘고 있다. 세계 군사비는 11년 연속 늘어 GDP 대비 2.5%로 2009년 이후 가장 높고(<a class="cite" href="#src-sipri">SIPRI</a>), 2025년에는 군대가 없는 아이슬란드를 뺀 나토 31개 회원국이 모두 GDP 2%를 넘긴 것으로 추정된다(<a class="cite" href="#src-csis">CSIS</a>). 미국은 2027 회계연도에 1조5천억 달러를 요청했고(<a class="cite" href="#src-fnn">Federal News Network</a>), 한국의 2027년 국방예산도 처음 70조 원을 넘었다(<a class="cite" href="#src-joongang">중앙일보</a>). 그러나 수출국의 실적은 예산이 아니라 그 예산을 놓고 경쟁할 수 있는 자격, 곧 접근권에서 결정된다. 유럽은 SAFE로 역내 조달을 묶고, 폴란드는 "팔고 싶다면 투자하라"며 기술 이전을 요구한다(<a class="cite" href="#src-newdaily">뉴데일리</a>, <a class="cite" href="#src-seoul">서울신문</a>).</p>
+      <p>2026년의 주가 조정은 이 차이가 처음 드러난 사건으로 본다. 2022년 이후의 긴급 수요(우크라이나 지원, 동유럽 재고 보충)는 상당 부분 채워졌고(<a class="cite" href="#src-yna">연합뉴스</a>), 새 예산은 아직 계약으로 넘어오지 않았다(<a class="cite" href="#src-morningstar">Morningstar</a>). 2027년에는 두 방향이 갈린다. 유럽의 대형 사업은 현지 생산을 조건으로 열리고, 중동과 아시아에서는 요격미사일처럼 미국의 생산 능력이 부족한 품목에서 비미국 공급자의 자리가 커진다(<a class="cite" href="#src-keia">KEIA</a>). 따라서 같은 업종 안에서도 기업 간 차이는 수주 금액보다 고객의 지역 구성, 현지 생산 체계, 미국산 부품 의존도에서 갈린다. 아래에서는 이 판단의 근거가 되는 쟁점을 중요도 순으로 정리하고 연결 고리를 지도로 보인다. 정치·제도적 기회와 리스크는 06번 섹션에 정리했다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="market">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>세계 시장 구조</h2><p>누가 돈을 쓰고, 누가 만들고, 누가 국경 너머로 파는지를 본다.</p></div>
+    <div class="prose">
+      <p>생산 쪽에서는 미국의 비중이 낮아지고 있다. 2025년 100대 기업 매출 7,660억 달러 중 미국 38개사가 3,520억 달러로 46%를 차지했지만, 이는 SIPRI 집계 이래 가장 낮은 비중이다(<a class="cite" href="#src-sipri">SIPRI</a>). 유럽(러시아 제외) 27개사는 13% 늘어 1,820억 달러가 됐고 27개사 모두 성장했다(<a class="cite" href="#src-sipri">SIPRI</a>). 중국 8개 국영 그룹은 980억 달러로 3.2% 느는 데 그쳤고, 러시아 2개사는 제재 속에서도 21% 늘었다(<a class="cite" href="#src-sipri">SIPRI</a>). 한국 4개사는 163억 달러로 3년 연속 두 자릿수 성장했고(+18%), 일본 6개사는 23% 늘었다(<a class="cite" href="#src-sipri">SIPRI</a>). 최소 39개 기업이 생산 능력을 늘렸거나 늘리고 있으며, 그중 15곳이 유럽이다(<a class="cite" href="#src-sipri">SIPRI</a>).</p>
+      <p>국경을 넘는 거래에서는 미국의 지배력이 오히려 커졌다. 2021~25년 세계 무기 수출에서 미국의 점유율은 42%로 2016~20년 36%보다 높아졌고, 미국 수출의 최대 행선지가 20년 만에 중동에서 유럽으로 바뀌었다(<a class="cite" href="#src-sipri">SIPRI</a>). 러시아는 수출이 64% 줄어 점유율이 21%에서 6.8%로 내려왔다(<a class="cite" href="#src-sipri">SIPRI</a>). 유럽 나토 회원국의 수입은 143% 늘었고, 공급자 비중은 미국 58%, 한국 8.6%, 이스라엘 7.7%, 프랑스 7.4% 순이다(<a class="cite" href="#src-sipri">SIPRI</a>). 정리하면 유럽은 자체 생산을 빠르게 늘리는 중이고, 그 공백을 메우는 동안만 미국과 한국이 큰 몫을 가져간 구조다 [추정].</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>누가 만들고 누가 파나</h3><span class="dm">% · SIPRI</span></div>
+        <div id="shares"></div>
+        <p class="cap">위는 100대 기업 매출의 국가·지역 비중(2025년), 아래는 무기 수출 점유율(2021~25년)이다(<a class="cite" href="#src-sipri">SIPRI</a>). 아시아(중국 제외)는 일본·한국·인도·튀르키예 등을 합친 필자 계산이다.</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>100대 기업 매출 증가율, 2025</h3><span class="dm">국가·지역별 합계, 실질 % · SIPRI</span></div>
+        <div class="chart" id="growth"></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>군사비 상위 국가, 2025</h3><span class="dm">$bn · 오른쪽은 실질 증감</span></div>
+        <ul class="blist lg" id="spend"></ul>
+        <p class="cap">중국·러시아·우크라이나·사우디는 SIPRI 추정치다(<a class="cite" href="#src-sipri">SIPRI</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>무기 수입 상위 국가, 2021~25</h3><span class="dm">세계 수입 점유율 % · SIPRI</span></div>
+        <ul class="blist lg" id="imp"></ul>
+        <p class="cap">중국의 수입은 72% 줄어 1991~95년 이후 처음 10위권 밖으로 나갔다. 국산화가 끝난 결과다(<a class="cite" href="#src-sipri">SIPRI</a>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="issues">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>쟁점 목록, 중요도 순</h2><p>한국 방산업 전반의 실적·밸류에이션에 미치는 크기와 시점의 확실성을 기준으로 필자가 순위를 매겼다. 연결 번호를 누르면 해당 쟁점으로 이동한다.</p></div>
+    <ol class="iss">
+      <li id="i1" class="top"><span class="rk">01</span><div><span class="cat">시장</span><h3>예산과 주문 사이의 시차</h3>
+        <p>세계 군사비는 2025년 2조8,870억 달러로 11년 연속 늘었다(<a class="cite" href="#src-sipri">SIPRI</a>). 나토는 2035년까지 GDP 5%를 약속하고 2029년에 재검토하기로 했다(<a class="cite" href="#src-csis">CSIS</a>). 그러나 예산이 확정 주문으로 바뀌는 속도는 느리다. 유럽 증권가는 국방 예산 약속이 "예상보다 느리게 확정 주문으로 전환되고 있다"는 점을 주가 하락의 이유로 든다(<a class="cite" href="#src-morningstar">Morningstar</a>). 한국 상장 4사의 신규 수주는 2025년 39조2천억 원에서 2026년 1~10월 6조5천억 원으로 줄었다(<a class="cite" href="#src-yna">연합뉴스</a>).</p>
+        <p class="hit">한국에 닿는 경로: 매출은 2022~25년에 쌓은 수주잔고가 받치지만, 잔고는 2025년 말 101조3천억 원에서 3분기 말 95조2,600억 원으로 줄기 시작했다(<a class="cite" href="#src-yna">연합뉴스</a>). 2027년에도 대형 계약이 이어지지 않으면 2028년 이후 성장 공백이 실적으로 드러난다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>2026~2027</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i2">02</a><a href="#i3">03</a><a href="#i5">05</a><a href="#i9">09</a><a href="#i11">11</a></span></div></li>
+      <li id="i2" class="top"><span class="rk">02</span><div><span class="cat">산업정책·통상</span><h3>유럽의 역내 우선 조달과 현지화 요구</h3>
+        <p>EU의 1,500억 유로 SAFE 대출은 부품 원가의 65% 이상을 EU·EEA·우크라이나에서 조달하도록 요구한다(<a class="cite" href="#src-newdaily">뉴데일리</a>). 폴란드가 437억 유로로 최대 배정국이며 2026년 5월 첫 66억 유로를 받았다(<a class="cite" href="#src-ec">EU 집행위원회</a>). 루마니아는 보병전투차 298대(약 34억 유로)를 라인메탈 링스로 정했고, 그중 232대를 SAFE 자금으로 산다. 한화의 레드백도 경쟁에 참여했다(<a class="cite" href="#src-dn">Defense News</a>). 제3국 참여에는 값이 붙는다. 캐나다는 약 1천만 유로를 내고 참여했지만, 영국은 집행위원회가 40억~67억5천만 유로를 요구해 협상이 결렬된 것으로 보도됐다(<a class="cite" href="#src-euronews">Euronews</a>).</p>
+        <p class="hit">한국에 닿는 경로: 한국산 부품은 제3국산으로 분류돼 SAFE 자금 사업에서 35% 한도를 적용받는다(<a class="cite" href="#src-newdaily">뉴데일리</a>, <a class="cite" href="#src-mtn">MTN</a>). 폴란드 정부는 조립라인 유치를 넘는 기술 이전과 공급망 편입을 요구하고 있다(<a class="cite" href="#src-seoul">서울신문</a>). 유럽 수출은 열려 있지만, 이익률은 현지화 비용만큼 낮아질 가능성이 높다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i4">04</a><a href="#i5">05</a><a href="#i7">07</a></span></div></li>
+      <li id="i3" class="top"><span class="rk">03</span><div><span class="cat">안보·공급</span><h3>중동 전쟁과 방공 요격미사일 병목</h3>
+        <p>2월 28일 미국·이스라엘의 대이란 공격 이후 이란이 호르무즈 해협을 봉쇄했다. 6월 양해각서가 무너진 뒤 양측의 봉쇄가 이어지고 있고, 12월 3일까지 상선 피해 사건이 150건을 넘었다(<a class="cite" href="#src-aljazeera">Al Jazeera</a>). 카타르·사우디·UAE는 최소 2,775발의 요격미사일을 쓴 것으로 추정되며, 미국의 패트리엇·사드 소모는 1,300발을 넘는다(<a class="cite" href="#src-keia">KEIA</a>). 미국은 PAC-3 MSE 생산을 연 600발에서 2030년 말 2,000발로, 사드는 연 96발에서 400발로 늘릴 계획이지만 의회 예산이 조건이다(<a class="cite" href="#src-keia">KEIA</a>).</p>
+        <p class="hit">한국에 닿는 경로: 천궁-II는 패트리엇 체계의 약 3분의 1 비용이고, 사우디·UAE·이라크 계약분 외에 카타르·쿠웨이트가 관심을 보이고 있다(<a class="cite" href="#src-keia">KEIA</a>). 다만 생산은 연 8개 포대 수준이고 요격미사일은 자국 방공과 같은 물량을 나눠 쓴다(<a class="cite" href="#src-keia">KEIA</a>, <a class="cite" href="#src-kt">Korea Times</a>). 이 시장의 제약은 수요가 아니라 생산 능력이다.</p></div>
+        <div class="meta"><span><b>시점</b>2026~2030</span><span><b>방향</b>기회</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i4">04</a><a href="#i7">07</a><a href="#i11">11</a></span></div></li>
+      <li id="i4"><span class="rk">04</span><div><span class="cat">정치·예산</span><h3>미국의 국방 예산과 무기 이전 정책</h3>
+        <p>2027 회계연도 국방 예산 요청은 1조5천억 달러(재량 지출 1조1,500억 + 예산조정 3,500억)였다(<a class="cite" href="#src-fnn">Federal News Network</a>). 골든돔 175억 달러는 거의 전부를 예산조정에 기댔다(<a class="cite" href="#src-axios">Axios</a>). 그러나 3,500억 달러 예산조정안은 무산됐고, 1천억 달러 안팎의 축소안만 거론된다(<a class="cite" href="#src-fnn">Federal News Network</a>). 현 임시예산은 12월 11일 만료되고, 1월 3일부터 민주당이 상·하원을 장악한다(<a class="cite" href="#src-steptoe">Steptoe</a>, <a class="cite" href="#src-fnn">Federal News Network</a>). 한편 2월 6일 발표된 '미국 우선 무기 이전 전략'은 자국 방위에 투자한 동맹을 우선하고 수출 승인 절차를 줄이는 방향이다(<a class="cite" href="#src-wh">백악관</a>).</p>
+        <p class="hit">한국에 닿는 경로: 미국의 생산 병목은 동맹 공급자에게 기회다. 그러나 미국산 부품이 들어간 체계의 재수출 승인은 여전히 미국이 쥐고 있다. 예산조정 축소로 미국 내 증산이 늦어지면 동맹 공급자의 자리는 더 오래 남는다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>2026-12-11~</span><span><b>방향</b>양면</span><span class="lk"><b>연결</b><a href="#i2">02</a><a href="#i3">03</a><a href="#i8">08</a></span></div></li>
+      <li id="i5"><span class="rk">05</span><div><span class="cat">전쟁</span><h3>우크라이나 전쟁과 휴전 협상</h3>
+        <p>2021~25년 세계 무기 수입의 9.7%가 우크라이나로 갔고, 유럽 전체의 수입은 210% 늘었다(<a class="cite" href="#src-sipri">SIPRI</a>). 크렘린은 연내 추가 3자 협상 계획이 없다고 밝혔고, 우크라이나군 총사령관은 전선이 위기 상황은 아니라고 평가한다(<a class="cite" href="#src-kyivpost">Kyiv Post</a>). 유럽 방산주는 평화 협상 소식이 나올 때마다 내렸다(<a class="cite" href="#src-morningstar">Morningstar</a>).</p>
+        <p class="hit">한국에 닿는 경로: 휴전은 탄약 같은 긴급 수요를 줄이지만, 유럽의 재무장 예산은 러시아 억지를 전제로 짜여 있어 바로 줄지 않는다고 본다 [추측]. 국내 업계에서도 "전쟁 특수에 따른 긴급 수요는 어느 정도 충족됐다"는 평가가 나온다(<a class="cite" href="#src-yna">연합뉴스</a>).</p></div>
+        <div class="meta"><span><b>시점</b>미정</span><span><b>방향</b>양면</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i2">02</a><a href="#i9">09</a></span></div></li>
+      <li id="i6"><span class="rk">06</span><div><span class="cat">공급망·수출통제</span><h3>핵심 광물과 중국의 수출통제</h3>
+        <p>중국은 미국향 갈륨·게르마늄·안티몬 수출 금지의 유예를 2027년 1월 27일까지 늘렸고, 홀뮴·어븀 등 희토류 5종 통제는 1월 10일 이후 시행할 예정이다(<a class="cite" href="#src-spg">S&amp;P Global</a>). 안티몬은 탄약, 갈륨·게르마늄은 고주파 전자장비와 적외선 장비에 쓰인다(<a class="cite" href="#src-spg">S&amp;P Global</a>). 유예 중에도 수출 허가제와 최종 용도 심사는 유지된다(<a class="cite" href="#src-spg">S&amp;P Global</a>).</p>
+        <p class="hit">한국에 닿는 경로: 중국의 통제는 미국을 겨냥하지만 허가제는 모든 수입국에 적용된다. 소재 조달처를 다변화했는지가 증산 원가와 납기를 가른다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>2027-01-10, 01-27</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i8">08</a></span></div></li>
+      <li id="i7"><span class="rk">07</span><div><span class="cat">수출 구조</span><h3>한국 수출의 지역 집중</h3>
+        <p>한국은 2021~25년 세계 무기 수출의 3.0%로 9위이며, 같은 기간 수출의 58%가 폴란드, 18%가 필리핀, 9.5%가 UAE로 갔다(<a class="cite" href="#src-sipri">SIPRI</a>). 2025년 수출액은 154억 달러로 2022년(173억 달러) 다음으로 많았고, 12월 폴란드 천무 계약(5조6천억 원)이 증가를 이끌었다(<a class="cite" href="#src-sedaily">서울경제</a>). 수출 대상국은 2022년 7개국에서 2025년 16개국으로 늘었다(<a class="cite" href="#src-sedaily">서울경제</a>).</p>
+        <p class="hit">한국에 닿는 경로: 대상국 수는 늘었지만 금액은 폴란드에 몰려 있고, 폴란드의 SAFE 자금은 유럽산을 우선한다(<a class="cite" href="#src-seoul">서울신문</a>). 중동 방공(03)이 분산의 첫 후보다.</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i2">02</a><a href="#i3">03</a><a href="#i8">08</a></span></div></li>
+      <li id="i8"><span class="rk">08</span><div><span class="cat">경쟁</span><h3>새 공급국의 부상</h3>
+        <p>2021~25년 수출 증가율은 이탈리아 +157%, 튀르키예 +122%, 이스라엘 +56%였고, 러시아는 −64%로 3위까지 내려왔다(<a class="cite" href="#src-sipri">SIPRI</a>). 중국은 점유율 5.6%로 5위이며 수출의 61%가 파키스탄으로 갔다(<a class="cite" href="#src-taksha">Takshashila</a>). 일본은 2026년 4월 살상무기 수출 금지를 사실상 풀었고(<a class="cite" href="#src-bd">Breaking Defense</a>), 100대 기업에 든 일본 6개사의 매출은 23% 늘었다(<a class="cite" href="#src-sipri">SIPRI</a>).</p>
+        <p class="hit">한국에 닿는 경로: 러시아가 빠진 중동·아시아의 중가 시장을 놓고 한국·튀르키예·중국이 겹친다. 일본은 미국산 체계의 라이선스 생산 물량에서 한국과 경쟁할 수 있다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i4">04</a><a href="#i6">06</a><a href="#i7">07</a></span></div></li>
+      <li id="i9"><span class="rk">09</span><div><span class="cat">기술</span><h3>드론·AI와 무기 가격 구조의 변화</h3>
+        <p>2025년 100대 기업 중 가장 빠르게 성장한 곳은 안두릴(+115%, 20억 달러)과 팔란티어(+67%, 14억 달러)다(<a class="cite" href="#src-sipri">SIPRI</a>). 우크라이나 국방부의 2026년 드론 인도량은 전년 같은 기간의 약 3.7배다(<a class="cite" href="#src-kyivind">Kyiv Independent</a>).</p>
+        <p class="hit">한국에 닿는 경로: 한국 수출의 주력인 고가 지상장비·방공 체계와 저가 대량 체계가 같은 예산을 나눠 가진다. 반대로 대드론 방공과 탄약은 새 수요다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>양면</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i5">05</a></span></div></li>
+      <li id="i10"><span class="rk">10</span><div><span class="cat">국가·제도</span><h3>국가 지분, 규제, 업계 재편</h3>
+        <p>방산에서 국가는 고객이자 주주이자 규제자다. 유럽에서는 프랑스·독일 합작 KNDS가 시장 여건을 이유로 상장을 미뤘다(<a class="cite" href="#src-thestar">The Star</a>). 한국에서는 수출입은행이 KAI 지분 약 26%를 가진 최대주주이고, 한화 계열이 13.61%로 2대 주주다(<a class="cite" href="#src-tf">더팩트</a>). 방위사업청은 LIG D&amp;A에 2년 입찰 참가 제한을 내렸고, 법원은 1심 선고 후 30일까지 처분의 집행을 정지했다(<a class="cite" href="#src-etoday">이투데이</a>).</p>
+        <p class="hit">한국에 닿는 경로: 내수 사업은 정부의 결정 하나로 기업별 몫이 바뀐다. 국책은행 보유 지분의 처리와 업계 재편 여부가 구도를 바꾸는 가장 큰 제도 변수다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>미정</span><span><b>방향</b>양면</span><span class="lk"><b>연결</b><a href="#i11">11</a></span></div></li>
+      <li id="i11"><span class="rk">11</span><div><span class="cat">내수</span><h3>한국 국방예산과 전작권 전환</h3>
+        <p>2027년 국방예산은 72조6천억 원으로 7.3% 늘어 처음 70조 원을 넘었고, 전작권 전환·자주국방 관련 예산은 32.1% 늘어 11조9천억 원이다(<a class="cite" href="#src-joongang">중앙일보</a>). 2025년 한국의 군사비는 478억 달러, GDP 대비 2.6%다(<a class="cite" href="#src-sipri">SIPRI</a>).</p>
+        <p class="hit">한국에 닿는 경로: 내수 물량이 수출 공백을 일부 메운다. 다만 방공처럼 수출과 자국 전력이 같은 생산라인을 쓰는 분야에서는 우선순위 충돌이 생긴다(<a class="cite" href="#src-kt">Korea Times</a>).</p></div>
+        <div class="meta"><span><b>시점</b>2027</span><span><b>방향</b>기회</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i3">03</a><a href="#i10">10</a></span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="map">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>쟁점 연결 지도</h2><p>왼쪽은 외부 동인, 가운데는 국가 정책과 공급 구조, 오른쪽은 시장과 기업에 나타나는 결과다. 쟁점을 가리키거나 누르면 연결된 고리만 남는다.</p></div>
+    <div class="prose">
+      <p>지도의 끝점은 01번 '예산과 주문 사이의 시차'다. 두 전쟁이 수요를 만들었고(05, 03), 미국의 부담 분담 압박이 유럽 예산을 키웠다(04→02). 그러나 그 예산이 주문으로 바뀌는 통로에서 유럽은 역내 우선 규칙을 세웠고(02→01), 이 규칙이 한국 수출의 폴란드 집중을 위험으로 바꾼다(02→07). 중국의 광물 통제와 새 공급국의 부상은 생산과 가격 경쟁 쪽에서 압력을 더한다(06→08, 08→07).</p>
+      <p>반대 방향의 고리도 있다. 중동 전쟁은 요격미사일 재고를 빠르게 소진시켰고(03→01), 미국의 생산 확대가 예산 공백으로 늦어질수록(04→08) 비미국 공급자의 자리가 커진다. 한국 내수 예산(11)은 수출 공백을 완충하지만, 정부의 조달 결정과 규제가 업계 구도를 바꾸는 제도 리스크(10)와 연결된다. 결국 한국 방산의 2027년 이후 실적은 '유럽의 문이 좁아지는 속도'와 '중동·미국 동맹 수요가 열리는 속도'의 차이로 결정된다고 본다 [추정].</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>연결 고리 지도</h3><span class="dm">화살표 방향은 영향의 방향 · 굵은 테두리는 상위 3개 쟁점</span></div>
+      <div class="flow-scroll map" id="mapwrap"><svg id="issuemap" viewBox="0 0 1100 490" role="img" aria-label="방산 산업 쟁점 연결 지도"></svg></div>
+      <ul class="edges" id="edges"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="players">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>국가별 위치와 정책 수단</h2><p>방산에서 각국이 어떤 위치에 있고 어떤 수단을 쓰는지 정리했다. 비상장·국영 기업은 기업 분석 대상에서 빼고 이 표에만 넣었다.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>국가·지역</th><th>시장 위치</th><th>주요 기업 (상장 여부)</th><th>정책 수단</th><th>한국과의 관계</th></tr></thead>
+      <tbody>
+        <tr><td>미국</td><td class="ph-cell">군사비 9,540억 달러(2025, −7.5%), 수출 점유율 42% (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">Lockheed Martin, RTX, Northrop Grumman, General Dynamics (상장), Anduril (비상장)</td><td class="ph-cell">FY2027 1조5천억 달러 요청, 미국 우선 무기 이전 전략, ITAR 재수출 승인 (<a class="cite" href="#src-fnn">Federal News Network</a>, <a class="cite" href="#src-wh">백악관</a>)</td><td class="ph-cell">동맹이자 최대 경쟁자. 부품 공급자, 재수출 승인권자</td></tr>
+        <tr><td>EU·독일·프랑스</td><td class="ph-cell">유럽 군사비 8,640억 달러(+14%), 독일 1,140억 달러(+24%) (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">Rheinmetall, Thales, Leonardo, Airbus (상장), KNDS, MBDA, Naval Group (비상장·국영)</td><td class="ph-cell">SAFE 1,500억 유로(역내 65%), 독일 2029년 GDP 3.5% 목표 (<a class="cite" href="#src-newdaily">뉴데일리</a>, <a class="cite" href="#src-digi24">Digi24</a>)</td><td class="ph-cell">최대 수요처이자 역내 우선 규칙의 설정자</td></tr>
+        <tr><td>폴란드</td><td class="ph-cell">군사비 GDP 4.5%, 나토 유럽 최대 수입국(17%) (<a class="cite" href="#src-sipri">SIPRI</a>, <a class="cite" href="#src-newsis">뉴시스</a>)</td><td class="ph-cell">PGZ (국영)</td><td class="ph-cell">SAFE 437억 유로, 기술 이전·현지 생산 요구 (<a class="cite" href="#src-ec">EU 집행위원회</a>, <a class="cite" href="#src-seoul">서울신문</a>)</td><td class="ph-cell">한국 수출의 58%. K2·K9·천무 현지 생산 파트너 (<a class="cite" href="#src-sipri">SIPRI</a>)</td></tr>
+        <tr><td>중국</td><td class="ph-cell">군사비 3,360억 달러(추정, 31년 연속 증가), 수출 점유율 5.6% (<a class="cite" href="#src-sipri">SIPRI</a>, <a class="cite" href="#src-taksha">Takshashila</a>)</td><td class="ph-cell">AVIC, CETC, NORINCO, CSSC 등 8개 국영 그룹 (모회사 비상장)</td><td class="ph-cell">갈륨·게르마늄·안티몬·희토류 수출통제 (<a class="cite" href="#src-spg">S&amp;P Global</a>)</td><td class="ph-cell">중동·아시아 중가 시장 경쟁자, 소재 공급처</td></tr>
+        <tr><td>러시아</td><td class="ph-cell">군사비 1,900억 달러(추정, GDP 7.5%), 수출 −64% (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">Rostec, USC (국영, 제재 대상)</td><td class="ph-cell">전시 생산, 제재 우회 공급망 (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">유럽 재무장의 원인. 빠진 수출 시장은 한국에 기회</td></tr>
+        <tr><td>우크라이나</td><td class="ph-cell">군사비 GDP 40%, 세계 수입 1위(9.7%) (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">JSC 우크라이나방산 (국영)</td><td class="ph-cell">드론 대량 생산, 서방 지원 (<a class="cite" href="#src-kyivind">Kyiv Independent</a>)</td><td class="ph-cell">직접 수출은 제한적, 탄약·포탄 간접 수요</td></tr>
+        <tr><td>한국</td><td class="ph-cell">수출 9위(3.0%), 2025년 수출 154억 달러 (<a class="cite" href="#src-sipri">SIPRI</a>, <a class="cite" href="#src-sedaily">서울경제</a>)</td><td class="ph-cell">한화에어로스페이스, 현대로템, LIG D&amp;A, KAI (상장)</td><td class="ph-cell">2027년 국방예산 72조6천억 원, 방위사업청 조달·제재 (<a class="cite" href="#src-joongang">중앙일보</a>, <a class="cite" href="#src-etoday">이투데이</a>)</td><td class="ph-cell">—</td></tr>
+        <tr><td>일본</td><td class="ph-cell">군사비 622억 달러(+9.7%), 100대 기업 6개사 +23% (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">미쓰비시중공업, 가와사키중공업 (상장)</td><td class="ph-cell">2026년 4월 살상무기 수출 해금, PAC-3 라이선스 생산 (<a class="cite" href="#src-bd">Breaking Defense</a>, <a class="cite" href="#src-keia">KEIA</a>)</td><td class="ph-cell">미국 동맹 물량의 경쟁자</td></tr>
+        <tr><td>튀르키예·이스라엘</td><td class="ph-cell">튀르키예 수출 +122%, 이스라엘 수출 7위(4.4%) (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">Aselsan, Elbit (상장), Baykar, Roketsan, IAI, Rafael (비상장·국영)</td><td class="ph-cell">국산화와 공격적 수출 금융 [추정]</td><td class="ph-cell">중동·동남아 시장 경쟁자</td></tr>
+        <tr><td>걸프 국가</td><td class="ph-cell">사우디 수입 6.8%, 카타르 6.4% (<a class="cite" href="#src-sipri">SIPRI</a>)</td><td class="ph-cell">EDGE (UAE 국영)</td><td class="ph-cell">요격미사일 긴급 조달, 현지 생산 요구 (<a class="cite" href="#src-keia">KEIA</a>)</td><td class="ph-cell">방공 수출의 핵심 고객, 분쟁 당사 지역</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="calendar">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>앞으로의 일정</h2><p>날짜가 정해진 사건부터 장기 목표까지 순서대로 나열했다.</p></div>
+    <ul class="tl">
+      <li class="lead"><span class="dt">2026-12-11</span><div><b>미국 임시예산 만료</b><small>NDAA와 임시예산 일괄 처리 가능성, 2027-03-19까지 연장 예상 (<a class="cite" href="#src-steptoe">Steptoe</a>)</small></div></li>
+      <li><span class="dt">2027-01-03</span><div><b>미국 새 의회 개원, 민주당 상·하원 장악</b><small>예산조정 국방 증액분 축소 (<a class="cite" href="#src-fnn">Federal News Network</a>)</small></div></li>
+      <li><span class="dt">2027-01-10 이후</span><div><b>중국 희토류 5종 수출통제 시행 예정</b><small>홀뮴·어븀·툴륨·유로퓸·이터븀 (<a class="cite" href="#src-spg">S&amp;P Global</a>)</small></div></li>
+      <li class="lead"><span class="dt">2027-01-27</span><div><b>중국 갈륨·게르마늄·안티몬 대미 수출 금지 유예 만료</b><small>11월 27일에서 2개월 연장 (<a class="cite" href="#src-spg">S&amp;P Global</a>)</small></div></li>
+      <li><span class="dt">2027-03-19경</span><div><b>미국 임시예산 연장 시 만료 예상</b><small>본예산과 이란 관련 보충 예산 협상 (<a class="cite" href="#src-steptoe">Steptoe</a>)</small></div></li>
+      <li><span class="dt">2028~2030</span><div><b>폴란드 K2PL 61대 현지 생산</b><small>글리비체 공장 (<a class="cite" href="#src-newdaily">뉴데일리</a>)</small></div></li>
+      <li><span class="dt">2029년</span><div><b>나토 5% 공약 재검토, 독일 GDP 3.5% 도달 목표</b><small>(<a class="cite" href="#src-csis">CSIS</a>, <a class="cite" href="#src-digi24">Digi24</a>)</small></div></li>
+      <li><span class="dt">2030년 말</span><div><b>미국 PAC-3 MSE 연 2,000발 생산 목표</b><small>의회 예산이 조건 (<a class="cite" href="#src-keia">KEIA</a>)</small></div></li>
+      <li><span class="dt">2035년</span><div><b>나토 GDP 5% 목표 시한</b><small>핵심 국방 3.5% + 관련 지출 1.5% (<a class="cite" href="#src-csis">CSIS</a>)</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec alt" id="ipe">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>정치·제도적 기회와 리스크</h2><p>국제정치경제 관점의 질문을 하나씩 논의하고, 결론을 산업 단위의 예측으로 정리한다. 결론이 난 질문은 위에 예측과 요인 연결도로 쌓고, 아직 논의 전인 질문은 아래 카드로 둔다.</p></div>
+    <h3 class="pol-sub">논의할 질문</h3>
+    <div class="cards">
+      <div class="rcard"><span class="chip opp">02 · 04 · 08</span><h3>동맹 구조와 무기 이전</h3><p>무기 수출은 동맹을 따라가는가, 동맹을 만드는가. 미국이 '자국 방위에 투자한 동맹'을 우선할 때, 한국은 미국 동맹망 안의 보완 공급자로 자리 잡는가, 아니면 미국 업체의 경쟁자로 견제받는가.</p><span class="src">추가 조사: 미국 우선 무기 이전 전략 시행 지침, 미국산 부품의 재수출 승인 사례</span></div>
+      <div class="rcard"><span class="chip risk">02 · 07</span><h3>유럽의 전략적 자율성과 역내 우선</h3><p>SAFE의 65% 규칙과 제3국 참여 비용(캐나다 약 1천만 유로, 영국 결렬)은 비EU 공급자를 얼마나 배제하는가. 한국이 별도 참여협정을 맺는다면 어떤 값을 치러야 하는가.</p><span class="src">추가 조사: EU·캐나다 SAFE 참여협정 조문, EDIP 역내 조건, 한-EU 안보방위 파트너십</span></div>
+      <div class="rcard"><span class="chip risk">06</span><h3>상호의존의 무기화: 광물과 수출통제</h3><p>중국의 광물 통제와 미국의 ITAR가 방산 공급망에서 어떻게 맞물리는가. 양쪽 통제 사이에 낀 제3국 방산업체는 어느 쪽 공급망에 편입되는가.</p><span class="src">추가 조사: 중국 상무부 통제 품목 공고, 미국 국방 공급망 광물 비축 계획</span></div>
+      <div class="rcard"><span class="chip mit">01 · 04</span><h3>재무장 예산의 국내 정치</h3><p>미국 중간선거 이후의 의회, 유럽 각국의 재정 규칙과 부채 부담이 GDP 5% 공약을 얼마나 버티게 하는가. 2029년 재검토에서 목표가 낮아질 조건은 무엇인가.</p><span class="src">추가 조사: 나토 회원국 연간 국가 계획, 독일 예산과 부채 제동 예외, 미국 FY2027 세출 결과</span></div>
+      <div class="rcard"><span class="chip opp">03 · 05</span><h3>전쟁 종결 시나리오와 수요의 성격</h3><p>우크라이나 휴전과 호르무즈 봉쇄 해소는 수요를 어떻게 바꾸는가. 긴급 소모 수요가 재고 재건 수요, 다시 억지 수요로 바뀔 때 품목과 고객이 어떻게 달라지는가.</p><span class="src">추가 조사: 전후 재고 재건 사례(걸프전 이후 등), 협상 의제와 안전 보장 조항</span></div>
+      <div class="rcard"><span class="chip mit">02 · 10</span><h3>국가와 방산 기업, 현지화의 대가</h3><p>국영·국가 지분 기업(PGZ, KNDS, Leonardo, KAI)과 오프셋 요구가 늘 때, 현지 생산은 수출국 산업에 무엇을 남기는가. 공동화인가, 공급망 네트워크의 확장인가.</p><span class="src">추가 조사: 폴란드·루마니아 오프셋 계약 조건, 국내 협력업체 수출 연계 비율</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="apply">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>기업 분석 점검표</h2><p>앞의 쟁점이 개별 방산 기업의 숫자에서 어디에 나타나는지 정리했다. 산업 단위의 분석이지만, 개별 기업을 분석할 때 어떤 항목과 자료를 보면 되는지 참고할 수 있도록 쟁점별로 묶었다.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>쟁점</th><th>기업 분석에서 확인할 것</th><th>확인할 숫자·자료</th></tr></thead>
+      <tbody>
+        <tr><td>01 예산과 주문의 시차</td><td class="ph-cell">수주잔고 소진 연수, 2027~28년 매출을 받칠 신규 계약 후보와 시점</td><td class="ph-cell">신규 수주, 수주잔고, 잔고/매출 배수</td></tr>
+        <tr><td>02 유럽 역내 우선</td><td class="ph-cell">유럽 매출 중 현지 생산 비중, 합작법인 지분과 이익 배분, SAFE 사업 노출</td><td class="ph-cell">지역별 매출, 해외 법인 손익, 합작 계약 공시</td></tr>
+        <tr><td>03 중동 방공</td><td class="ph-cell">요격미사일·방공 체계 생산 능력과 증설 일정, 중동 고객 비중</td><td class="ph-cell">공장 가동률, 설비투자, 중동 수주 공시</td></tr>
+        <tr><td>04 미국 정책</td><td class="ph-cell">미국 매출과 미국산 부품 의존도, 재수출 승인이 필요한 체계</td><td class="ph-cell">미국 법인 손익, 부품 조달처</td></tr>
+        <tr><td>05 우크라이나</td><td class="ph-cell">탄약·포병 등 긴급 수요 품목의 매출 비중, 휴전 시 감소분</td><td class="ph-cell">품목별 매출, 동유럽 고객 구성</td></tr>
+        <tr><td>06 광물 통제</td><td class="ph-cell">중국산 소재·부품 의존, 재고와 대체 조달처</td><td class="ph-cell">원재료비 비중, 재고자산 추이</td></tr>
+        <tr><td>07 수출 집중</td><td class="ph-cell">상위 고객 국가 비중, 정책 금융과 선수금 구조</td><td class="ph-cell">국가별 수주, 계약부채(선수금)</td></tr>
+        <tr><td>08 경쟁국</td><td class="ph-cell">입찰에서 겹치는 경쟁사와 수주·탈락 이력</td><td class="ph-cell">입찰 결과 기사, 가격·납기 조건</td></tr>
+        <tr><td>09 드론·AI</td><td class="ph-cell">대드론·무인체계 제품군과 연구개발 투자</td><td class="ph-cell">R&amp;D 비용, 신사업 수주</td></tr>
+        <tr><td>10·11 국가와 내수</td><td class="ph-cell">국내 매출 비중, 방위사업청 제재·소송, 국가 지분과 지배구조 변화</td><td class="ph-cell">국내 수주, 소송 공시, 주주 구성</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="src">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>출처</h2></div>
+    <div class="ph"><span class="lab">주요 출처 · 필자 계산은 따로 표기</span><ul class="srcs">
+      <li id="src-sipri"><b>SIPRI</b>: <a href="https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf">군사비 2025 보고서 (2026-04)</a>, <a href="https://www.sipri.org/media/press-release/2024/world-military-spending-rises-unprecedented-24-trillion">2023년 군사비 2조4,430억 달러 (2024-04)</a>, <a href="https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf">Top 100 방산 기업 2025 (2026-12)</a>, <a href="https://www.sipri.org/sites/default/files/2026-03/fs_2603_at_2025.pdf">국제 무기 이전 동향 2025 (2026-03)</a>, <a href="https://www.sipri.org/media/press-release/2026/global-arms-flows-jump-nearly-10-cent-european-demand-soars">무기 이전 보도자료: 유럽 수요 급증 (2026-03)</a></li>
+      <li id="src-csis"><b>CSIS</b>: <a href="https://www.csis.org/analysis/what-does-nato-defense-spending-look-heading-ankara-summit">앙카라 정상회의 앞 나토 국방비 (2026-07)</a></li>
+      <li id="src-yna"><b>연합뉴스</b>: <a href="https://supple.kr/news/cmxay4gvrspqodgw0vii0eosb">K방산 수주 급감·시총 약 100조 원 감소, KB증권 인용 (2026-12-06)</a></li>
+      <li id="src-morningstar"><b>Morningstar</b>: <a href="https://global.morningstar.com/en-gb/stocks/european-defense-overreaction-potential-ukraine-deal-ignores-real-drivers-demand">유럽 방산주, 평화 협상 소식에 대한 과잉 반응</a>, <a href="https://global.morningstar.com/en-gb/stocks/when-will-defense-stocks-rebound">유럽 방산주는 언제 반등하나 (2026)</a></li>
+      <li id="src-newdaily"><b>뉴데일리</b>: <a href="https://biz.newdaily.co.kr/site/data/html/2026/09/16/2026091600107.html">SAFE 65% 조건과 K-방산 현지 생산 (2026-09-16)</a></li>
+      <li id="src-dn"><b>Defense News</b>: <a href="https://www.defensenews.com/global/europe/2026/04/30/romania-picks-rheinmetalls-lynx-combat-vehicle-in-4-billion-acquisition/">루마니아, 라인메탈 링스 선정 (2026-04-30)</a></li>
+      <li id="src-wh"><b>백악관</b>: <a href="https://www.whitehouse.gov/fact-sheets/2026/02/fact-sheet-president-donald-j-trump-establishes-the-america-first-arms-transfer-strategy">미국 우선 무기 이전 전략 팩트시트 (2026-02-06)</a></li>
+      <li id="src-keia"><b>KEIA</b>: <a href="https://keia.org/analysis/can-south-korea-fill-the-middle-easts-missile-defense-gap/">한국은 중동 미사일 방어 공백을 메울 수 있나 (2026-05-22)</a></li>
+      <li id="src-fnn"><b>Federal News Network</b>: <a href="https://federalnewsnetwork.com/congress/2026/11/while-350-billion-reconciliation-bill-is-dead-top-republican-says-there-is-path-for-smaller-package/">3,500억 달러 국방 예산조정안 무산 (2026-11)</a></li>
+      <li id="src-joongang"><b>중앙일보</b>: <a href="https://www.koreajoongangdaily.com/korea/defense-budget-for-2027-at-record-726-trillion-won-eye-on-opcon-transfer/13004263">2027년 국방예산 72조6천억 원 (2026-12-03)</a></li>
+      <li id="src-seoul"><b>서울신문</b>: <a href="https://m.seoul.co.kr/news/2026/02/17/20260217500053">폴란드 "무기 팔려면 투자하라" (2026-02-17)</a></li>
+      <li id="src-ec"><b>EU 집행위원회</b>: <a href="https://defence-industry-space.ec.europa.eu/poland-receives-first-eu66-billion-payment-under-safe-2026-05-29_en?prefLang=nl">폴란드 SAFE 첫 66억 유로 지급 (2026-05-29)</a></li>
+      <li id="src-euronews"><b>Euronews</b>: <a href="https://euronews.com/my-europe/2026/02/20/did-the-eu-charge-the-uk-billions-more-than-canada-to-join-its-defence-loan-scheme">캐나다·영국 SAFE 참여 비용 (2026-02-20)</a></li>
+      <li id="src-mtn"><b>MTN</b>: <a href="https://news.mtn.co.kr/article/2026110217432582162">K-방산, 유럽의 벽을 넘을 다섯 가지 열쇠 (2026-11-02)</a></li>
+      <li id="src-aljazeera"><b>Al Jazeera</b>: <a href="https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next">호르무즈 공격 격화와 전망 (2026-12-04)</a></li>
+      <li id="src-kt"><b>Korea Times</b>: <a href="https://www.koreatimes.co.kr/southkorea/defense/20260429/south-korea-faces-export-readiness-trade-off-amid-gulf-defense-push">걸프 방산 수요와 자국 전력 사이의 선택 (2026-04-29)</a></li>
+      <li id="src-axios"><b>Axios</b>: <a href="https://www.axios.com/2026/04/08/pentagon-budget-request-2027-trump">1조5천억 달러 국방 예산 요청 내역 (2026-04-08)</a></li>
+      <li id="src-steptoe"><b>Steptoe</b>: <a href="https://www.steptoe.com/en/news-publications/the-topline-steptoe-appropriations-newsletter-december-4-2026.html">세출 뉴스레터, 임시예산과 NDAA (2026-12-04)</a></li>
+      <li id="src-kyivpost"><b>Kyiv Post</b>: <a href="https://www.kyivpost.com/post/92289">크렘린, 연내 협상 없다 (2026-12-07)</a></li>
+      <li id="src-spg"><b>S&amp;P Global</b>: <a href="https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027">중국, 대미 광물 수출 금지 유예 2027년 1월까지 연장 (2026-11-24)</a></li>
+      <li id="src-sedaily"><b>서울경제</b>: <a href="https://en.sedaily.com/politics/2026/03/25/koreas-defense-exports-hit-154b-in-2025-set-to-grow-further">2025년 방산 수출 154억 달러 (2026-03-25)</a></li>
+      <li id="src-taksha"><b>Takshashila</b>: <a href="https://takshashila.org.in/content/blogs/SIPRI-China-2026.html">SIPRI 2026 중국 무기 이전 분석</a></li>
+      <li id="src-bd"><b>Breaking Defense</b>: <a href="https://breakingdefense.com/2026/04/japan-loosens-arms-exports-rules-in-major-shift/">일본, 무기 수출 규정 대폭 완화 (2026-04)</a></li>
+      <li id="src-kyivind"><b>Kyiv Independent</b>: <a href="https://kyivindependent.com/ukraines-drone-production-jumps-370-in-2026-says-defense-ministry/">우크라이나 드론 인도량 증가 (2026-10-11)</a></li>
+      <li id="src-thestar"><b>The Star</b>: <a href="https://www.thestar.com.my/business/business-news/2026/07/03/knds-puts-off-listing-cites-tough-market">KNDS 상장 연기 (2026-07-03)</a></li>
+      <li id="src-tf"><b>더팩트</b>: <a href="https://news.tf.co.kr/read/economy/2345113.htm">한화 KAI 지분 13.61% (2026-07-21)</a></li>
+      <li id="src-etoday"><b>이투데이</b>: <a href="https://etoday.co.kr/news/view/2649372">LIG D&amp;A 2년 입찰 제한 집행정지 (2026-11-17)</a></li>
+      <li id="src-digi24"><b>Digi24</b>: <a href="https://www.digi24.ro/stiri/externe/ue/obiectiv-indraznet-al-germaniei-crestere-cu-o-treime-a-bugetului-pentru-aparare-in-2027-si-atingerea-tintei-nato-cu-6-ani-mai-devreme-3849717">독일 2027 국방예산과 2029년 나토 목표 (2026-07-06)</a></li>
+      <li id="src-newsis"><b>뉴시스</b>: <a href="https://www.newsis.com/view/NISX20260309_0003540295">SIPRI 무기 이전: 나토 유럽 수입 143% 증가 (2026-03-09)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 산업 기초 · 방위산업 · 2026-12-08 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* who makes, who sells: stacked bars */
+const rows=[['100대 기업 매출 비중, 2025',[['미국',46,'var(--bar-2)'],['유럽',24,'var(--bar)'],['중국',13,'var(--bar-3)'],['러시아',6,'var(--bar-3)'],['아시아(중국 제외)',6,'var(--peri)'],['중동',5,'var(--bar)']],'아시아(중국 제외) 6%에 한국 4개사 163억 달러(약 2%)가 들어 있다.'],
+ ['무기 수출 점유율, 2021~25',[['미국',42,'var(--bar-2)'],['프랑스',9.8,'var(--bar)'],['러시아',6.8,'var(--bar-3)'],['독일',5.7,'var(--bar)'],['중국',5.6,'var(--bar-3)'],['이탈리아',5.1,'var(--bar)'],['이스라엘',4.4,'var(--bar-3)'],['영국',3.4,'var(--bar)'],['한국',3.0,'var(--peri)'],['기타',14.2,'var(--raised)']],'이탈리아 5.1%, 이스라엘 4.4%, 영국 3.4%, 한국 3.0%(9위), 기타 14.2%.']];
+$('shares').innerHTML=`<div class="stk">${rows.map(([t,segs,note])=>`<div class="stk-r"><span class="stk-t">${t}</span><div class="stk-b">${segs.map(([k,v,c])=>`<span class="sg" style="width:${v}%;background:${c}" title="${k} ${v}%">${v>=12?`<em>${k} ${v}%</em>`:v>=5.5?`<em${c==='var(--peri)'?' style="color:#fff"':''}>${v}</em>`:''}</span>`).join('')}</div><span class="stk-n">${note}</span></div>`).join('')}
+<div class="stk-lg"><span><i style="background:var(--peri)"></i>한국 포함</span><span><i style="background:var(--bar-2)"></i>미국</span><span><i style="background:var(--bar)"></i>유럽·서방</span><span><i style="background:var(--bar-3)"></i>중국·러시아·기타</span></div></div>`;
+
+/* revenue growth by country group */
+(function(){const d=[['일본',23],['러시아',21],['독일',20],['한국',18],['유럽',13],['이스라엘',12],['인도',7.7],['미국',3.6],['중국',3.2]];
+ const w=640,h=260,P={l:36,r:16,t:24,b:32},iw=w-P.l-P.r,ih=h-P.t-P.b,y=x=>P.t+(1-x/25)*ih,bw=iw/d.length;let s='';
+ [0,10,20].forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(t)+4,t,{a:'end'});});
+ d.forEach(([n,v],i)=>{const x=P.l+bw*i+bw*.24,b=bw*.52,hi=n==='한국';
+  s+=`<rect x="${x}" y="${y(v)}" width="${b}" height="${y(0)-y(v)}" rx="4" style="fill:${hi?'var(--peri)':'var(--bar)'}"><title>${n} +${v}%</title></rect>`;
+  s+=T(x+b/2,y(v)-8,'+'+v,{c:hi?'var(--peri-ink)':'var(--t2)',w:hi?500:400})+T(P.l+bw*i+bw/2,h-P.b+20,n,{f:'var(--f)'});});
+ s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(7.7)}" y2="${y(7.7)}" style="stroke:var(--t2)" stroke-dasharray="3 4"/>`;
+ $('growth').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="2025년 100대 방산 기업 매출 증가율, 국가·지역별">${s}</svg><p class="cap">점선은 100대 기업 전체 증가율 7.7%다. 유럽은 러시아를 뺀 27개사 합계, 각국은 100대에 든 자국 기업 합계다(<a class="cite" href="#src-sipri">SIPRI</a>).</p>`;})();
+
+/* spending and imports */
+const sp=[['미국',954,'−7.5%'],['중국',336,'+7.4%'],['러시아',190,'+5.9%'],['독일',114,'+24%'],['인도',92.1,'+8.9%'],['영국',89.0,'−2.0%'],['우크라이나',84.1,'+20%'],['사우디',83.2,'+1.4%'],['프랑스',68.0,'+1.5%'],['일본',62.2,'+9.7%'],['한국',47.8,'+2.6%',1],['폴란드',46.8,'+23%']];
+$('spend').innerHTML=sp.map(([n,v,m,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v/954*100}%"></span></span><span class="vl">${fmt(v,v<100?1:0)}</span><span class="vl sm">${m}</span></li>`).join('');
+const im=[['우크라이나',9.7,''],['인도',8.2,''],['사우디',6.8,'한국 방공 고객'],['카타르',6.4,'두 배 이상 증가'],['파키스탄',4.2,'중국산 80%'],['일본',3.9,''],['폴란드',3.6,'한국 수출의 58%',1],['미국',2.9,''],['쿠웨이트',2.8,''],['호주',2.8,'']];
+$('imp').innerHTML=im.map(([n,v,m,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v/10*100}%"></span></span><span class="vl">${fmt(v)}</span><span class="vl sm">${m}</span></li>`).join('');
+
+/* outlook phases */
+(function(){const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+(s.slice(8,10)||1));
+ const a=D('2026-07-01'),b=D('2030-01-01'),w=1100,h=132,L=8,R=8,x=t=>L+(t-a)/(b-a)*(w-L-R);let g='';
+ const ph=[['2026-07-01','2027-07-01','전환 지연','예산은 늘었지만 계약 공백, 주가 조정','var(--risk-soft)','var(--t1)'],
+  ['2027-07-01','2029-01-01','역내 계약 집행','유럽 국가 계획·SAFE가 계약으로, 현지 생산이 조건','var(--peri-soft)','var(--peri-ink)'],
+  ['2029-01-01','2030-01-01','재검토·재편','나토 5% 재검토, 종전 여부','var(--raised)','var(--t2)']];
+ ph.forEach(([s0,e0,t,d,bg,c])=>{const x0=x(D(s0)),x1=x(D(e0));g+=`<rect x="${x0+1}" y="26" width="${x1-x0-2}" height="58" rx="8" style="fill:${bg}"/>`+T(x0+14,50,t,{a:'start',f:'var(--f)',s:14,w:500,c})+T(x0+14,70,d,{a:'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+ ['2027','2028','2029'].forEach(y=>{g+=T(x(D(y+'-01-01')),16,y,{});});
+ [['2026-12-08','작성일','var(--t1)'],['2026-12-11','미국 임시예산 만료','var(--risk)'],['2027-01-27','중국 광물 통제 유예 만료','var(--risk)']].forEach(([d0,l,c],i)=>{const xx=x(D(d0));
+  g+=`<line x1="${xx}" x2="${xx}" y1="86" y2="${92+i*13}" style="stroke:${c}" stroke-width="1.2" ${i?'':'stroke-dasharray="2 3"'}/>`+`<path d="M${xx-5},86 L${xx+5},86 L${xx},80 z" style="fill:${c}"/>`+T(xx+(i?4:-4),102+i*13,l,{a:i?'start':'end',f:'var(--f)',s:11.5,c:i?'var(--t1)':'var(--t2)'});});
+ $('phase').innerHTML=`<div class="flow-scroll ph"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="필자의 방산 수요 국면 전망, 2026년 하반기부터 2029년 말까지">${g}</svg></div>`;})();
+
+/* mini charts */
+const mini=(id,label,draw)=>{const w=360,h=200;$(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${draw(w,h)}</svg>`;};
+mini('m-mil','세계 군사비 2021~2025년',(w,h)=>{const P={l:28,r:8,t:20,b:26},d=[['2021',2.11],['2022',2.24],['2023',2.44],['2024',2.72],['2025',2.89]],bw=(w-P.l-P.r)/d.length,y=v=>P.t+(1-v/3)*(h-P.t-P.b);let g='';
+ [0,1,2,3].forEach(v=>{g+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-6,y(v)+4,v,{a:'end',s:10});});
+ d.forEach(([l,v],i)=>{const xx=P.l+bw*i+bw*.22,b=bw*.56,last=i===d.length-1;
+  g+=`<rect x="${xx}" y="${y(v)}" width="${b}" height="${y(0)-y(v)}" rx="3" style="fill:${last?'var(--peri)':'var(--bar)'}"><title>${l} ${v}조 달러</title></rect>`+T(xx+b/2,y(v)-6,v.toFixed(2),{s:10.5,c:last?'var(--peri-ink)':'var(--t2)',w:last?500:400})+T(xx+b/2,h-P.b+16,l,{s:10});});return g;});
+mini('m-ord','한국 상장 방산 4사 신규 수주와 수주잔고',(w,h)=>{const P={l:32,r:8,t:20,b:40},d=[['신규 수주',[['2025',39.2,0],['2026.1~10',6.5,2]]],['수주잔고',[['2025 말',101.3,0],['2026.9 말',95.3,1]]]],gw=(w-P.l-P.r)/2,y=v=>P.t+(1-v/120)*(h-P.t-P.b);let g='';
+ [0,40,80,120].forEach(v=>{g+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-6,y(v)+4,v,{a:'end',s:10});});
+ d.forEach(([gl,bars],j)=>{const b=gw*.3;bars.forEach(([l,v,k],i)=>{const xx=P.l+gw*j+gw*.14+i*(b+gw*.12),f=k===2?'var(--risk)':k===1?'var(--bar-2)':'var(--bar)';
+  g+=`<rect x="${xx}" y="${y(v)}" width="${b}" height="${y(0)-y(v)}" rx="3" style="fill:${f}"><title>${gl} ${l} ${v}조 원</title></rect>`+T(xx+b/2,y(v)-6,fmt(v),{s:10.5,c:k===2?'var(--t1)':'var(--t2)',w:k===2?500:400})+T(xx+b/2,h-P.b+14,l,{s:9.5});});
+  g+=T(P.l+gw*j+gw/2,h-P.b+30,gl,{f:'var(--f)',s:11,c:'var(--t2)'});});return g;});
+mini('m-stk','방산주 고점 대비 하락률',(w,h)=>{const P={l:132,r:40,t:22,b:20},d=[['한국 4사 시총 합산',59.6,1,'52주 고점 대비'],['라인메탈·렝크',50,0,'2025 고점 대비, 최대'],['BAE·레오나르도·탈레스',20,0,'2025 고점 대비, 약']],bh=(h-P.t-P.b)/d.length,x=v=>P.l+v/70*(w-P.l-P.r);let g='';
+ [0,30,60].forEach(v=>{g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${P.t-8}" y2="${h-P.b}" style="stroke:var(--hair)"/>`+T(x(v),P.t-10,v?'−'+v:'0',{s:10});});
+ d.forEach(([n,v,k,m],i)=>{const yy=P.t+bh*i+bh*.22,b=bh*.44;
+  g+=`<rect x="${x(0)}" y="${yy}" width="${x(v)-x(0)}" height="${b}" rx="3" style="fill:${k?'var(--bear)':'var(--bar-2)'}"><title>${n} −${v}%</title></rect>`+T(P.l-8,yy+b/2+1,n,{a:'end',f:'var(--f)',s:11.5,c:'var(--t1)'})+T(P.l-8,yy+b/2+15,m,{a:'end',f:'var(--f)',s:10,c:'var(--t3)'})+T(x(v)+6,yy+b/2+4,'−'+v,{a:'start',s:10.5,c:k?'var(--bear)':'var(--t2)',w:k?500:400});});return g;});
+
+/* issue map */
+const N={5:['우크라이나 전쟁·협상','전쟁',60,40],3:['중동 전쟁·방공','안보·공급',60,170],4:['미국 예산·이전 정책','정치·예산',60,300],6:['광물·수출통제','공급망',60,430],
+ 2:['유럽 역내 우선 조달','산업정책·통상',450,40],8:['새 공급국의 부상','경쟁',450,160],9:['드론·AI 가격 구조','기술',450,280],11:['한국 국방예산','내수',450,400],
+ 1:['예산과 주문의 시차','시장',840,100],7:['한국 수출 집중','수출 구조',840,260],10:['국가 지분·규제','국가·제도',840,420]};
+const W=200,H=52,top3=[1,2,3];
+const E=[[5,1,'휴전 기대가 긴급 수요와 주가를 흔듦'],[5,2,'러시아 억지가 역내 재무장 명분'],[5,9,'드론전 확산'],[3,1,'요격미사일 소모가 방공 주문으로'],[3,7,'중동 방공이 수출처 분산 기회'],
+ [4,2,'부담 분담 압박이 유럽 예산 확대로'],[4,8,'미국 생산 병목과 동맹 우선 이전'],[6,8,'비중국 소재 확보가 공급국 경쟁력'],
+ [2,1,'역내 우선이 비유럽 몫을 줄임'],[2,7,'폴란드 SAFE 자금과 현지화 요구'],[8,7,'경쟁 심화로 다변화 압박'],[9,1,'저가 대량 체계가 예산 배분을 바꿈'],[11,1,'내수 물량이 수출 공백 완충'],[11,10,'정부 결정이 업계 몫을 좌우']];
+const lanes={'5-1':120,'3-1':134,'3-7':246};
+const pad=n=>String(n).padStart(2,'0');
+const c=n=>({x:N[n][2],y:N[n][3],cx:N[n][2]+W/2,cy:N[n][3]+H/2});
+function path(a,b){const A=c(a),B=c(b);
+ if(A.x<400&&B.x>700){const gy=lanes[a+'-'+b];const sx=A.x+W,sy=A.cy,tx=B.x,ty=B.cy+({'5-1':-12,'3-1':4,'3-7':0}[a+'-'+b]||0);
+  return `M${sx},${sy} C${sx+100},${sy} 350,${gy} 440,${gy} L660,${gy} C760,${gy} ${tx-80},${ty} ${tx},${ty}`;}
+ const sx=A.x+W,ex=B.x,sy=A.cy,ey=B.cy,m=(sx+ex)/2;
+ return `M${sx},${sy} C${m},${sy} ${m},${ey} ${ex},${ey}`;}
+let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--bar-2)"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--peri)"/></marker></defs>`;
+[['외부 동인',60],['정책과 공급 구조',450],['시장과 기업의 결과',840]].forEach(([t,x])=>{s+=T(x,22,t,{a:'start',f:'var(--f)',s:13,c:'var(--t2)',w:500});});
+E.forEach(([a,b,l],i)=>{s+=`<path class="edge" data-a="${a}" data-b="${b}" data-i="${i}" d="${path(a,b)}"><title>${pad(a)} → ${pad(b)}: ${l}</title></path>`;});
+Object.entries(N).forEach(([k,[t,cat,x,y]])=>{const tp=top3.includes(+k);
+ s+=`<g class="node${tp?' top':''}" data-n="${k}" tabindex="0" role="button" aria-label="${pad(k)} ${t}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10"/>`+T(x+14,y+22,pad(k),{a:'start',c:'var(--peri-ink)',w:500,s:12})+T(x+40,y+22,t,{a:'start',c:'var(--t1)',f:'var(--f)',s:14,w:500})+T(x+40,y+40,cat,{a:'start',f:'var(--f)',s:12})+`</g>`;});
+const svg=$('issuemap');svg.innerHTML=s;
+$('edges').innerHTML=E.map((e,i)=>[...e,i]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(([a,b,l,i])=>`<li data-i="${i}"><span class="pr"><a href="#i${a}">${pad(a)}</a><span>→</span><a href="#i${b}">${pad(b)}</a></span><span>${l}</span></li>`).join('');
+const wrap=$('mapwrap');let lock=null;
+function hl(n){wrap.classList.toggle('dim',n!=null);svg.querySelectorAll('.edge').forEach(e=>{const on=n!=null&&(+e.dataset.a===n||+e.dataset.b===n);e.classList.toggle('hl',on);});
+ const keep=new Set([n]);E.forEach(([a,b])=>{if(a===n)keep.add(b);if(b===n)keep.add(a);});
+ svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('hl',n!=null&&keep.has(+g.dataset.n)));
+ $('edges').querySelectorAll('li').forEach(li=>{const [a,b]=E[+li.dataset.i];li.classList.toggle('hl',n!=null&&(a===n||b===n));});}
+function hlEdge(i){wrap.classList.toggle('dim',i!=null);svg.querySelectorAll('.edge').forEach(e=>e.classList.toggle('hl',i!=null&&+e.dataset.i===i));
+ svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('hl',i!=null&&(E[i][0]===+g.dataset.n||E[i][1]===+g.dataset.n)));}
+svg.querySelectorAll('.node').forEach(g=>{const n=+g.dataset.n;
+ g.addEventListener('mouseenter',()=>{if(lock==null)hl(n);});g.addEventListener('mouseleave',()=>{if(lock==null)hl(null);});
+ const tog=()=>{lock=lock===n?null:n;hl(lock);};g.addEventListener('click',tog);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
+$('edges').querySelectorAll('li').forEach(li=>{li.addEventListener('mouseenter',()=>{if(lock==null)hlEdge(+li.dataset.i);});li.addEventListener('mouseleave',()=>{if(lock==null)hl(null);});});
+})();
+
+</script>
+</body>
+</html>

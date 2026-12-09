@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삼성중공업 재무제표 심화 분석</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 조선 기업 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}
+.chip.bad::before{background:var(--risk)}
+#segments li{grid-template-columns:120px minmax(0,1fr) 64px 56px}
+#mix26 li{grid-template-columns:132px minmax(0,1fr) 40px}
+#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 150px;gap:8px}
+#costmix li{grid-template-columns:150px minmax(0,1fr) 64px 48px}
+@media (max-width:600px){#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 112px}#segments li,#costmix li{grid-template-columns:96px minmax(0,1fr) 56px 48px}#mix26 li{grid-template-columns:108px minmax(0,1fr) 32px}}
+
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+.sec.alt details.range{background:var(--card)}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">삼성중공업 심화 분석</div>
+    <div class="links">
+      <a href="#check">대조</a><a href="#quality">이익의 질</a><a href="#nonop">영업 밖 이익</a><a href="#cost">원가·인력</a><a href="#cash">자금 흐름</a><a href="#fsrisk">리스크·기회</a><a href="#revise">수정 사항</a><a href="index.html">기본 분석</a><a href="../" target="_top">산업 기초</a>
+    </div>
+  </div>
+</nav>
+
+<header class="dhero">
+  <div class="in">
+    <span class="kick">기업 분석 03 · 조선 · 심화</span>
+    <h1><span class="logo" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASEAAABgCAYAAABSbsRmAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjA4NzE1OGJhLTdhYWMtNDExMi1iZTI4LTEzODliZjNkNzIwYgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoypC1zF8SLiYK1LFc1OZ5PwAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6Yzk1OTk2MGYtMGJmNS00MThjLWI0NzAtZDI0ZTRlYTQ5NDc1bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaACqLcGKqgBYgVYsJ6yR4ikAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIIFxEsnS1LdhLZCDA75nuAQV353fmTAv43B2uL27AiLZpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2g5pOdx9gsZR+/PDWtx/kpvAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggeGIi8fbBzh6/3HNfKO5mh6QPUXtkjtLMu0t3Sq6ffRBkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTowODcxNThiYS03YWFjLTQxMTItYmUyOC0xMzg5YmYzZDcyMGIvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpkNTllNmZhMi1jM2VhLTQ3ZDUtYTQzYi0zMDdjYjcyNjJmNWNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggXESydLUt2EtkIMDvme4BBXfnd+ZMC/jcHa4vbsCItmiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIPxhXdrlKTsS1NzePzdlGv59cxpyOQgq0cpgVRfJb+NJomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIL0bOThhjaWeVeYbY8gev018VS1CfQ5yJ96vfheySpAxdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt=""></span>삼성중공업 재무제표 심화 분석</h1>
+    <p class="sub">영업이익은 깨끗해졌지만, 순이익과 현금에는 러시아 계약과 선수금이 함께 섞여 있다</p>
+    <div class="meta-row"><span>KRX 010140</span><span>2026-12-05 작성</span><span>2026년은 3Q26 잠정실적 기준 · 분기보고서 주석 일부 미확인</span></div>
+    <div class="ctas"><a class="btn alt" href="index.html">기본 분석으로</a><a class="btn alt" href="../" target="_top">조선 산업 기초</a></div>
+  </div>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">주가와 판단 · 2026-12-04 종가 기준</span></div>
+  <div class="in row judge c3" id="judge"></div>
+  <div class="in fgroup"><span class="gl">주가와 목표 주가 추이 · 2025년 12월 ~ 12개월 목표 기간</span></div>
+  <div class="in"><div class="panel pxp">
+    <div class="flow-scroll px" id="pxchart"></div>
+    <div class="pxlg"><span><i class="ln"></i>주가, 일별 종가</span><span><i class="ln mid"></i>메리츠증권 목표가</span><span><i class="dot"></i>증권사 평균 목표가</span><span><i class="ln peri"></i>필자 12개월 목표와 경로 [추측]</span><span><i class="ln peri dot2"></i>시장 기대 반영 주가 경로</span><span><i class="band"></i>시장 기대 반영 주가의 조건에 따른 가능 범위</span><span><i class="dia"></i>실적 발표</span><span><i class="dia risk"></i>제도·사업 일정</span></div>
+    <p class="cap">주가는 일별 종가다(<a class="cite" href="#src-naver">네이버페이증권</a>). 3월 4일 표식은 미국·이란 전쟁과 유가 충격으로 주가가 하루 16.1% 내린 날이다(<a class="cite" href="#src-mt">머니투데이</a>). 12월 1일 종가는 출처마다 16,370원과 16,130원으로 갈린다(<a class="cite" href="#src-naver">네이버페이증권</a>, <a class="cite" href="#src-hk">한국경제</a>). 메리츠증권 목표가는 같은 리포트의 목표가 변경 표를 따랐다(<a class="cite" href="#src-meritz">메리츠증권</a>). 증권사 평균 목표가는 7월 20일 값이 39,750원(<a class="cite" href="#src-bull">Bullstory</a>), 12월 5일 값은 머니랜드 집계에서 증권사별 최신값만 남긴 8곳 평균 29,125원이다(<a class="cite" href="#src-mland">머니랜드</a>, 필자 계산). 점선 경로는 실적 발표 때마다 목표가가 조금씩 반영된다고 가정한 필자의 그림이며 예측이 아니다. 2026년 4분기와 2027년 실적 발표일은 2026년 일정을 기준으로 한 [추정]이다(<a class="cite" href="#src-etfs">ETF쇼핑</a>).</p>
+  </div></div>
+  <div class="in fgroup"><span class="gl">밸류에이션 · 2027E, 메리츠증권 11-06 (11-05 주가 16,960원 기준으로 현재가보다 약 10% 높을 때의 배수) · 막대는 동종 3사 범위, 세로선은 삼성중공업</span></div>
+  <div class="in row val c3" id="val"></div>
+  <div class="in fgroup"><span class="gl">실적 · 연결 기준</span></div>
+  <div class="in row perf" id="kpis"></div>
+  <div class="in"><div class="note">출처: 주가(<a class="cite" href="#src-naver">네이버페이증권</a>), 밸류 배수(<a class="cite" href="#src-meritz">메리츠증권</a>), 실적(<a class="cite" href="#src-bizwatch">비즈워치</a>, <a class="cite" href="#src-dealsite">딜사이트</a>, <a class="cite" href="#src-quartr">Quartr</a>), 수주잔고(<a class="cite" href="#src-kherald">Korea Herald</a>, <a class="cite" href="#src-ibt">IB토마토</a>), 차입금(<a class="cite" href="#src-ibt">IB토마토</a>), 목표가(<a class="cite" href="#src-mland">머니랜드</a>, <a class="cite" href="#src-hk">한국경제</a>). 동종 3사는 메리츠증권이 같은 표에 넣은 국내 상장 조선사 세 곳이다. PBR 하단 1.01배는 지주 할인이 반영된 값이고 PER 상단 18.4배는 이익이 크게 줄어드는 해의 값이어서, 범위 판정은 참고용이다(<a class="cite" href="#src-meritz">메리츠증권</a>). 2026E 기준으로는 삼성중공업의 PBR(2.75배)과 EV/EBITDA(9.0배)가 동종 범위의 상단을 넘고, PER(13.4배)도 범위 위쪽에 있다(<a class="cite" href="#src-meritz">메리츠증권</a>). 이 2026E 순이익에는 반복되지 않는 선물환 청산이익이 들어 있다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 12월 14일 자사주 2,596만주를 소각하면 유통 주식 수는 그대로이고 발행주식만 8.8억주에서 약 8.54억주로 줄어, 필자의 주당 수치는 소각 후 주식 수로 계산했다(<a class="cite" href="#src-mtn">MTN</a>, 필자 계산). 등락률과 PBR은 필자 계산이며, 목표 주가와 시장 분위기는 필자의 판단이다.</div></div>
+</section>
+
+<section class="sec alt" id="summary">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>요약</h2></div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">맞는 것</span><span class="g">영업이익 회복과 차입 감소는 재무제표로 확인된다. 2026년 1~3분기 영업이익은 9,365억원이고(<a class="cite" href="#src-dealsite">딜사이트</a>), 총차입금은 2023년 말 3조6,813억원에서 9월 말 1조3,269억원으로 줄었다(<a class="cite" href="#src-ibt">IB토마토</a>).</span></li>
+      <li><span class="n">2</span><span class="t">다른 것</span><span class="g">순이익은 영업과 다른 방향으로 움직인다. 2024년 순이익은 영업이익 5,027억원의 약 11%인 539억원이었고(<a class="cite" href="#src-bull">Bullstory</a>), 2026년 3분기 순이익 4,708억원은 영업이익보다 1,324억원 많았다(<a class="cite" href="#src-bizwatch">비즈워치</a>, 필자 계산). 두 경우 모두 러시아 계약에 걸린 선물환이 원인이다(<a class="cite" href="#src-mtn">MTN</a>, <a class="cite" href="#src-shinhan">신한투자증권</a>).</span></li>
+      <li><span class="n">3</span><span class="t">숫자에서만 보이는 것</span><span class="g">'14년 만의 순현금'은 선수금이 만든 현금이다. 2026년 6월까지 최근 12개월 영업현금흐름 3.60조원 중 2.15조원이 운전자본 유입이다(<a class="cite" href="#src-sa">stockanalysis</a>). 1분기 말 결손금 약 1.5조원(<a class="cite" href="#src-ibt">IB토마토</a>)은 9월 말 약 0.8조원으로 줄었을 것으로 보이지만(필자 계산) [추정], 아직 배당가능이익은 없다. 지분 이익에 기대는 구조는 확인한 범위에서 없다(<a class="cite" href="#src-ssi">상상인증권</a>).</span></li>
+    </ol>
+    <div class="prose">
+      <span class="tagline">2026-12-05 작성 · 작성 시점 기준</span>
+      <p>삼성중공업의 영업이익은 2023년 흑자 전환 뒤 해마다 늘었지만, 순이익과 현금은 그 길을 그대로 따라가지 않았다. 2023년에는 영업이익 2,333억원을 냈지만 순이익은 적자였고, 영업현금흐름도 −5,165억원이었다(<a class="cite" href="#src-bull">Bullstory</a>). 2024년부터는 반대로 현금이 이익보다 많이 들어왔다. 영업현금흐름은 2024년 6,545억원, 2025년 1조5,628억원이고(<a class="cite" href="#src-bull">Bullstory</a>), 2026년 1~3분기에는 약 2조820억원으로 영업이익의 약 2.2배다(<a class="cite" href="#src-quartr">Quartr</a>, 필자 계산). 이 차이의 대부분은 고객이 미리 낸 선수금이다. 고선가 수주가 몰리면서 계약금이 먼저 들어온 결과이며, 발주가 줄고 매출 인식이 수주보다 빨라지면 되돌려질 수 있다. 상상인증권은 4월에 2026년 운전자본 증감을 −1,860억원으로 추정했다(<a class="cite" href="#src-ssi">상상인증권</a>).</p>
+      <p>영업 밖에서 회사를 떠받치는 자산은 없다. 관계기업 투자손익은 0으로 추정되고(<a class="cite" href="#src-ssi">상상인증권</a>), 보유 지분은 에스엔시스 15%, 삼성벤처투자 17% 정도다(<a class="cite" href="#src-etfs">ETF쇼핑</a>). 대신 순이익을 크게 흔드는 계약이 하나 있다. 러시아 즈베즈다 조선소와 맺은 쇄빙 LNG선·셔틀탱커 기자재·블록 공급 계약이 2024년 6월 해지되면서, 삼성중공업은 선수금 약 8억 달러를 쥔 채 싱가포르국제중재센터(SIAC)에서 다투고 있다(<a class="cite" href="#src-riviera">Riviera</a>). 이 계약에 대비해 팔아 둔 선물환 20억 달러는 헤지회계를 적용할 수 없게 돼 환율이 움직일 때마다 손익에 그대로 잡힌다(<a class="cite" href="#src-mtn">MTN</a>). 중재 판정과 남은 선물환 규모는 확인하지 못했다 [확인 필요].</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="check">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>기본 분석과 재무제표 대조</h2><p>기본 분석의 주장 하나마다 확인할 재무제표 항목을 정하고, 일치하는지 표시한다. 다르면 왜 다른지 적는다.</p></div>
+    <div class="prose">
+      <p>재무제표와 일치하는 주장은 영업이익과 차입 축소다. 2026년 1~3분기 영업이익 9,365억원(영업이익률 10.1%)은 잠정실적으로 확인되고(<a class="cite" href="#src-dealsite">딜사이트</a>), NICE신용평가가 공개한 9월 말 총차입금 1조3,269억원, 순차입금 2,313억원도 같은 방향이다(<a class="cite" href="#src-ibt">IB토마토</a>). 등급은 A-에서 A로 올랐다(<a class="cite" href="#src-mtn">MTN</a>). 이자비용은 2024년 2,130억원에서 2026년 1,230억원 수준으로 줄어들 것으로 추정된다(<a class="cite" href="#src-im">iM증권</a>).</p>
+      <p>기준을 바로잡아야 하는 주장은 순이익과 현금이다. 2026E PER이 높아 보이는 것도, 3분기 순이익이 영업이익보다 큰 것도 선물환 효과다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 기본 분석은 PER 대신 PBR 틀을 쓰고, 12개월 이익을 영업이익에서 출발해 추정했다. 순현금도 그대로 읽으면 오해를 낳는다. 1분기 말 현금성자산 1조6,464억원이 총차입금 1조1,958억원을 넘어 순현금으로 돌아섰지만(<a class="cite" href="#src-ibt">IB토마토</a>), 같은 시기 현금 유입은 운전자본, 즉 선수금 증가에서 나왔다(<a class="cite" href="#src-sa">stockanalysis</a>). 기본 분석은 이를 '순차입금 2,313억원, MMF 포함 시 순현금'으로 적었다. 해양 이익률은 회사가 부문 실적을 공개하지 않아 확인하지 못했다 [확인 필요].</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>기본 분석의 주장</th><th>확인한 항목</th><th>결과</th><th>차이와 이유</th></tr></thead>
+      <tbody>
+        <tr><td>영업이익이 회복됐다</td><td class="ph-cell">연결 영업이익, 영업이익률</td><td><span class="chip ok">일치</span></td><td class="ph-cell">1~3Q26 영업이익 9,365억원, 영업이익률 10.1% (<a class="cite" href="#src-dealsite">딜사이트</a>)</td></tr>
+        <tr><td>차입이 줄었다</td><td class="ph-cell">총차입금, 순차입금, 등급</td><td><span class="chip ok">일치</span></td><td class="ph-cell">총차입금 3조6,813억 → 1조3,269억원, NICE A (<a class="cite" href="#src-ibt">IB토마토</a>, <a class="cite" href="#src-mtn">MTN</a>)</td></tr>
+        <tr><td>순이익도 크게 늘었다</td><td class="ph-cell">세전이익, 영업외 손익</td><td><span class="chip part">부분</span></td><td class="ph-cell">3Q26 순이익 4,708억원 중 영업외 2,723억원은 선물환 청산이익 등. 4Q26부터 소멸 전망 (<a class="cite" href="#src-bizwatch">비즈워치</a>, <a class="cite" href="#src-shinhan">신한투자증권</a>)</td></tr>
+        <tr><td>순현금으로 돌아섰다</td><td class="ph-cell">현금흐름표의 운전자본</td><td><span class="chip part">부분</span></td><td class="ph-cell">최근 12개월 영업현금흐름 3.60조원 중 운전자본 유입 2.15조원. 러시아 선수금 8억 달러는 반환 가능성 (<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-ibt">IB토마토</a>)</td></tr>
+        <tr><td>해양이 이익의 축이다</td><td class="ph-cell">부문별 매출·이익</td><td><span class="chip no">미확인</span></td><td class="ph-cell">부문 실적 미공개. FLNG 이익률은 [확인 필요]</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="quality">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>이익의 질</h2><p>조선사는 공사 진행률에 따라 매출을 인식하고, 대금은 계약 조건에 따라 따로 들어온다. 그래서 장부상 이익과 실제로 들어온 현금이 크게 다를 수 있다.</p></div>
+    <div class="prose">
+      <p>삼성중공업은 2022~2023년에는 이익보다 현금이 적었고, 2024년부터는 많았다. 2022년 영업현금흐름은 −1조6,930억원, 2023년은 −5,165억원이었다(<a class="cite" href="#src-bull">Bullstory</a>). 운전자본이 각각 9,614억원, 7,163억원 빠져나간 결과다(<a class="cite" href="#src-sa">stockanalysis</a>). 2024년에는 운전자본이 다시 들어오고 재고자산이 1.38조원 줄면서 영업현금흐름이 6,545억원으로 돌아섰다(<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-bull">Bullstory</a>). 재고 감소는 드릴십 정리로 보인다 [추정]. 2026년 1분기에는 영업현금흐름만 1조4,888억원으로, 같은 분기 영업이익 2,731억원의 5.5배였다(<a class="cite" href="#src-ibt">IB토마토</a>, 필자 계산).</p>
+      <p>영업이익 안의 일회성은 크지 않다. 4Q25에는 12년 만의 성과급이 영업이익을 500억원 미만 줄였고(<a class="cite" href="#src-im">iM증권</a>), 1Q26 이후에는 공개된 일회성 항목이 없다. 영업 밖에는 두 건의 잠재 이익이 있다. 한국가스공사를 상대로 한 KC-1 화물창 구상권 소송 1심 승소금 3,266억원은 이익으로 잡지 않고 예수금으로 보관 중이다(<a class="cite" href="#src-ibt">IB토마토</a>). 2026년 1분기에는 잔금을 내지 않은 선주와의 원유운반선 2척(2,275억원) 계약을 해지했고, 회사는 재매각해도 손실이 없다고 밝혔다(<a class="cite" href="#src-mtn">MTN</a>). 공사손실충당부채와 계약자산·계약부채 잔액은 분기보고서 주석을 열지 못해 확인하지 못했다 [확인 필요].</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>영업이익과 영업활동현금흐름</h3><span class="dm">억원 · 2026은 1~3분기 · Bullstory, Quartr, 딜사이트</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>영업이익</span><span><i style="background:var(--peri)"></i>영업활동현금흐름</span></div>
+        <div class="chart" id="ocf"></div>
+        <p class="cap">2026년 1~3분기 영업현금흐름 약 2조820억원은 AI 요약 페이지 값이라 분기보고서 대조가 필요하다(<a class="cite" href="#src-quartr">Quartr</a>) [확인 필요].</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>현금 전환 지표</h3><span class="dm">Bullstory, stockanalysis, IB토마토, 상상인증권</span></div>
+        <ul class="adj" id="contract"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nonop">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>영업 밖 이익과 보유 지분</h2><p>본업 밖에서 들어오는 돈이 회사를 받쳐 주는지, 반대로 회사의 돈이 어디로 나가는지 본다. 넷마블이 코웨이 지분에서 나오는 이익으로 본업 부진을 버틴 것 같은 구조가 있는지가 질문이다.</p></div>
+    <div class="prose">
+      <p>삼성중공업에는 그런 구조가 없다. 연결 종속회사는 국내 1곳, 해외 8곳이고, 큰 곳은 중국 영성 블록 법인(총자산 3,890억원)과 나이지리아 법인(4,574억원)이다(<a class="cite" href="#src-etfs">ETF쇼핑</a>). 두 곳 모두 본업을 돕는 생산·현지 거점이다. 손실을 내는 곳은 지분 70%의 SHI-MCI FZE(순손실 326억원)다(<a class="cite" href="#src-etfs">ETF쇼핑</a>). 삼성 계열 지분은 에스엔시스 15%, 삼성벤처투자 17%, 삼성글로벌리서치 1% 정도로 작다(<a class="cite" href="#src-etfs">ETF쇼핑</a>). 반대 방향의 의존은 신용에서 보인다. NICE신용평가는 삼성 계열의 지원 가능성을 반영해 자체 신용도보다 한 단계 높은 등급을 준다(<a class="cite" href="#src-ibt">IB토마토</a>). 특수관계자 거래 금액은 확인하지 못했다 [확인 필요].</p>
+      <p>순이익을 흔드는 것은 지분이 아니라 선물환이다. 삼성중공업은 즈베즈다 수주 42.4억 달러 가운데(<a class="cite" href="#src-mtn">MTN</a>, IB토마토. 기본 분석의 약 35억 달러는 Riviera의 해지 기준 금액으로, 출처마다 집계 범위가 다르다) 20억 달러를 은행에 선물환으로 팔아 두었다. 계약 취소 가능성이 생기자 위험회피회계를 적용할 수 없게 돼, 2024년 4분기에 평가손실 7,440억원을 한꺼번에 반영했다(<a class="cite" href="#src-mtn">MTN</a>). 선물환 계약은 은행과 그대로 이행해야 한다(<a class="cite" href="#src-mtn">MTN</a>). 2026년에는 원화가 강해지면서 반대로 이익이 났다. 3분기 원/달러 평균 환율은 약 1,418원으로 2분기 1,502원보다 낮았고, 세전이익이 영업이익보다 2,723억원 많았다(<a class="cite" href="#src-bizwatch">비즈워치</a>). 아래 그림의 분기 순이익이 영업이익 위아래로 크게 오가는 이유다.</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>영업이익과 순이익, 분기</h3><span class="dm">억원 · 연결 잠정 · ETF쇼핑, 키움증권</span></div>
+      <div class="legend"><span><i style="background:var(--bar)"></i>영업이익</span><span><i style="background:var(--peri)"></i>순이익</span></div>
+      <div class="chart" id="ni-bridge"></div>
+      <p class="cap">4Q25에는 러시아 프로젝트 관련 환평가손실 약 700억원이 순이익을 줄였다(<a class="cite" href="#src-kiwoom">키움증권</a>). 순이익은 비지배지분을 포함한 연결 값이다(<a class="cite" href="#src-etfs">ETF쇼핑</a>).</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>보유 지분·영업 밖 항목</th><th>지분율·규모</th><th>장부·조건</th><th>회사에 주는 것</th><th>성격</th></tr></thead>
+      <tbody>
+        <tr><td>삼성중공업(영성)유한공사</td><td>100%</td><td>총자산 3,890억원, 순이익 40.5억원</td><td class="ph-cell">LNG선 블록 생산</td><td><span class="chip mit">본업 보조</span></td></tr>
+        <tr><td>SHI-MCI FZE</td><td>70%</td><td>총자산 1,864억원, 순손실 326억원</td><td class="ph-cell">해외 해양 사업 법인</td><td><span class="chip risk">손실</span></td></tr>
+        <tr><td>에스엔시스 · 삼성벤처투자</td><td>15% · 17%</td><td class="ph-cell">관계기업 손익 0 추정 (<a class="cite" href="#src-ssi">상상인증권</a>)</td><td class="ph-cell">소규모 지분</td><td><span class="chip mit">작음</span></td></tr>
+        <tr><td>즈베즈다 선수금</td><td>약 8억 달러</td><td>SIAC 중재 중, RG는 수출입은행</td><td class="ph-cell">이기면 이익 확정, 지면 반환</td><td><span class="chip risk">양면</span></td></tr>
+        <tr><td>헤지회계 미적용 선물환</td><td>20억 달러(2024년)</td><td>잔여 규모·만기 [확인 필요]</td><td class="ph-cell">원화 약세면 손실, 강세면 이익</td><td><span class="chip risk">변동성</span></td></tr>
+        <tr><td>KC-1 구상권 1심 승소금</td><td>3,266억원</td><td>예수금 보관, 가스공사 항소</td><td class="ph-cell">항소심 승소 시 영업외이익</td><td><span class="chip opp">잠재 이익</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">지분·실적은 2025년 사업보고서 기준(<a class="cite" href="#src-etfs">ETF쇼핑</a>), 즈베즈다는 Riviera·이투데이, 선물환은 MTN, KC-1은 IB토마토.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="cost">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>원가와 인력</h2><p>조선 원가는 재료비, 외주가공비, 인건비가 대부분이다. 사업보고서의 직원 현황과 노사 협상 결과로 인력 문제가 숫자에 어떻게 나타나는지 본다.</p></div>
+    <div class="prose">
+      <p>직원 수는 2022년 8,775명에서 2025년 10,589명으로 21% 늘었고, 평균 연봉은 같은 기간 8,600만원에서 1억536만원으로 23% 올랐다(<a class="cite" href="#src-etfs">ETF쇼핑</a>, 필자 계산). 2025년 급여 총액은 약 1.1조원으로 매출의 약 10%다(<a class="cite" href="#src-etfs">ETF쇼핑</a>, 필자 계산). 2026년 임금협상은 9월 23일 찬성 58.78%로 타결됐다. 기본급을 5.2% 올리고 격려금 700만원을 주며, 성과급(OPI) 재원을 경제적부가가치(EVA)의 20%에서 영업이익의 10%로 바꿨다(<a class="cite" href="#src-sbs">SBS Biz</a>). 이익이 늘수록 인건비도 자동으로 늘어나는 구조가 됐다는 뜻이다 [추정].</p>
+      <p>현장 인력은 외국인 의존이 커지고 있다. 삼성중공업의 외국인 근로자는 2024년 3,851명이다(<a class="cite" href="#src-tf">더팩트</a>). 2026년에는 경남 광역형 비자로 들어온 인도 용접공이 현장에 투입됐다(<a class="cite" href="#src-seoul">서울신문</a>). 3월에는 작업중지권을 행사할 때 협력사의 작업 손실을 원청이 보전하는 제도를 도입했다(<a class="cite" href="#src-dealsite">딜사이트</a>). 매출원가의 성격별 구성(재료비, 인건비, 외주가공비)과 사내 협력사 인원은 분기보고서 주석을 확인하지 못했다 [확인 필요].</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>인력 구성</h3><span class="dm">명 · 직영은 2025년 말(<a class="cite" href="#src-etfs">ETF쇼핑</a>), 외국인은 2024년(<a class="cite" href="#src-tf">더팩트</a>) · 집계 시점 다름</span></div>
+        <ul class="blist wide" id="costmix"></ul>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>인력 지표</h3><span class="dm">ETF쇼핑, SBS Biz, iM증권</span></div>
+        <ul class="adj" id="people"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cash">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>자금 흐름과 조달</h2><p>번 돈과 빌린 돈이 어디로 가는지. 큰 투자가 영업 현금으로 감당되는지, 차입이나 증자에 기대는지 본다.</p></div>
+    <div class="prose">
+      <p>2024년부터 들어온 현금은 차입금을 갚는 데 쓰였다. 재무활동 현금흐름은 2024년 −5,992억원, 2025년 −1조2,665억원이다(<a class="cite" href="#src-sa">stockanalysis</a>). 그 결과 총차입금은 2023년 말 3조6,813억원에서 2026년 9월 말 1조3,269억원이 됐다(<a class="cite" href="#src-ibt">IB토마토</a>). 9월 말 현금성자산은 1조955억원, 단기성 차입금은 9,472억원이고, 따로 MMF 약 9,000억원을 갖고 있다(<a class="cite" href="#src-ibt">IB토마토</a>). 적자 시기에는 증자로 자금을 메웠다. 2021년에는 무상감자와 함께 약 1조원을 유상증자했고, 현금흐름표상 그해 주식 발행 유입은 1.28조원이다(<a class="cite" href="#src-newsis">뉴시스</a>, <a class="cite" href="#src-sa">stockanalysis</a>).</p>
+      <p>앞으로의 현금 수요는 설비투자다. 2025년 설비투자는 2,256억원이었고(<a class="cite" href="#src-sa">stockanalysis</a>), 2026년 계획은 4,900억원이다(<a class="cite" href="#src-quartr">Quartr</a>). 2040년까지 거제 조선소 등에 10조원을 투자할 계획이어서 연평균 약 7,000억원이 나간다(<a class="cite" href="#src-ibt">IB토마토</a>). 자본 쪽에는 약점이 남아 있다. 2026년 1분기 결손금이 1조5,013억원이었고(<a class="cite" href="#src-ibt">IB토마토</a>), 결손금 감소 폭이 순이익과 거의 같았던 점을 감안하면 9월 말에는 약 0.8조원으로 추정되지만(필자 계산) [추정] 아직 배당가능이익은 없으며, 회사는 배당 재개를 2~3년 뒤로 본다(<a class="cite" href="#src-mtn">MTN</a>). 12월 14일로 예정된 자사주 2,596만주(9,703억원) 소각은 현금이 나가지 않는 조치다(<a class="cite" href="#src-mtn">MTN</a>).</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>순차입금, 시점별</h3><span class="dm">억원 · 양수는 순차입 · IB토마토</span></div>
+        <div class="chart" id="cf3"></div>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>재무 지표</h3><span class="dm">IB토마토, MTN, 키움증권, iM증권</span></div>
+        <ul class="adj" id="debt"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="fsrisk">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>재무제표에서 나온 리스크와 기회</h2><p>재무제표에서 드러나는 리스크와 기회를 모은다. 러시아 중재는 기본 분석의 R3와 겹치지만 재무제표 금액으로 다시 적었다. 리스크를 줄여 주는 완화 요소도 따로 표시한다.</p></div>
+    <div class="prose">
+      <p>가장 큰 재무 리스크는 러시아 중재다. 지면 약 8억 달러(약 1.1조원)와 이자를 돌려줘야 하는데, 이는 9월 말 순차입금 2,313억원을 다시 1조원대로 늘리는 규모다(<a class="cite" href="#src-ibt">IB토마토</a>, 필자 계산) [추정]. 반대로 이기면 같은 금액을 이익으로 확정할 수 있다. 결과 방향을 알 수 없어 기본 분석은 조정 요소에서 −1%만 반영했다. 두 번째는 운전자본의 되돌림이다. 선수금으로 들어온 현금은 발주가 줄면 먼저 빠져나간다(<a class="cite" href="#src-ssi">상상인증권</a>).</p>
+      <p>기회는 재무구조 개선이 이어지는 경로다. 이자비용이 줄고(<a class="cite" href="#src-im">iM증권</a>), 결손금이 해마다 줄어(<a class="cite" href="#src-ibt">IB토마토</a>) 2~3년 뒤 배당이 다시 가능해진다(<a class="cite" href="#src-mtn">MTN</a>). KC-1 항소심에서 이기면 예수금 3,266억원이 이익으로 바뀐다(<a class="cite" href="#src-ibt">IB토마토</a>). 완화 요소는 실질 순현금과 삼성 계열의 신용 지원 가능성이다(<a class="cite" href="#src-ibt">IB토마토</a>).</p>
+    </div>
+    <div class="cards">
+      <div class="rcard"><span class="chip risk">리스크</span><h3>러시아 중재 패소</h3><p>선수금 약 8억 달러와 이자 반환. RG는 수출입은행, 즈베즈다는 미국 SDN 제재 대상이라 정산 경로도 불확실</p><span class="src">Riviera, 이투데이</span></div>
+      <div class="rcard"><span class="chip risk">리스크</span><h3>선물환 손익 변동</h3><p>헤지회계가 깨진 선물환. 2024년 4분기 평가손실 7,440억원, 3Q26에는 반대로 이익. 잔여 규모 [확인 필요]</p><span class="src">MTN, 비즈워치</span></div>
+      <div class="rcard"><span class="chip risk">리스크</span><h3>선수금 되돌림</h3><p>최근 12개월 영업현금흐름의 60%가 운전자본 유입. 2026E 운전자본 −1,860억원 추정</p><span class="src">stockanalysis, 상상인증권</span></div>
+      <div class="rcard"><span class="chip opp">기회</span><h3>배당 재개 경로</h3><p>결손금 1조5,013억원(1Q26), 9월 말 약 0.8조원 추정 [추정]. 회사는 2~3년 뒤 배당가능이익 확보 예상</p><span class="src">IB토마토, MTN</span></div>
+      <div class="rcard"><span class="chip opp">기회</span><h3>영업 밖 잠재 이익</h3><p>KC-1 1심 승소금 3,266억원 예수금 보관, 중재 승소 시 선수금 확정</p><span class="src">IB토마토, Riviera</span></div>
+      <div class="rcard"><span class="chip mit">완화 요소</span><h3>실질 순현금과 계열 신용</h3><p>순차입금 2,313억원, MMF 약 9,000억원. NICE A, 계열 지원 가능성으로 한 단계 상향</p><span class="src">IB토마토</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="revise">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>기본 분석에서 고칠 점</h2></div>
+    <div class="prose">
+      <p>재무제표 확인 뒤 기본 분석에 세 가지를 반영했다. 첫째, 목표 주가의 12개월 이익을 순이익 추정이 아니라 영업이익에서 출발해 계산했다. 2026년 순이익에는 반복되지 않는 선물환 청산이익이 들어 있기 때문이다(<a class="cite" href="#src-bizwatch">비즈워치</a>, <a class="cite" href="#src-shinhan">신한투자증권</a>). 둘째, '순현금' 대신 '순차입금 2,313억원, MMF 포함 시 순현금'으로 적고 선수금 효과를 함께 밝혔다(<a class="cite" href="#src-ibt">IB토마토</a>). 셋째, 상단 밸류 지표에 2026E 순이익이 선물환 이익을 포함한다는 점을 덧붙였다(<a class="cite" href="#src-bizwatch">비즈워치</a>).</p>
+      <p>영업이익 회복과 해양 경쟁력에 대한 판단은 유지했다. 남은 의문은 순이익의 바닥이다. 러시아 중재 판정과 잔여 선물환 규모가 2026년 사업보고서에서 어떻게 정리되는지가 2027년 순이익 추정의 신뢰도를 정할 것이다.</p>
+    </div>
+    <div class="cta">
+      <div><span class="k">기본 분석</span><h3>목표 주가 산정으로 돌아가기</h3><p>조정 요소와 다른 방식 비교를 다시 확인한다</p></div>
+      <a class="btn line" href="index.html#target">목표 주가 산정 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="src">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>출처와 남은 공백</h2></div>
+    <div class="prose"><p>분기보고서 원문(DART)과 회사 IR 자료는 열지 못해, 재무 수치는 OpenDART 기반 집계 사이트, 신용평가 기사, 증권사 리포트로 교차 확인했다. 남은 공백은 9월 말 지배주주 자본과 BPS, 계약자산·계약부채와 공사손실충당부채 잔액, 잔여 선물환 규모와 만기, 즈베즈다 선수금의 회계 처리, 부문별 실적, 매출원가 구성, 특수관계자 거래, 사내 협력사 인원이다 [확인 필요].</p></div>
+    <div class="ph"><span class="lab">주요 출처 · 확인하지 못한 내용은 [확인 필요], 필자의 추론은 [추측]·[추정]</span><ul class="srcs">
+      <li id="src-naver"><b>네이버페이증권</b>: <a href="https://finance.naver.com/item/sise_day.naver?code=010140">삼성중공업 일별 시세 (2025-12-01~2026-12-04)</a></li>
+      <li id="src-mt"><b>머니투데이</b>: <a href="https://www.mt.co.kr/industry/2026/06/19/2026061807454247606">FSMR·FDC 신사업 (06-19)</a>, <a href="https://www.mt.co.kr/world/2026/03/05/2026030423365935521">미·이란 전쟁 쇼크 (03-05)</a>, <a href="https://www.mt.co.kr/article/2026072415302830480">상반기 실적 (07-24)</a>, <a href="https://www.mt.co.kr/industry/2026/04/23/2026042208045150091">국책 RG 집중 (04-23)</a></li>
+      <li id="src-hk"><b>한국경제</b>: <a href="https://www.hankyung.com/article/2026013043291">2025년 실적, 매출 10조 복귀 (01-30)</a>, <a href="https://www.hankyung.com/article/2026102942921">3Q26 실적과 조선주 시총 감소 (10-29)</a>, <a href="https://www.hankyung.com/article/2026112614536">중국 LNG선 수주와 연초 대비 하락률 (11-26)</a>, <a href="https://www.hankyung.com/article/202612011896i">자사주 소각·수주 뒤 급등 (12-01)</a>, <a href="https://www.hankyung.com/article/2026120403146">19개 증권사 목표가 하향, 피크아웃 논쟁 (12-04)</a>, <a href="https://markets.hankyung.com/stock/010140/financial-summary">재무요약, 연말 BPS·PBR</a></li>
+      <li id="src-meritz"><b>메리츠증권</b>: <a href="https://home.imeritz.com/include/resource/research/WorkFlow/20261104152618505K_02.pdf">조선 2027 Outlook, 추정치·목표가 이력 (11-06)</a></li>
+      <li id="src-bull"><b>Bullstory</b>: <a href="https://bullstory.io/blog/삼성중공업-주가-하락-이유-2026년-7월-급락의-배경">7월 하락 배경, 평균 목표가 (2026-07)</a>, <a href="https://bullstory.io/stocks/010140/financials">재무 시계열(OpenDART 기반)</a></li>
+      <li id="src-mland"><b>머니랜드</b>: <a href="https://moneyland.co.kr/stock/010140.html">증권사 목표가 집계 (12-05 조회)</a></li>
+      <li id="src-etfs"><b>ETF쇼핑</b>: <a href="https://etfshopping.com/stock/010140/company">지분·직원·출자회사 (사업보고서 기반)</a>, <a href="https://etfshopping.com/stock/010140/earnings">분기 실적 (잠정공시 기반)</a></li>
+      <li id="src-bizwatch"><b>비즈워치</b>: <a href="https://news.bizwatch.co.kr/article/industry/2026/10/29/0047">3Q26 실적, 선물환 청산이익·환헤지 (10-29)</a></li>
+      <li id="src-dealsite"><b>딜사이트</b>: <a href="https://dealsite.co.kr/articles/171634">3Q26 실적, 매출 가이던스 (10-29)</a>, <a href="https://dealsite.co.kr/articles/159635">작업중지권 손실 보전 제도 (04-06)</a></li>
+      <li id="src-quartr"><b>Quartr</b>: <a href="https://quartr.com/events/samsung-heavy-industries-co-ltd-010140-q3-2026_FYFuPICt">3Q26 실적 요약, 9M 영업현금흐름 (11-16)</a></li>
+      <li id="src-kherald"><b>Korea Herald</b>: <a href="https://biz.heraldcorp.com/article/10808443">수주 100억 달러, 잔고 359억 달러 (07-14)</a>, <a href="https://biz.heraldcorp.com/article/10903159">미 해군 MRO와 MSRA (10-15)</a></li>
+      <li id="src-ibt"><b>IB토마토</b>: <a href="https://www.ibtomato.com/ExternalView.aspx?no=20285&type=1">NICE 등급 상향, 차입금·러시아 선수금 (11-27)</a>, <a href="https://www.ibtomato.com/ExternalView.aspx?no=18863&type=1">14년 만의 순현금, 결손금 (07-13)</a></li>
+      <li id="src-mtn"><b>MTN</b>: <a href="https://news.mtn.co.kr/article/2026113014201654819">자사주 전량 소각 결의 (11-30)</a>, <a href="https://news.mtn.co.kr/article/2026113017040913666">NICE 신용등급 상향 (12-01)</a>, <a href="https://news.mtn.co.kr/news-detail/2025021915091671553">즈베즈다 선물환 평가손실 (2025-02-19)</a>, <a href="https://news.mtn.co.kr/news-detail/2026061716371774846">미국 법인 신설, 하청 베트남 이전 (06-17)</a>, <a href="https://news.mtn.co.kr/news-detail/2026040811025677333">유조선 2척 계약 해지 (04-08)</a></li>
+      <li id="src-shinhan"><b>신한투자증권</b>: <a href="https://stockhub.kr/en/news/news_3a957a348a49">3Q26 Review 요약, 선물환 정산이익 (10-30)</a></li>
+      <li id="src-sa"><b>stockanalysis</b>: <a href="https://stockanalysis.com/quote/krx/010140/financials/cash-flow-statement/">현금흐름표, 운전자본·CAPEX</a></li>
+      <li id="src-ssi"><b>상상인증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/company-report/CM0079_4366_1.pdf">1Q26 Preview, 재무 추정 (04-14)</a></li>
+      <li id="src-riviera"><b>Riviera</b>: <a href="https://www.rivieramm.com/news-content-hub/samsung-heavy-industries-terminates-us35bn-contracts-with-zvezda-seeks-compensation-85203">즈베즈다 계약 해지와 SIAC 중재 (2025-06-18)</a>, <a href="https://www.rivieramm.com/news-content-hub/imo-session-to-adopt-net-zero-climate-framework-postponed-negotiations-continue-90752">IMO 넷제로 특별회의 연기 (12-01)</a></li>
+      <li id="src-im"><b>iM증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/company-report/_02072843-010140.pdf">4Q25 Brief, 연간 실적·성과급 (02-02)</a></li>
+      <li id="src-kiwoom"><b>키움증권</b>: <a href="https://bbn.kiwoom.com/rfCR11866">4Q25 Review, 재무상태 (02-02)</a>, <a href="https://bbn.kiwoom.com/rfCI5752">조선 업종, 2026~27 추정과 컨센서스 (11-19)</a></li>
+      <li id="src-sbs"><b>SBS Biz</b>: <a href="https://biz.sbs.co.kr/amp/article/20000336497">2026 임금협상 타결 (09-23)</a>, <a href="https://biz.sbs.co.kr/amp/article/20000324383">한미조선협력센터, 콘래드·사로닉 협력 (07-24)</a></li>
+      <li id="src-tf"><b>더팩트</b>: <a href="https://news.tf.co.kr/read/economy/2292723.htm">조선업 외국인 근로자 (02-13)</a></li>
+      <li id="src-seoul"><b>서울신문</b>: <a href="https://m.go.seoul.co.kr/news/2026/06/12/20260612500167">광역형 비자 인도 용접공 (06-12)</a></li>
+      <li id="src-newsis"><b>뉴시스</b>: <a href="https://mobile.newsis.com/view/NISX20260604_0003655683">FLNG 11기 중 7기, 멀티플 FLNG (06-04)</a>, <a href="https://mobile.newsis.com/view/NISX20210504_0001430375">2021년 적자 원인 (2021-05-04)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 기업 분석 03 심화 · 2026-12-05 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* figures */
+const kpis=[
+ {k:'수주잔고, 2026년 6월 말',v:'$35.9',u:'bn',d:'35.01조원, 회사 설명 약 3년치 · 9월 말 약 35조원 (<a class="cite" href="#src-kherald">Korea Herald</a>, <a class="cite" href="#src-ibt">IB토마토</a>)'},
+ {k:'매출, 2026년 1~3분기',v:'9.28',u:'조원',d:'+18.8% · 연간 가이던스 12.8조원 (<a class="cite" href="#src-quartr">Quartr</a>, <a class="cite" href="#src-dealsite">딜사이트</a>)'},
+ {k:'영업이익률, 2026년 1~3분기',v:'10.1',u:'%',d:'+2.0%p vs 2025년 8.1% (<a class="cite" href="#src-dealsite">딜사이트</a>, <a class="cite" href="#src-kiwoom">키움증권</a>)'},
+ {k:'순차입금, 2026년 9월 말',v:'0.23',u:'조원',d:'2023년 말 2.88조원 · MMF 약 0.9조원 포함 시 순현금 (<a class="cite" href="#src-ibt">IB토마토</a>)'}];
+$('judge').innerHTML=`
+ <div class="fig"><span class="k">현재 주가</span><span class="v">15,440<small>원</small></span><span class="d"><span class="down">−6.8%</span> vs 12-03 종가 · 5월 고점 대비 −56%</span></div>
+ <div class="fig tgt2"><div class="pair"><div><span class="k">12개월 목표 주가 · 2027년 실적 기반</span><span class="v">21,330<small>원</small></span><span class="d"><span class="up">+38.1%</span> vs 현재 주가 (필자 추정)</span></div><div><span class="k">시장 기대 반영 주가 · 2028년 실적 기대 포함</span><span class="v">28,940<small>원</small></span><span class="d"><span class="up">+87.4%</span> · 머니랜드 8곳 평균 29,125원</span></div></div><details class="rv"><summary>조건에 따른 가능 범위<span class="rg"><b>12개월</b>17,236~21,330원</span><span class="rg"><b>시장 기대</b>23,314~28,940원</span></summary><ul><li class="hd"><span>조건</span><span>12개월 목표</span><span>시장 기대 반영</span></li><li><span>최저 · 검토자 산식<small>2027년 말 BPS 7,900원, 지속 ROE 15%, COE 8.5%, g 3%, 조정 0%</small></span><span>17,236원</span><span>23,314원</span></li><li><span>필자 · 최고<small>2027년 말 BPS 7,876원, 지속 ROE 16%, COE 7.8%, g 3%, 조정 0%</small></span><span>21,330원</span><span>28,940원</span></li></ul><p>검토자 네 명이 각자 제안한 산식(17,236~18,472원)과 필자 산식을 모은 최저·최고다. 시장 기대 반영 값은 각 산식의 BPS 자리에 2028년 말 BPS 10,686원을 넣어 계산했다(필자 계산). 검토자 네 명 모두 COE를 8.5%로 올렸고, 필자와의 차이는 대부분 여기서 나온다.</p></details><a class="more" href="index.html#target">산정 방식과 범위 보기</a></div>
+ <div class="fig"><span class="k">시장 분위기, 필자 판단</span><div class="senti" role="img" aria-label="약세"><span class="bull">강세</span><span class="neu">중립</span><span class="on bear">약세</span></div><span class="d">3분기 실적 뒤 19개 증권사 목표가 평균 25.8% 하향(<a class="cite" href="#src-hk">한국경제</a>). 종가는 20·60·120일 평균 아래(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산)</span></div>`;
+const vals=[
+ {k:'PER',u:'배',v:8.5,lo:4.8,hi:18.4,min:0,max:20,d:'2027E, 메리츠증권 표(주가 16,960원 기준) · 2026E 13.4배 · 현재가 기준 2027E 7.6배 (<a class="cite" href="#src-meritz">메리츠증권</a>, 필자 계산)'},
+ {k:'P/B',u:'배',v:2.66,lo:1.01,hi:2.20,min:0,max:3,d:'9월 말 추정 BPS 기준 · 2027E 2.08배, 2026E 2.75배 (<a class="cite" href="#src-meritz">메리츠증권</a>, 필자 계산) [추정]',dp:2},
+ {k:'EV/EBITDA',u:'배',v:4.7,lo:2.1,hi:8.9,min:0,max:10,d:'2026E 9.0배 · 2026E는 동종 범위 상단 초과 (<a class="cite" href="#src-meritz">메리츠증권</a>)'}];
+$('val').innerHTML=vals.map(o=>{const pc=x=>((x-o.min)/(o.max-o.min)*100).toFixed(1)+'%';const hi=o.v>o.hi,lo=o.v<o.lo;
+ return `<div class="fig${hi?' warn':''}"><span class="k">${o.k}</span><span class="v">${o.v.toFixed(o.dp||1)}<small>${o.u}</small></span><span class="d">${o.d}</span>
+ <div class="rng" aria-hidden="true"><span class="b" style="left:${pc(o.lo)};width:calc(${pc(o.hi)} - ${pc(o.lo)})"></span><span class="m" style="left:${pc(o.v)}"></span></div>
+ <div class="rng-l"><span>동종 3사 ${o.lo}~${o.hi}배</span></div>
+ <span class="flag${hi?' warn':''}">${hi?'동종사보다 높음':lo?'동종사보다 낮음':'동종사 범위 안 · 2026E는 상단'}</span></div>`;}).join('');
+$('kpis').innerHTML=kpis.map(o=>`<div class="fig"><span class="k">${o.k}</span><span class="v">${o.v}<small>${o.u}</small></span><span class="d">${o.d}</span></div>`).join('');
+
+/* price + target chart, day 0 = 2025-12-01 */
+(function(){
+const DAY=s=>Math.round((new Date(s+'T00:00:00Z')-Date.UTC(2025,11,1))/864e5);
+const daily=[["2025-12-01", 24200], ["2025-12-02", 24500], ["2025-12-03", 24700], ["2025-12-04", 24650], ["2025-12-05", 25450], ["2025-12-08", 25900], ["2025-12-09", 27050], ["2025-12-10", 26250], ["2025-12-11", 25800], ["2025-12-12", 26300], ["2025-12-15", 25700], ["2025-12-16", 24900], ["2025-12-17", 24450], ["2025-12-18", 23800], ["2025-12-19", 25400], ["2025-12-22", 24850], ["2025-12-23", 25150], ["2025-12-24", 24500], ["2025-12-26", 23950], ["2025-12-29", 24600], ["2025-12-30", 24100], ["2026-01-02", 24150], ["2026-01-05", 24450], ["2026-01-06", 24800], ["2026-01-07", 25350], ["2026-01-08", 26350], ["2026-01-09", 28650], ["2026-01-12", 28150], ["2026-01-13", 28950], ["2026-01-14", 28350], ["2026-01-15", 30150], ["2026-01-16", 29750], ["2026-01-19", 31850], ["2026-01-20", 30850], ["2026-01-21", 30550], ["2026-01-22", 30100], ["2026-01-23", 30400], ["2026-01-26", 29900], ["2026-01-27", 30300], ["2026-01-28", 30200], ["2026-01-29", 29800], ["2026-01-30", 29450], ["2026-02-02", 27400], ["2026-02-03", 28650], ["2026-02-04", 29250], ["2026-02-05", 28100], ["2026-02-06", 27500], ["2026-02-09", 27950], ["2026-02-10", 27850], ["2026-02-11", 28000], ["2026-02-12", 28150], ["2026-02-13", 27700], ["2026-02-19", 28900], ["2026-02-20", 29500], ["2026-02-23", 29250], ["2026-02-24", 29000], ["2026-02-25", 28950], ["2026-02-26", 28700], ["2026-02-27", 28950], ["2026-03-03", 28000], ["2026-03-04", 23500], ["2026-03-05", 27200], ["2026-03-06", 27600], ["2026-03-09", 28550], ["2026-03-10", 27850], ["2026-03-11", 28800], ["2026-03-12", 30850], ["2026-03-13", 30700], ["2026-03-16", 28750], ["2026-03-17", 29150], ["2026-03-18", 29100], ["2026-03-19", 28500], ["2026-03-20", 28550], ["2026-03-23", 26000], ["2026-03-24", 26400], ["2026-03-25", 26850], ["2026-03-26", 26350], ["2026-03-27", 26000], ["2026-03-30", 24500], ["2026-03-31", 24450], ["2026-04-01", 27000], ["2026-04-02", 26900], ["2026-04-03", 27900], ["2026-04-06", 27000], ["2026-04-07", 26800], ["2026-04-08", 28300], ["2026-04-09", 28150], ["2026-04-10", 28550], ["2026-04-13", 27600], ["2026-04-14", 27900], ["2026-04-15", 28100], ["2026-04-16", 28700], ["2026-04-17", 29050], ["2026-04-20", 28550], ["2026-04-21", 30200], ["2026-04-22", 31800], ["2026-04-23", 34000], ["2026-04-24", 34400], ["2026-04-27", 33450], ["2026-04-28", 33350], ["2026-04-29", 33000], ["2026-04-30", 32350], ["2026-05-04", 32250], ["2026-05-06", 31850], ["2026-05-07", 33700], ["2026-05-08", 31950], ["2026-05-11", 33950], ["2026-05-12", 31400], ["2026-05-13", 31050], ["2026-05-14", 30150], ["2026-05-15", 29300], ["2026-05-18", 29550], ["2026-05-19", 28550], ["2026-05-20", 27650], ["2026-05-21", 28650], ["2026-05-22", 29500], ["2026-05-26", 30450], ["2026-05-27", 29450], ["2026-05-28", 28400], ["2026-05-29", 27950], ["2026-06-01", 27550], ["2026-06-02", 27700], ["2026-06-04", 28400], ["2026-06-05", 27750], ["2026-06-08", 26100], ["2026-06-09", 25850], ["2026-06-10", 26000], ["2026-06-11", 25300], ["2026-06-12", 26900], ["2026-06-15", 28650], ["2026-06-16", 28100], ["2026-06-17", 28950], ["2026-06-18", 27700], ["2026-06-19", 27550], ["2026-06-22", 26200], ["2026-06-23", 24300], ["2026-06-24", 24600], ["2026-06-25", 23800], ["2026-06-26", 23000], ["2026-06-29", 24450], ["2026-06-30", 23300], ["2026-07-01", 23750], ["2026-07-02", 22950], ["2026-07-03", 23500], ["2026-07-06", 23700], ["2026-07-07", 22450], ["2026-07-08", 21150], ["2026-07-09", 20950], ["2026-07-10", 22350], ["2026-07-13", 22050], ["2026-07-14", 21250], ["2026-07-15", 21850], ["2026-07-16", 22300], ["2026-07-20", 20950], ["2026-07-21", 21250], ["2026-07-22", 21600], ["2026-07-23", 23650], ["2026-07-24", 22900], ["2026-07-27", 22650], ["2026-07-28", 20700], ["2026-07-29", 19400], ["2026-07-30", 20550], ["2026-07-31", 21350], ["2026-08-03", 20900], ["2026-08-04", 21650], ["2026-08-05", 22200], ["2026-08-06", 22100], ["2026-08-07", 22050], ["2026-08-10", 22550], ["2026-08-11", 21800], ["2026-08-12", 21750], ["2026-08-13", 22000], ["2026-08-14", 22300], ["2026-08-18", 21250], ["2026-08-19", 20600], ["2026-08-20", 20800], ["2026-08-21", 20200], ["2026-08-24", 20100], ["2026-08-25", 20450], ["2026-08-26", 20700], ["2026-08-27", 21000], ["2026-08-28", 21200], ["2026-08-31", 20900], ["2026-09-01", 21000], ["2026-09-02", 19940], ["2026-09-03", 21650], ["2026-09-04", 21400], ["2026-09-07", 21400], ["2026-09-08", 21300], ["2026-09-09", 21600], ["2026-09-10", 21350], ["2026-09-11", 21400], ["2026-09-14", 22100], ["2026-09-15", 20950], ["2026-09-16", 20350], ["2026-09-17", 21550], ["2026-09-18", 21050], ["2026-09-21", 20750], ["2026-09-22", 20700], ["2026-09-23", 20450], ["2026-09-28", 20150], ["2026-09-29", 19500], ["2026-09-30", 19840], ["2026-10-01", 19740], ["2026-10-02", 19920], ["2026-10-06", 19740], ["2026-10-07", 19510], ["2026-10-08", 18900], ["2026-10-12", 17880], ["2026-10-13", 18370], ["2026-10-14", 19090], ["2026-10-15", 17940], ["2026-10-16", 18430], ["2026-10-19", 18370], ["2026-10-20", 17220], ["2026-10-21", 17620], ["2026-10-22", 17220], ["2026-10-23", 16680], ["2026-10-26", 16220], ["2026-10-27", 16480], ["2026-10-28", 16570], ["2026-10-29", 15740], ["2026-10-30", 15930], ["2026-11-02", 17180], ["2026-11-03", 17380], ["2026-11-04", 17700], ["2026-11-05", 17010], ["2026-11-06", 16240], ["2026-11-09", 15170], ["2026-11-10", 16270], ["2026-11-11", 16520], ["2026-11-12", 16560], ["2026-11-13", 16590], ["2026-11-16", 16610], ["2026-11-17", 15840], ["2026-11-18", 15830], ["2026-11-19", 16090], ["2026-11-20", 15030], ["2026-11-23", 14530], ["2026-11-24", 14650], ["2026-11-25", 13850], ["2026-11-26", 13980], ["2026-11-27", 14620], ["2026-11-30", 15070], ["2026-12-01", 16370], ["2026-12-02", 16040], ["2026-12-03", 16570], ["2026-12-04", 15440]].map(([s,v])=>[DAY(s),v]);
+const mz=[['2025-12-01',33000],['2026-01-09',39000],['2026-01-30',40000],['2026-11-06',35000]].map(([s,v])=>[DAY(s),v]);
+const cons=[['2026-07-20',39750,'7-20 평균 39,750'],['2026-12-05',29125,'머니랜드 8곳 평균 29,125']];
+const now=DAY('2026-12-05'),end=DAY('2027-12-05'),cur=15440,tgt=21330,mkt=28940,mlo=23314,mhi=28940;
+const ev=[['2026-01-30','4Q25','e',0],['2026-04-30','1Q26','e',0],['2026-07-24','2Q26','e',0],['2026-10-29','3Q26','e',0],
+ ['2026-03-04','이란 쇼크','p',1],['2026-06-09','델핀·코랄 계약','p',1],['2026-11-30','자사주 소각','p',2],['2027-01-10','미·중 유예 만료','p',1],
+ ['2027-01-29','4Q26','f',0],['2027-04-29','1Q27','f',0],['2027-07-23','2Q27','f',0],['2027-10-28','3Q27','f',0]];
+const w=1100,h=400,P={l:52,r:120,t:20,b:84},t0=0,t1=DAY('2028-01-01'),ih=h-P.t-P.b,YM=45000;
+const x=t=>P.l+(t-t0)/(t1-t0)*(w-P.l-P.r),y=v=>P.t+(1-v/YM)*ih;let s='';
+[0,15000,30000,45000].forEach(v=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(v)+4,v?(v/10000)+'만':'0',{a:'end'});});
+for(let m=0;m<25;m+=2){const yr=2025+Math.floor((m+11)/12),mo=(m+11)%12;const t=DAY(`${yr}-${String(mo+1).padStart(2,'0')}-01`);s+=T(x(t),h-P.b+18,`${String(yr).slice(2)}.${String(mo+1).padStart(2,'0')}`);}
+s+=`<rect x="${x(now)}" y="${P.t}" width="${x(end)-x(now)}" height="${ih}" style="fill:var(--raised)" opacity=".6"/>`;
+s+=`<line x1="${x(now)}" x2="${x(now)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--t3)" stroke-dasharray="2 3"/>`+T(x(now)-6,P.t+14,'작성일 12-05',{a:'end',f:'var(--f)',s:12})+T(x(end)-6,P.t+14,'12개월 목표 기간',{a:'end',f:'var(--f)',s:12});
+const pl=a=>a.map(([t,v],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+let st='';mz.forEach(([t,v],i)=>{const nx=i<mz.length-1?mz[i+1][0]:now;st+=`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)} L${x(nx).toFixed(1)},${y(v).toFixed(1)} `;});
+s+=`<path d="${st}" fill="none" style="stroke:var(--bar-2)" stroke-width="1.5"><title>메리츠증권 목표가 이력</title></path>`+T(x(mz[2][0])+4,y(40000)-8,'메리츠증권 목표가',{a:'start',f:'var(--f)',s:12});
+s+=`<path d="${pl(daily)}" fill="none" style="stroke:var(--t1)" stroke-width="1.6"/>`;
+s+=T(x(DAY('2026-05-11')),y(35350)-10,'주가',{f:'var(--f)',s:12,c:'var(--t1)',w:500});
+cons.forEach(([s0,v,l],i)=>{const t=DAY(s0);s+=`<circle cx="${x(t)}" cy="${y(v)}" r="4.5" style="fill:var(--card);stroke:var(--t2)" stroke-width="1.5"><title>${l}원</title></circle>`+T(x(t)+(i?-8:8),y(v)-10,l,{a:i?'end':'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+const fut=ev.filter(e=>e[2]==='f').map(e=>DAY(e[0]));const lin=(v,t)=>cur+(v-cur)*(t-now)/(end-now);const path=[[now,cur],...fut.map(t=>[t,lin(tgt,t)]),[end,tgt]];const mpath=[[now,cur],...fut.map(t=>[t,lin(mkt,t)]),[end,mkt]];
+const rib=(lo,hi)=>{const ts=[now,...fut,end];return pl(ts.map(t=>[t,lin(hi,t)]))+' '+ts.slice().reverse().map(t=>`L${x(t).toFixed(1)},${y(lin(lo,t)).toFixed(1)}`).join(' ')+' Z';};
+s+=`<path d="${rib(mlo,mhi)}" style="fill:var(--peri)" opacity=".16"><title>조건에 따른 시장 기대 반영 가능 범위 ${mlo.toLocaleString('ko-KR')}~${mhi.toLocaleString('ko-KR')}원</title></path>`;
+s+=`<line x1="${x(now)}" x2="${x(end)}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--peri)" stroke-width="2"/>`;
+s+=`<path d="${pl(path)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+path.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" style="fill:var(--peri)"/>`;});
+s+=`<circle cx="${x(now)}" cy="${y(cur)}" r="4" style="fill:var(--t1)"/>`;
+s+=`<path d="${pl(mpath)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="2 3"><title>시장 기대 반영 주가 경로 28,940원</title></path>`;
+mpath.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="2.5" style="fill:var(--card);stroke:var(--peri)" stroke-width="1.2"><title>${Math.round(v).toLocaleString('ko-KR')}원</title></circle>`;});
+s+=T(x(end)+8,y(mkt)+4,'28,940',{a:'start',c:'var(--peri-ink)',w:400,s:13})+T(x(end)+8,y(mkt)+20,'시장 기대 반영',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(end)+8,y(tgt)+4,'21,330',{a:'start',c:'var(--peri-ink)',w:500,s:13})+T(x(end)+8,y(tgt)+20,'12개월 목표',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(now)-8,y(cur)+18,'15,440',{a:'end',c:'var(--t1)',w:500});
+const by=h-P.b+38;s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${by-14}" y2="${by-14}" style="stroke:var(--hair)"/>`;
+ev.forEach(([d0,l,k,row])=>{const t=DAY(d0),xx=x(t),yy=by+row*16;const c=k==='p'?'var(--risk)':k==='f'?'var(--peri)':'var(--bar-2)';
+ s+=`<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${h-P.b}" style="stroke:${c}" stroke-width="1" opacity="${k==='p'?.45:.2}"/>`;
+ s+=`<rect x="${xx-4}" y="${by-18}" width="8" height="8" transform="rotate(45 ${xx} ${by-14})" style="fill:${c}"/>`+T(xx,yy+6,l,{f:'var(--f)',s:11.5,c:k==='p'?'var(--t1)':'var(--t2)',a:row?'start':'middle'});});
+$('pxchart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="삼성중공업 주가와 목표 주가 추이, 2025년 12월부터 12개월 목표 기간까지">${s}</svg>`;const el=$('pxchart');requestAnimationFrame(()=>{el.scrollLeft=Math.max(0,x(now)/w*el.scrollWidth-el.clientWidth*.6);});})();
+
+function frame(w,h,P,yMin,yMax,ticks,labels,yFmt){
+  const iw=w-P.l-P.r, ih=h-P.t-P.b, y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;let s='';
+  ticks.forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:${t===0?'var(--bar-2)':'var(--hair)'}" stroke-width="1"/>`+T(P.l-8,y(t)+4,yFmt(t),{a:'end'});});
+  const bw=iw/labels.length;labels.forEach((l,i)=>{s+=T(P.l+bw*i+bw/2,h-P.b+20,l);});
+  return {s,y,bw,iw,ih};}
+const kr=v=>Math.round(v).toLocaleString('ko-KR');
+const sgn=v=>(v<0?'−':'')+kr(Math.abs(v));
+function bars(id,L,series,yMin,yMax,ticks,yFmt,label,w=640,h=300){
+ const P={l:56,r:16,t:24,b:32};const F=frame(w,h,P,yMin,yMax,ticks,L,yFmt);let s=F.s;const n=series.length,bw=F.bw*(n>2?.2:.3);
+ L.forEach((l,i)=>{const x=P.l+F.bw*i+(F.bw-(bw*n+4*(n-1)))/2;
+  series.forEach(([vals,c,nm,ink],j)=>{const v=vals[i];if(v==null)return;const xx=x+j*(bw+4),y0=F.y(Math.max(0,v)),y1=F.y(Math.min(0,v));
+   s+=`<rect x="${xx}" y="${y0}" width="${bw}" height="${Math.max(1,y1-y0)}" rx="3" style="fill:${c}"><title>${l} ${nm} ${sgn(v)}억원</title></rect>`;
+   s+=T(xx+bw/2,v>=0?y0-6:y1+14,sgn(v),{c:ink?'var(--peri-ink)':'var(--t2)',w:ink?500:400,s:10});});});
+ $(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg>`;}
+
+/* operating profit vs operating cash flow */
+bars('ocf',['2022','2023','2024','2025','2026 1~3Q'],[[[-8544,2333,5027,8622,9365],'var(--bar)','영업이익'],[[-16930,-5165,6545,15628,20820],'var(--peri)','영업현금흐름',1]],-20000,25000,[-20000,-10000,0,10000,20000],v=>(v/10000)+'조','영업이익과 영업활동현금흐름');
+
+/* cash conversion indicators */
+(function(){const rows=[['2023','영업현금흐름 −5,165억원, 영업이익 2,333억원','음수',''],['2024','운전자본 유입, 재고 1.38조원 감소','1.3배',''],['2025','영업현금흐름 1조5,628억원','1.8배',''],['2026 1~3분기','영업현금흐름 약 2조820억원 [확인 필요]','약 2.2배',''],['최근 12개월 운전자본 유입','2026년 6월 기준, 영업현금흐름 3.60조원 중','2.15조원','down'],['2026E 운전자본 증감','상상인증권 4월 추정','−1,860억원','down']];
+ $('contract').innerHTML=`<li class="tot"><span class="an">영업현금흐름 ÷ 영업이익</span><span class="ap"></span><span class="aw"></span></li>`+rows.map(([n,d,v,c])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap ${c}"></span><span class="aw">${v}</span></li>`).join('');})();
+
+/* quarterly OP and net */
+bars('ni-bridge',['1Q25','2Q25','3Q25','4Q25','1Q26','2Q26','3Q26'],[[[1231,2048,2381,2962,2731,3250,3384],'var(--bar)','영업이익'],[[901,2124,1403,931,1001,2228,4708],'var(--peri)','순이익',1]],0,5000,[0,1250,2500,3750,5000],v=>kr(v),'분기별 영업이익과 순이익',1100,300);
+
+/* workforce */
+(function(){const rows=[['정규직(2025년 말)',8342,79],['계약직(2025년 말)',2244,21]];
+ $('costmix').innerHTML=rows.map(([n,v,p],i)=>`<li class="${i===0?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v/8342*100}%"></span></span><span class="vl">${kr(v)}</span><span class="vl">${p}%</span></li>`).join('')+`<li><span class="nm">외국인 근로자(2024년)</span><span class="tr"><span style="width:${3851/8342*100}%"></span></span><span class="vl">3,851</span><span class="vl">별도</span></li>`;})();
+
+/* people */
+(function(){const rows=[['직원 수','2022년 8,775명 → 2025년, +21%','10,589명'],['평균 연봉','2022년 8,600만원 → 2025년, +23%','1억536만원'],['급여 총액','매출의 약 10% (필자 계산)','약 1.1조원'],['2026 임금협상','기본급 5.2%, 격려금 700만원, OPI는 영업이익의 10%','58.78% 찬성'],['성과급','4Q25, 상여 기초액의 208%','12년 만에 지급']];
+ $('people').innerHTML=rows.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');})();
+
+/* net debt over time */
+(function(){const L=['2023말','2026.3','2026.9'],v=[28831,-4506,2313];
+ const w=640,h=300,P={l:56,r:16,t:24,b:32};const F=frame(w,h,P,-10000,30000,[-10000,0,10000,20000,30000],L,v=>(v/10000)+'조');let s=F.s;
+ L.forEach((l,i)=>{const bw=F.bw*.4,x=P.l+F.bw*i+(F.bw-bw)/2,y0=F.y(Math.max(0,v[i])),y1=F.y(Math.min(0,v[i]));
+  s+=`<rect x="${x}" y="${y0}" width="${bw}" height="${Math.max(1,y1-y0)}" rx="3" style="fill:${v[i]<0?'var(--peri)':i===L.length-1?'var(--peri)':'var(--bar)'}"><title>${l} ${sgn(v[i])}억원</title></rect>`;
+  s+=T(x+bw/2,v[i]>=0?y0-6:y1+14,sgn(v[i])+'억',{c:i>0?'var(--peri-ink)':'var(--t2)',w:500,s:11});});
+ s+=T(P.l+F.bw*1.5,P.t+12,'2026.3은 현금성자산 − 총차입금, 음수는 순현금',{a:'middle',f:'var(--f)',s:11});
+ $('cf3').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="시점별 순차입금">${s}</svg>`;})();
+
+/* key financial ratios */
+(function(){const rows=[['총차입금','9월 말, 단기성 9,472억원','1조3,269억원'],['현금성자산 + MMF','9월 말','1조955억원 + 약 9,000억원'],['신용등급','NICE, 11월 말 A-/긍정적에서 상향','A/안정적'],['이자비용','2024년 2,130억원 → 2026E','약 1,230억원'],['결손금','2026년 1분기 말, 배당 불가','1조5,013억원'],['부채비율','2025년 말, 출처마다 265.0~295.3%','[확인 필요]']];
+ $('debt').innerHTML=rows.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');})();
+
+})();
+</script>
+</body>
+</html>

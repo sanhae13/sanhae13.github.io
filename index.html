@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기업과 산업 분석</title>
+<meta name="description" content="재무와 제품에 더해 각국 규제, 국제 정세, 공급망까지 엮어 보는 개인의 기업·산업 분석 글 모음.">
+<meta property="og:title" content="기업과 산업 분석">
+<meta property="og:description" content="재무와 제품에 더해 각국 규제, 국제 정세, 공급망까지 엮어 보는 개인의 기업·산업 분석 글 모음.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --deck:#F4F4F8; --risk:#E9A23B;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --deck:#D9D9EA; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--t1);font-family:var(--f);font-size:16px;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hero{background:var(--scene);color:var(--deck);padding:64px 0 48px}
+.hero .k{font-family:var(--mono);font-size:12px;letter-spacing:.02em;opacity:.8}
+.hero h1{font-size:clamp(28px,4.4vw,40px);font-weight:500;line-height:1.25;margin:10px 0 14px;color:#fff}
+.hero p{max-width:640px;margin:0;opacity:.9}
+.hero .draft{margin-top:28px;height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 12px);opacity:.5}
+main{padding:40px 0 24px}
+.ind{margin:0 0 44px}
+.ind-h{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--hair);padding-bottom:10px;margin-bottom:16px}
+.ind-h .no{font-family:var(--mono);font-size:13px;color:var(--peri-ink)}
+.ind-h h2{font-size:22px;font-weight:500;margin:0}
+.ind-h .st{margin-left:auto;font-size:13px;color:var(--t3)}
+.primer{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--hair);border-left:3px solid var(--peri);border-radius:10px;padding:18px 20px;margin-bottom:12px;text-decoration:none}
+.primer:hover{border-color:var(--peri)}
+.primer b{font-weight:500;font-size:17px}
+.primer small{display:block;color:var(--t2);font-size:14px;margin-top:2px}
+.primer .go{font-family:var(--mono);font-size:13px;color:var(--peri-ink);white-space:nowrap}
+.cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.co{background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.co .nm{display:flex;align-items:center;gap:10px}
+.co .nm img{height:22px;width:auto;max-width:72px;object-fit:contain;background:#fff;border-radius:4px;padding:3px 5px;box-sizing:content-box}
+.co .nm b{font-weight:500;font-size:17px}
+.co .nm span{font-family:var(--mono);font-size:12px;color:var(--t3);margin-left:auto}
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:var(--t2)}
+.tp div{background:var(--raised);border-radius:6px;padding:8px 10px}
+.tp strong{display:block;font-family:var(--mono);font-weight:500;font-size:15px;color:var(--t1)}
+.btns{display:flex;gap:8px}
+.btns a{flex:1;text-align:center;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;border:1px solid var(--hair)}
+.btns a.main{background:var(--peri);border-color:var(--peri);color:#fff}
+.btns a:hover{border-color:var(--peri)}
+.co.soon{opacity:.6}
+.co.soon .nm b{color:var(--t2)}
+.note{font-size:13px;color:var(--t3);margin:12px 0 0}
+footer{border-top:1px solid var(--hair);padding:24px 0 40px;font-size:13px;color:var(--t3)}
+footer .brand{font-family:var(--mono);color:var(--t2)}
+@media (max-width:560px){.hero{padding:44px 0 36px}.primer{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="k">기업 · 산업 · 국제정치경제</div>
+    <h1>기업과 산업 분석</h1>
+    <p>재무와 제품, 유통에 더해 각국 규제와 국제 정세, 공급망이 기업에 주는 2·3차 파급까지 엮어 보는 개인의 분석 글입니다. 전문 애널리스트의 리포트가 아니라, 모은 정보를 조합한 한 사람의 견해입니다.</p>
+    <div class="draft" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="ind" id="shipbuilding">
+    <div class="ind-h"><span class="no">01</span><h2>조선</h2><span class="st">기업 4곳</span></div>
+    <a class="primer" href="shipbuilding/">
+      <span><b>조선 산업 기초</b><small>글로벌 시장 구조, 중요도 순 쟁점과 이슈 연결 지도, 정치·제도적 기회와 리스크</small></span>
+      <span class="go">산업 기초 읽기 →</span>
+    </a>
+    <div class="cos">
+      <article class="co">
+        <div class="nm"><img src="assets/logos/hanwha.png" alt=""><b>한화오션</b><span>042660</span></div>
+        <div class="tp"><div>12개월 목표<strong>47,357원</strong></div><div>시장 기대 반영<strong>54,203원</strong></div></div>
+        <div class="btns"><a class="main" href="shipbuilding/hanwha-ocean/">기본 분석</a><a href="shipbuilding/hanwha-ocean/deep.html">재무 심화</a></div>
+      </article>
+      <article class="co">
+        <div class="nm"><img src="assets/logos/hdhyundai.png" alt=""><b>HD현대중공업</b><span>329180</span></div>
+        <div class="tp"><div>12개월 목표<strong>349,877원</strong></div><div>시장 기대 반영<strong>462,404원</strong></div></div>
+        <div class="btns"><a class="main" href="shipbuilding/hd-hyundai-heavy/">기본 분석</a><a href="shipbuilding/hd-hyundai-heavy/deep.html">재무 심화</a></div>
+      </article>
+      <article class="co">
+        <div class="nm"><img src="assets/logos/samsung.png" alt=""><b>삼성중공업</b><span>010140</span></div>
+        <div class="tp"><div>12개월 목표<strong>21,330원</strong></div><div>시장 기대 반영<strong>28,940원</strong></div></div>
+        <div class="btns"><a class="main" href="shipbuilding/samsung-heavy/">기본 분석</a><a href="shipbuilding/samsung-heavy/deep.html">재무 심화</a></div>
+      </article>
+      <article class="co">
+        <div class="nm"><img src="assets/logos/cssc.svg" alt=""><b>중국선박</b><span>600150.SS</span></div>
+        <div class="tp"><div>12개월 목표<strong>38.73위안</strong></div><div>시장 기대 반영<strong>43.43위안</strong></div></div>
+        <div class="btns"><a class="main" href="shipbuilding/cssc/">기본 분석</a><a href="shipbuilding/cssc/deep.html">재무 심화</a></div>
+      </article>
+    </div>
+    <p class="note">목표 주가는 각 글을 쓴 시점의 값이며, 글은 이후 따로 업데이트하지 않습니다.</p>
+  </section>
+
+  <section class="ind" id="defense">
+    <div class="ind-h"><span class="no">02</span><h2>방산</h2><span class="st">기업 분석 예정</span></div>
+    <a class="primer" href="defense/">
+      <span><b>방산 산업 기초</b><small>늘어나는 국방 예산과 역내·자국 우선 조달, 수출국 성장을 가르는 '접근권'</small></span>
+      <span class="go">산업 기초 읽기 →</span>
+    </a>
+    <div class="cos">
+      <article class="co soon"><div class="nm"><b>한화에어로스페이스</b><span>예정</span></div></article>
+      <article class="co soon"><div class="nm"><b>현대로템</b><span>예정</span></div></article>
+      <article class="co soon"><div class="nm"><b>LIG D&amp;A</b><span>예정</span></div></article>
+      <article class="co soon"><div class="nm"><b>Rheinmetall</b><span>예정</span></div></article>
+      <article class="co soon"><div class="nm"><b>Lockheed Martin</b><span>예정</span></div></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>투자 권유가 아닌 개인의 분석입니다. 수치와 출처는 각 글 안에 표기했습니다.</p>
+    <p class="brand">쓰레기산의 왕</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중국선박 재무제표 심화 분석</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 조선 기업 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}
+.chip.bad::before{background:var(--risk)}
+#segments li{grid-template-columns:120px minmax(0,1fr) 64px 56px}
+#mix26 li{grid-template-columns:132px minmax(0,1fr) 40px}
+#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 150px;gap:8px}
+#costmix li{grid-template-columns:150px minmax(0,1fr) 64px 48px}
+@media (max-width:600px){#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 112px}#segments li,#costmix li{grid-template-columns:96px minmax(0,1fr) 56px 48px}#mix26 li{grid-template-columns:108px minmax(0,1fr) 32px}}
+
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+.sec.alt details.range{background:var(--card)}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">중국선박 심화 분석</div>
+    <div class="links">
+      <a href="#check">대조</a><a href="#quality">이익의 질</a><a href="#nonop">영업 밖 이익</a><a href="#cost">원가·인력</a><a href="#cash">자금 흐름</a><a href="#fsrisk">리스크·기회</a><a href="#revise">수정 사항</a><a href="index.html">기본 분석</a><a href="../" target="_top">산업 기초</a>
+    </div>
+  </div>
+</nav>
+
+<header class="dhero">
+  <div class="in">
+    <span class="kick">기업 분석 04 · 조선 · 해외 · 심화</span>
+    <h1><span class="logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcKICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICB4bWxuczpjYz0iaHR0cDovL2NyZWF0aXZlY29tbW9ucy5vcmcvbnMjIgogICB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICAgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiCgogICB2ZXJzaW9uPSIxLjEiCiAgIGlkPSJzdmczNCIKICAgd2lkdGg9IjMxMDkuODU5MSIKICAgaGVpZ2h0PSI4MTEuMjY3NjQiCiAgIHZpZXdCb3g9IjAgMCAzMTA5Ljg1OTEgODExLjI2NzY0Igo+CgogICAgPGcKICAgICAgIGlkPSJnNDYiPgoKICAgICAgPHBhdGgKICAgICAgICAgc3R5bGU9ImZpbGw6IzAzNDM4ODtzdHJva2Utd2lkdGg6My4zODAyOCIKICAgICAgICAgZD0iTSA1OC4zNDQwOSw3ODkuNDM0MTYgQyA0NS4xOTk2NzIsNzgzLjMxNDUgMzguMDQ0MjE4LDc3Ny4xMDc1OSAzMC41OTgwNTIsNzY1LjM2NjE4IDE3LjQ5NTE5Nyw3NDQuNzA1MTIgMTUuMDk1OTQ2LDcyNi40NDQ2NCAyMC4wMTc1MTQsNjg0LjgzODYxIDM2LjM3OTIzLDU0Ni41MTk2NyA2MS44MzcwMTMsMzQwLjc3MzI0IDY1Ljk3NDY0LDMxMy40MTkyMyA3MS44NjExLDI3NC41MDM1OCA3Mi4wNTgxNTMsMjc0LjA4NDY3IDEzOS40Njc1MiwxNTcuMTgzMTEgMjIzLjU5NTY0LDExLjI4NzgyNSAyMjEuNjg0NzgsMTQuMjAxOTUyIDIzNS45NTE1OSwxMC4wNDE2NSAyNDQuNTEzMzMsNy41NDQ5ODk4IDMyMi40NTYzNCw2LjcyMDMyNDUgNDgzLjM4MDI3LDcuNDIzNzY1NSBsIDIzNC45Mjk1OCwxLjAyNjkzOTEgMTQuMDY1OTIsOC4wNTkzMjY0IGMgMjEuMDgwMjUsMTIuMDc4Mjk0IDI5LjQyMDY5LDI1LjQwMDMyNiAzMC45MzEsNDkuNDA1NDY1IDEuODI1MzksMjkuMDEyODY0IC0xOC43NDAxOCwxOTAuMTA2MDU0IC0yNS44NDY5OSwyMDIuNDYzNTY0IC0xMS45NDU2NCwyMC43NzEzOCAtMjAuMTI4MjIsMjMuNzIxOSAtNjkuMTMxOTYsMjQuOTI4MDQgLTI1LjU1NTAzLDAuNjI4OTggLTQ2Ljc2MTM2LC0wLjMxNzM4IC00OS41NjM1MiwtMi4yMTE4MiAtNC4yNDYzNCwtMi44NzA4NCAtNC4wNzg5NSwtNi43ODM5MyAxLjI1ODY5LC0yOS40MjQ5MyAzLjM4NTk2LC0xNC4zNjI1NiA2LjMwOTQ2LC0zOS45NDQ5NiA2LjQ5NjYzLC01Ni44NDk3OSAwLjI4MjkzLC0yNS41NTM5NiAtMC45MTA3NSwtMzMuMTA0MzEgLTcuMDc5ODcsLTQ0Ljc4MjcyIC0xOS42NzQxMiwtMzcuMjQzODkgLTYyLjA2NTQ1LC00NC40MDE0MiAtMTE0LjUxNjE2LC0xOS4zMzU0IC0yNy4xMjY3LDEyLjk2Mzc2IC02Ni4xMTQ4LDUyLjY3MzA5IC04NS41ODEwNiw4Ny4xNjQxNiAtNDEuNDE1NzksNzMuMzgyMTMgLTY0LjU1NDczLDIwMC4xNjQ1MyAtNTAuNjg0NTIsMjc3LjcwOTc4IDUuNTMyMDMsMzAuOTI4NDMgMjcuNjkyNjIsNzIuOTIxNzQgNDguMzI0LDkxLjU3MTc0IDIwLjE4NTI1LDE4LjI0NjcyIDUwLjI2NjU4LDMzLjM2MjQgNzYuMTcwMDUsMzguMjc0ODYgMjguMTQwOTQsNS4zMzY4MiAxNTYuODcyOTUsNC4zMDQ4OSAxODEuMjE0MTMsLTEuNDUyNjQgMTEuMTU0OTIsLTIuNjM4NTIgMjEuNDYxMzQsLTMuNjQwNzQgMjIuOTAzMTYsLTIuMjI3MTQgMy4zODc4MiwzLjMyMTU3IC05LjkzMDI1LDg5LjAzODE1IC0xNi42NzEwMSwxMDcuMjk2NSAtNy43ODc0OSwyMS4wOTM1NCAtMjIuNjQ4MTUsMzYuODEwMzMgLTQ1LjY5Mzk3LDQ4LjMyNjQ3IGwgLTIwLjc3MjkxLDEwLjM4MDM0IC0yNjkuMDM3NTYsLTAuMDMzOCAtMjY5LjAzNzU2MywtMC4wMzM4IC0xNy43MTIyNDcsLTguMjQ2MyB6IG0gNzc5Ljk4OTg5LDIuOTI3NjMgYyAtMjcuNjkzNjcsLTEyLjAwOTUzIC00MS44NDQyNywtMzUuNzYyMTMgLTQyLjEwMjU2LC03MC42NzE2MiAtMC4xNjQ2MiwtMjIuMjQ0OTkgNy4yOTM5NywtODkuNjI1MDMgMTAuMjU2MjgsLTkyLjY1NDI3IDAuNzQ1OCwtMC43NjI2NiA3LjA3MDA3LDAuMzIxODEgMTQuMDUzODYsMi40MTAwMSA2Ljk4MzgzLDIuMDg4MTMgMjYuMzg4LDUuMzYxNjMgNDMuMTIwNCw3LjI3NDQgMzkuMzgzMDIsNC41MDIwOSAyNTUuNTY4NjQsNC40NTQ0MyAyNzUuMTU1MTQsLTAuMDYwNSAzMS45NzQxLC03LjM3MDcgNDYuOTYyNSwtMjguOTgyMzcgNDkuODYyNywtNzEuODk2ODQgMS44NTk0LC0yNy41MTMwMiAtMy42MDM0LC00Mi4yMzUzMyAtMjAuMTg5MiwtNTQuNDA5ODIgLTkuMjIyOCwtNi43Njk4MyAtMTQuNTIwNywtNy4wNTY2MSAtMTYwLjU2MzMsLTguNjkwOTggLTE0MS4xNjg1MywtMS41Nzk4NCAtMTUxLjY0MzkyLC0yLjEwODk5IC0xNjAuNDk0NDUsLTguMTA3NiAtMTMuMDE1MiwtOC44MjEyNSAtMTkuMjc0OTQsLTIyLjM3NjE5IC0xOS4yMDM1OCwtNDEuNTgzNjkgQyA4MjguMzUzNjYsNDIwLjQ1MDQxIDg0Ny42MDQzLDI4NS4xMzczMSA4NTQuMzk3NjUsMjcwLjAzMTMgODY2LjE5MDUxLDI0My44MDgwOCA5OTMuODIwODIsMjUuNjQ4MTcyIDEwMDIuNDg2NCwxNi45MDE0MDkgbCA4LjM3MjMsLTguNDUwNzA0NCBoIDI0Mi40NTggMjQyLjQ1NzkgbCAxNC4wODE2LDcuNTI5MTA2NCBjIDE1LjkyNjcsOC41MTU3MzkgMjcuMjQyNywyMi42MjQ3NDIgMzIuMDE4NiwzOS45MjE2ODEgMy4xNzYsMTEuNTAyNTM4IDEuNjYwNSwyNy40MDExOTcgLTE1LjkzOCwxNjcuMTk3MTA4IC01LjExOTksNDAuNjcwNDggLTguNjkxNiw0OS4xMDk5MiAtMjYuMzY5OCw2Mi4zMDg2MyAtOC4yMzE2LDYuMTQ1NzMgLTE1LjA2NTgsNy4wNjkxMyAtNTguOTQ2MSw3Ljk2NDQ3IC0yNy4yOTkzLDAuNTU3MDEgLTUxLjU4MDIsLTAuMzEyNDEgLTUzLjk1NzcsLTEuOTMyMDggLTMuNDg3NCwtMi4zNzU3OCAtMy4zMzM3LC03LjE0MDM2IDAuNzk1MSwtMjQuNjU3IDcuNTY1NCwtMzIuMDk2MTYgNi43MjQ4LC03NS41MjUxMyAtMS44MjY5LC05NC4zODgyNSAtMTQuNzk3NSwtMzIuNjM5ODYgLTM1Ljg4OTksLTQ1LjI4MzgxIC03NS43NzIzLC00NS40MjIwMiAtMzUuOTA2OCwtMC4xMjQ0MyAtNjMuMzM0MSwxMi4yMjcxNCAtOTIuMTU4NCw0MS41MDI0NCAtNTQuNjQxNSw1NS40OTY0OSAtNzYuMjYzNywxNjQuMzgzNDUgLTM5LjE4MTIsMTk3LjMxMTc5IDE5LjA0MjIsMTYuOTA4OTkgMjUuNDQyNywxNy42ODk3MyAxNjAuMDcyLDE5LjUyNjQxIDExMi43NTMyLDEuNTM4MTkgMTI3Ljk2ODIsMi4zODkyOCAxMzcuNjg5Myw3LjcwMiAyNC41NjUsMTMuNDI1MTYgMjUuNzkyOCwyOS43NTgzOCAxMC44NjU0LDE0NC41NDIxNCAtNS42NzUxLDQzLjYzOTM3IC0xMi41Njg1LDk3LjU5NzgzIC0xNS4zMTg2LDExOS45MDc2OSAtOS45ODkyLDgxLjAzNjI3IC0xNC40MTM3LDk1LjMxNjkxIC0zNS43NTY4LDExNS40MTAyNSAtNi4yMDUxLDUuODQxODQgLTE3LjY4NjMsMTMuODI3NzYgLTI1LjUxMzYsMTcuNzQ2NDggLTE0LjEyOSw3LjA3MzY1IC0xNi4xOTg5LDcuMTI0MDIgLTI4Ny4zMjQsNi45OTI2NiAtMjM2LjI3NTQ5LC0wLjExNDU5IC0yNzQuNjg0MTEsLTAuODIyNTkgLTI4NC44OTkyMiwtNS4yNTI0MiB6IG0gNzcxLjExNjgyLC0zLjQ4MTQ1IGMgLTIzLjQ2NTMsLTExLjY5MzI0IC0zNC4yMzExLC0yNy45MTM4NiAtMzYuNzE2MiwtNTUuMzE5NjMgLTIuMzYzNywtMjYuMDY3MzIgNS41MzQ4LC0xMDEuNTM2NTcgMTAuODM5NywtMTAzLjU3MjI0IDIuMTQ2LC0wLjgyMzU0IDEyLjkzMSwxLjA1NDc4IDIzLjk2NjYsNC4xNzM5NyAxNi43MTUxLDQuNzI0NTUgNDIuMTI3MSw1LjkzMTMxIDE1Mi4yMjE3LDcuMjI4NjMgOTQuMzQ1OSwxLjExMTc0IDEzNy42ODI5LDAuNDEwMTMgMTUxLjQ3MSwtMi40NTIyOSAzNi4wNDIyLC03LjQ4MjMzIDUyLjcxLC0zMi4zMzEzNSA1Mi43MSwtNzguNTgyMDIgMCwtMjcuMzc2MDYgLTUuNzAwMywtNDAuNTY5ODQgLTIxLjE4NCwtNDkuMDMxOSAtOS44MzQyLC01LjM3NDU5IC0yNS44MjM2LC02LjE0MTk4IC0xNTkuNjYxLC03LjY2Mjg3IC0xNjcuMzcyMywtMS45MDE5NSAtMTY0LjIyMTMsLTEuNDIxMzcgLTE3NS42NjE1LC0yNi43OTEyMyAtNS45NDk1LC0xMy4xOTM2MSAtNS45NjgsLTE1LjYzOTI4IC0wLjQ2ODgsLTYxLjkyMzE1IDEwLjgwNjgsLTkwLjk1NDEgMTUuNzY2NiwtMTIzLjk1OTQzIDIwLjc1MDUsLTEzOC4wODU0NSA1LjgyNTMsLTE2LjUxMDU5IDEzOC4xMDE4LC0yNDcuMDM5NjYxIDE0OS4wNjM3LC0yNTkuNzg1NDU3IGwgNy40MTg3LC04LjYyNTk5ODQgMjM3LjUyNzgsLTAuOTEyNzAwOCBjIDI2Mi45MDUzLC0xLjAxMDIxNDUgMjU4LjQ1NzIsLTEuMzM1MzMxIDI3OS40NDU5LDIwLjQyNTE0ODIgMjEuMjg2MywyMi4wNjkxMzMgMjEuNDgyMiwyNi41NTc4MzYgNi4zNzY2LDE0Ni4xNDIyMDggLTE1LjAzOCwxMTkuMDQ5ODggLTEzLjgzNzQsMTE3LjQ5MDYxIC05MS43NzY5LDExOS4xOTAzNyAtMjYuMzE2NywwLjU3MzkzIC00OS40NjM2LC0wLjM5OTAxIC01Mi4xNDM5LC0yLjE5MTggLTQuMTczMiwtMi43OTEyMyAtNC4xNzMyLC02LjU1MDAzIDAsLTI4LjAwODk3IDIuNjUwOSwtMTMuNjMxOCA0LjgxMzYsLTM2Ljk1NDExIDQuODA1OSwtNTEuODI3MzUgLTAuMDE0LC0yMy40NTgxMyAtMS4zMDQ5LC0yOS4zNzQ5MyAtOS43NTMzLC00NC42NDIzMiAtMTEuNDg5NiwtMjAuNzYzMTEgLTI4Ljg2MDIsLTMzLjM2MzEgLTUzLjE4OCwtMzguNTgwNDggLTM4LjI5NzQsLTguMjEzMyAtNzYuMzQ5NCw1LjY5MTcxIC0xMTEuNDEyOSw0MC43MTI1OCAtMzYuOTgwNSwzNi45MzU1MiAtNTcuMTgxLDg2Ljk3MDgxIC01Ny4xODEsMTQxLjYzMzQyIDAsMzYuMTA4MTkgNi44NzczLDQ5LjkxMjk2IDMxLjcyOTMsNjMuNjg5NSBsIDE3LjI4NDgsOS41ODE2OCAxMjguNjA5NSwxLjY5MDE0IGMgMTE2LjU0NjUsMS41MzE2IDEyOS40ODE3LDIuMjYyMjIgMTM3LjkwNzksNy43ODkyOCAxMi41OTI5LDguMjYwMjYgMjIuNDY4NywyNS4zMjU2NSAyMi40ODQsMzguODUyNTYgMC4wMSw5LjU4OTg2IC0xNC44NzU2LDEzMC4yMzk1NSAtMzIuMTUwMiwyNjAuNTY2NDIgLTcuNTk0NSw1Ny4yOTU4MSAtMjAuMTA5OCw4MC4wMzkyNiAtNTMuMDg3Miw5Ni40NzI2IGwgLTE3LjQ4NTgsOC43MTM1MiBoIC0yNzIuNDc1NCAtMjcyLjQ3NTQgeiBtIDc4Mi4wOTg1LDIuNTU5NzIgYyAtMTguNzQ2NSwtOC41Mzc4MiAtMzYuNjc0OCwtMjkuNTQyODIgLTQyLjI2ODgsLTQ5LjUyMjcyIC00LjI5LC0xNS4zMjIzNSAtMy41MTUsLTI2LjIwMjIyIDkuNzQwOSwtMTM2Ljc0Njg0IDcuOTIxLC02Ni4wNTUwMyAxNS43NzQzLC0xMjkuMjI2ODIgMTcuNDUxNywtMTQwLjM4MTc1IDEuNjc3NCwtMTEuMTU0OTMgNy4wOTY4LC01NC41MDcwNCAxMi4wNDMyLC05Ni4zMzgwMyA0Ljk0NjQsLTQxLjgzMDk5IDExLjU0NTIsLTgyLjkwMTQxIDE0LjY2NDEsLTkxLjI2NzYxIDMuMTE4OCwtOC4zNjYyIDI4LjkxODUsLTU1LjUyMTEzIDU3LjMzMjYsLTEwNC43ODg3NCAyOC40MTQyLC00OS4yNjc2IDYwLjA0MTksLTEwNC4xNzE3MTQgNzAuMjgzOSwtMTIyLjAwOTEyNiAxMS4xNjI4LC0xOS40NDEwMDQgMjIuNDE2NywtMzQuNjczMzY5IDI4LjA5NiwtMzguMDI4MTcgOC41NzUyLC01LjA2NTUyNzkgMzEuODc0NSwtNS41OTMzNzc1IDI0NS41NzIzLC01LjU2MzQ4ODcgbCAyMzYuMDk4MSwwLjAzMzAyNSAxNy4xNjgsNy45OTQxNTc3IGMgMzEuNjI0OSwxNC43MjU5MTMgNDEuMjQzLDM2LjI0MzQzMyAzNS4zNjI5LDc5LjExMzYwNyAtMS45NjYzLDE0LjMzNjA5NSAtNi41OTMsNTEuOTI0Nzg1IC0xMC4yODE2LDgzLjUzMDQyNSAtMy42ODg1LDMxLjYwNTY0IC03LjU4MSw2My45OTM3NyAtOC42NSw3MS45NzM2MyAtMi40NDcxLDE4LjI2NzUxIC0xNy43OTUyLDM2LjQ2MzMzIC0zNC43MjI0LDQxLjE2NDg2IC0xNC42ODQyLDQuMDc4NTIgLTg0Ljg3NTUsNC41NzYzNyAtOTEuMDY4NiwwLjY0NTkyIC0zLjQ2MDcsLTIuMTk2MzYgLTMuMjk2MiwtNy41MjQ3MSAwLjgzOTYsLTI3LjE4NTQxIDEzLjA0MDgsLTYxLjk5NDA2IDkuOTIzNSwtOTYuMTUxMjkgLTEwLjg3NjQsLTExOS4xNzQzMiAtMjAuNjg4NSwtMjIuODk5NiAtNTYuMDk2NCwtMjUuMjU3NTcgLTk3LjIwNiwtNi40NzMzNiAtNTIuOTYxMywyNC4xOTk2OSAtOTEuMzI4Nyw3My4yMjY2OCAtMTE5LjI1NTMsMTUyLjM4ODExIC0yNC4zODEsNjkuMTEwNzEgLTM0LjU0NjcsMTY1LjI1MTg3IC0yMi45NzM3LDIxNy4yNzAyNSAxNS4zNTgzLDY5LjAzMjg5IDYwLjQ0NjYsMTE0Ljc5MzY2IDEyNS41ODE2LDEyNy40NTQ1MSAyNy42OTM5LDUuMzgzMTMgMTc0LjM1MzksMi44OTEyOSAxOTAuMDU3MywtMy4yMjkxNSA2LjEzNzEsLTIuMzkxOTkgMTIuMTI1OSwtMy4zODE2MyAxMy4zMDgzLC0yLjE5OTIxIDEuMTgyNSwxLjE4MjQyIC0xLjcyNjUsMjUuNzA5MjQgLTYuNDY0Myw1NC41MDQgLTcuMDMxNyw0Mi43MzU4NiAtMTAuNDIxNCw1NS4yNzcyNCAtMTguNDUxMiw2OC4yNjUxIC0xMS41NzUsMTguNzIyMDkgLTMzLjQ5OTcsMzYuNDMwNDEgLTUxLjE4Niw0MS4zNDIzMyAtOC4xOTI2LDIuMjc1MyAtMTA1Ljg3MTIsMy40Nzc0IC0yNzkuNjMyOSwzLjQ0MTM2IC0yNTEuMDYyMywtMC4wNTIxIC0yNjcuODUxMywtMC40MjM4OCAtMjgwLjU2MzMsLTYuMjEzMzYgeiIKICAgICAgICAgaWQ9InBhdGg0OCIgLz4KICAgIDwvZz4KCjwvc3ZnPgo=" alt=""></span>중국선박 재무제표 심화 분석</h1>
+    <p class="sub">이익은 본업에서 나오지만, 현금은 고객의 선수금이고 그 현금은 그룹 재무회사에 있다</p>
+    <div class="meta-row"><span>SSE 600150</span><span>2026-12-06 작성</span><span>2026년은 3분기 보고서 기준 · 연차보고서 본문 주석 일부 미확인</span></div>
+    <div class="ctas"><a class="btn alt" href="index.html">기본 분석으로</a><a class="btn alt" href="../" target="_top">조선 산업 기초</a></div>
+  </div>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">주가와 판단 · 2026-12-04 종가 기준, 단위 위안(CNY)</span></div>
+  <div class="in row judge c3" id="judge"></div>
+  <div class="in fgroup"><span class="gl">주가와 목표 주가 추이 · 2025년 12월 ~ 12개월 목표 기간</span></div>
+  <div class="in"><div class="panel pxp">
+    <div class="flow-scroll px" id="pxchart"></div>
+    <div class="pxlg"><span><i class="ln"></i>주가, 일별 종가</span><span><i class="dot"></i>증권사 목표가와 집계 평균</span><span><i class="ln peri"></i>필자 12개월 목표와 경로 [추측]</span><span><i class="ln peri dot2"></i>시장 기대 반영 주가 경로</span><span><i class="band"></i>시장 기대 반영 주가의 조건에 따른 가능 범위</span><span><i class="dia"></i>실적 발표</span><span><i class="dia risk"></i>제도·시장 사건</span></div>
+    <p class="cap">주가는 상하이증권거래소 일별 종가다(<a class="cite" href="#src-sa">stockanalysis</a>). 10월 22일 전후의 배당락(주당 0.465위안)은 조정하지 않았다(<a class="cite" href="#src-21jj">21财经</a>). 10월 15일 표식은 한국 증시의 서킷브레이커와 미국 기술주 약세로 아시아 증시가 함께 내린 날이며, 이날 중국선박은 6.98% 내렸다(<a class="cite" href="#src-cnfin">新华财经</a>, <a class="cite" href="#src-sa">stockanalysis</a>). 증권사 목표가는 궈타이하이퉁증권 47.0위안(<a class="cite" href="#src-gtht">国泰海通</a>), 화타이증권 47.32위안(<a class="cite" href="#src-htzq">华泰证券</a>)이고, 집계 평균은 S&amp;P가 모은 6곳 평균으로 9월 14일 50.77위안, 12월 5일 49.66위안이다(<a class="cite" href="#src-sa">stockanalysis</a>). 점선 경로는 실적 발표 때마다 목표가가 조금씩 반영된다고 가정한 필자의 그림이며 예측이 아니다. 2027년 실적 발표일은 2026년 일정을 기준으로 한 [추정]이다.</p>
+  </div></div>
+  <div class="in fgroup"><span class="gl">밸류에이션 · 막대는 중국선박 자신의 최근 분기말 배수 범위, 세로선은 현재값 (<a class="cite" href="#src-sa">stockanalysis</a>)</span></div>
+  <div class="in row val c3" id="val"></div>
+  <div class="in fgroup"><span class="gl">실적 · 연결 기준, 위안</span></div>
+  <div class="in row perf" id="kpis"></div>
+  <div class="in"><div class="note">출처: 주가·배수·재무상태(<a class="cite" href="#src-sa">stockanalysis</a>), 실적(<a class="cite" href="#src-zqzx">证券之星</a>, <a class="cite" href="#src-21jj">21财经</a>, <a class="cite" href="#src-ifeng">凤凰网</a>), 증권사 추정(<a class="cite" href="#src-ths">同花顺</a>). 해외 상장사라 국내 조선사와 같은 표에 놓고 비교하지 않고, 회사 자신의 과거 배수 범위를 기준으로 삼았다. 2022~23년은 이익이 거의 없어 PER이 수백 배로 튀므로 PER·EV/EBITDA 범위에서 뺐고, 2024년 말 P/B 1.15배는 합병 전후 자본 재작성으로 생긴 값이라 P/B 범위에서 뺐다(<a class="cite" href="#src-sa">stockanalysis</a>). PER이 낮아진 것은 이익이 크게 늘었기 때문이고, P/B가 내려간 것은 합병으로 자본이 커졌기 때문이며, EV/EBITDA가 낮은 것은 순현금이 기업가치에서 빠지기 때문이다(<a class="cite" href="#src-sa">stockanalysis</a>) [추정]. 2025년 9월 상장 계열사 중국중공(中国重工) 흡수합병으로 주식 수가 44.7억주에서 75.3억주로 늘어, 2024년 이전 수치는 회사가 다시 작성한 합병 기준 값과 섞여 있다(<a class="cite" href="#src-pp">澎湃新闻</a>, <a class="cite" href="#src-sa">stockanalysis</a>). 등락률과 배수 계산은 필자 계산이며, 목표 주가와 시장 분위기는 필자의 판단이다.</div></div>
+</section>
+
+<section class="sec alt" id="summary">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>요약</h2></div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">맞는 것</span><span class="g">이익과 현금이 함께 늘었다. 2026년 1~3분기 영업활동현금흐름은 219.0억 위안으로 지배순이익 134.4억 위안의 1.6배이고(<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-zqzx">证券之星</a>, 필자 계산), 경상 순이익도 3분기에 전년보다 155% 늘었다(<a class="cite" href="#src-dwzq">东吴证券</a>).</span></li>
+      <li><span class="n">2</span><span class="t">다른 것</span><span class="g">'순현금 1,269억 위안'은 고객 돈이다. 9월 말 계약부채(선수금) 1,614억 위안이 현금 1,489억 위안보다 많다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 발주가 줄고 인도가 늘면 이 현금은 먼저 줄어든다.</span></li>
+      <li><span class="n">3</span><span class="t">숫자에서만 보이는 것</span><span class="g">현금의 상당 부분은 그룹 재무회사에 있다. 2025년 9월 말 중선재무 예금은 857.9억 위안으로 당시 현금의 약 62%였고, 중선재무 총자산의 약 35%였다(<a class="cite" href="#src-sina">新浪财经</a>, <a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 예금 이자와 투자수익을 합친 영업 밖 수익은 2026년 1~3분기 세전이익의 약 23%다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산).</span></li>
+    </ol>
+    <div class="prose">
+      <span class="tagline">2026-12-06 작성 · 작성 시점 기준</span>
+      <p>중국선박의 손익계산서는 깔끔해 보인다. 매출총이익률은 세 분기 연속 17%대이고(<a class="cite" href="#src-sa">stockanalysis</a>), 3분기의 비경상 손익은 합병에 따른 법인세 6.9억 위안을 포함해 순액 약 3억 위안 손실이다(<a class="cite" href="#src-dwzq">东吴证券</a>, 필자 계산). 현금도 이익보다 많이 들어왔다. 그러나 재무상태표를 보면 그 현금의 성격이 드러난다. 9월 말 계약부채, 즉 고객이 먼저 낸 선박 대금은 1,614억 위안으로 현금 1,489억 위안보다 125억 위안 많다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 고선가 수주가 몰리면서 계약금이 먼저 들어온 결과다. 2026년 1~3분기 영업현금흐름이 순이익보다 많은 것도 같은 이유다.</p>
+      <p>그 현금이 어디에 있는지도 봐야 한다. 회사는 해마다 그룹 재무회사인 중선재무와 금융서비스협약을 맺고, 2026년에는 하루 최대 예금 한도를 1,700억 위안으로 정했다(<a class="cite" href="#src-sina">新浪财经</a>). 2025년 9월 말 실제 예금은 857.9억 위안, 대출은 33.1억 위안이었다(<a class="cite" href="#src-sina">新浪财经</a>). 예금 금리는 0.06~3.70% 범위다(<a class="cite" href="#src-dfcf">东方财富</a>). 이자·투자수익은 2026년 1~3분기 37.8억 위안으로 세전이익의 약 23%였다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 국유 그룹 안에서 자금을 모으는 관행이며 그 자체로 위험 신호는 아니다. 다만 상장사 현금의 사용처를 그룹이 정하는 구조라는 점은 소수주주가 알고 있어야 한다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="check">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>기본 분석과 재무제표 대조</h2><p>기본 분석의 주장 하나마다 확인할 재무제표 항목을 정하고, 일치하는지 표시한다. 다르면 왜 다른지 적는다.</p></div>
+    <div class="prose">
+      <p>재무제표와 일치하는 주장은 이익률 상승과 이익 증가다. 매출총이익률은 2025년 12.2%에서 2026년 분기마다 17.1~17.9%로 올랐고(<a class="cite" href="#src-sa">stockanalysis</a>), 1~3분기 지배순이익 134.40억 위안은 3분기 보고서에서 확인된다(<a class="cite" href="#src-zqzx">证券之星</a>). 수주잔고가 매출의 3.5배라는 주장도 계약부채가 계속 늘어나는 것과 맞는다(<a class="cite" href="#src-sa">stockanalysis</a>).</p>
+      <p>기준을 바로잡아야 하는 주장은 순현금이다. 기본 분석은 상단 지표에 순현금과 계약부채를 함께 적었지만, 순현금을 주가 하방을 받치는 요소로 읽으면 과장이 된다. 계약부채가 현금보다 많아서, 발주가 끊기면 이 현금은 인도와 함께 원가로 빠져나간다 [추정]. 또 영업 밖 이익의 비중이 작지 않다. 영업이익과 세전이익 사이에 분기마다 11~14억 위안의 이자·투자수익이 있다(<a class="cite" href="#src-sa">stockanalysis</a>). 군함 매출 비중과 선주별 매출은 요약 공시에서 확인하지 못했다 [확인 필요].</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>기본 분석의 주장</th><th>확인한 항목</th><th>결과</th><th>차이와 이유</th></tr></thead>
+      <tbody>
+        <tr><td>이익률이 올라왔다</td><td class="ph-cell">분기 매출총이익률</td><td><span class="chip ok">일치</span></td><td class="ph-cell">1Q26 17.5%, 2Q26 17.1%, 3Q26 17.9%. 2025년 연간 12.2% (<a class="cite" href="#src-sa">stockanalysis</a>)</td></tr>
+        <tr><td>이익이 두 배 넘게 늘었다</td><td class="ph-cell">지배순이익, 경상 순이익</td><td><span class="chip ok">일치</span></td><td class="ph-cell">1~3Q26 134.40억 위안(+129.7%), 3Q 경상 38억 위안(+155%) (<a class="cite" href="#src-zqzx">证券之星</a>, <a class="cite" href="#src-dwzq">东吴证券</a>)</td></tr>
+        <tr><td>잔고가 매출의 3.5배다</td><td class="ph-cell">계약부채 추이</td><td><span class="chip ok">일치</span></td><td class="ph-cell">2025년 말 1,523억 → 9월 말 1,614억 위안 (<a class="cite" href="#src-sa">stockanalysis</a>)</td></tr>
+        <tr><td>순현금이 하방을 받친다</td><td class="ph-cell">현금 대비 계약부채</td><td><span class="chip part">부분</span></td><td class="ph-cell">계약부채가 현금의 108%. 현금의 상당 부분은 그룹 재무회사 예금 (<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-sina">新浪财经</a>)</td></tr>
+        <tr><td>군함·민간 상선을 함께 짓는다</td><td class="ph-cell">군·민 매출 구분</td><td><span class="chip no">미확인</span></td><td class="ph-cell">회사 소개에 군·민 조선 명시, 매출 구분은 미공시 (<a class="cite" href="#src-ths">同花顺</a>) [확인 필요]</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="quality">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>이익의 질</h2><p>조선사는 공사 진행률에 따라 매출을 인식하고, 대금은 계약 조건에 따라 따로 들어온다. 그래서 장부상 이익과 실제로 들어온 현금이 크게 다를 수 있다.</p></div>
+    <div class="prose">
+      <p>지난 3년 반 동안 현금은 2025년을 빼면 이익보다 많았다. 영업현금흐름은 2023년 182.1억, 2024년 147.3억, 2025년 77.7억 위안이었고, 같은 해 지배순이익은 29.6억, 42.2억, 78.5억 위안이었다(<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-ths">同花顺</a>). 2025년에는 현금이 이익보다 조금 적었는데, 합병 회계 정리와 인도 일정이 겹친 해다 [추정]. 2026년 1~3분기에는 영업현금흐름 219.0억 위안으로 다시 이익의 1.6배가 됐다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 분기별로는 1분기 81.5억, 2분기 27.7억, 3분기 109.8억 위안으로 고르지 않다(<a class="cite" href="#src-sa">stockanalysis</a>). 계약금이 들어오는 시점에 따라 흔들리는 구조다.</p>
+      <p>이익 쪽의 일회성 항목은 크지 않다. 3분기에는 합병으로 생긴 법인세 6.9억 위안이 비경상 손실로 잡혔고, 다른 비경상 이익과 상계해 순액은 약 3억 위안 손실이다(<a class="cite" href="#src-dwzq">东吴证券</a>, 필자 계산). 오히려 눈여겨볼 것은 낮은 세율이다. 유효세율은 1분기 9.2%, 2분기 10.7%였고, 합병 세금이 들어간 3분기에 24.7%로 올랐다(<a class="cite" href="#src-sa">stockanalysis</a>). 중국의 고신기술기업 우대세율(15%)이나 이월결손금 공제가 작용한 것으로 보인다 [추측]. 이 효과가 줄면 같은 세전이익에서도 순이익 증가율이 낮아진다. 증권사 추정의 이익 증가율(2027년 +33%, 2028년 +24%)이 세율 정상화를 얼마나 반영했는지는 확인하지 못했다(<a class="cite" href="#src-ths">同花顺</a>) [확인 필요].</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>지배순이익과 영업활동현금흐름</h3><span class="dm">억 위안 · 2026은 1~3분기 · stockanalysis, 同花顺, 证券之星</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>지배순이익</span><span><i style="background:var(--peri)"></i>영업활동현금흐름</span></div>
+        <div class="chart" id="ocf"></div>
+        <p class="cap">2023년은 합병 전 기준이다(<a class="cite" href="#src-sa">stockanalysis</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>현금 전환 지표</h3><span class="dm">stockanalysis, 필자 계산</span></div>
+        <ul class="adj" id="contract"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nonop">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>영업 밖 이익과 보유 지분</h2><p>영업이익과 순이익 사이에 무엇이 있는지, 다른 회사나 그룹에 기대는 숨은 구조가 있는지 본다.</p></div>
+    <div class="prose">
+      <p>영업 밖 이익의 중심은 그룹 재무회사 예금이다. 이자·투자수익은 2025년 분기마다 10.9억~12.8억 위안, 2026년 10.8억~13.8억 위안으로 꾸준하다(<a class="cite" href="#src-sa">stockanalysis</a>). 2026년 1분기에는 영업이익의 22%였지만, 3분기에는 영업이익이 줄면서 37%까지 올라갔다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 중선재무의 총자산은 2025년 9월 말 2,480억 위안이고, 이 회사의 예금 857.9억 위안은 그 약 35%다(<a class="cite" href="#src-sina">新浪财经</a>, 필자 계산). 상장사가 그룹 금융의 큰 자금원이라는 뜻이다. 그룹 재무회사는 국유 그룹의 내부 은행이어서 부도 위험은 낮다고 보지만, 상장사가 더 높은 금리나 다른 운용처를 고를 자유는 제한된다 [추측]. 2026년 한도를 1,700억 위안으로 올린 것은 예치를 더 늘릴 여지를 둔 것이다(<a class="cite" href="#src-dfcf">东方财富</a>).</p>
+      <p>장기투자는 9월 말 336.3억 위안으로 합병 전 170억 위안 안팎에서 두 배가 됐다(<a class="cite" href="#src-sa">stockanalysis</a>). 어느 회사 지분인지는 연차보고서 본문을 확인하지 못했다 [확인 필요]. 비지배지분 몫 이익은 2025년 분기 4.2억~9.1억 위안에서 2026년 1.6억~3.8억 위안으로 줄었다(<a class="cite" href="#src-sa">stockanalysis</a>). 합병으로 자회사 소수지분 일부가 상장사 안으로 들어와, 같은 이익 가운데 지배주주 몫이 커진 것으로 본다 [추정]. 대신 주식 수가 44.72억주에서 75.26억주로 68% 늘었다(<a class="cite" href="#src-pp">澎湃新闻</a>, <a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 1~3분기 가중평균 주식 수로는 전년보다 약 27% 많아(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산), 2026년 주당순이익 증가율(+81%)이 지배순이익 증가율(+130%)보다 낮다(<a class="cite" href="#src-zqzx">证券之星</a>).</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>영업이익, 이자·투자수익, 지배순이익, 분기</h3><span class="dm">억 위안 · 합병 재작성 기준 · stockanalysis</span></div>
+      <div class="legend"><span><i style="background:var(--bar)"></i>영업이익</span><span><i style="background:var(--bar-2)"></i>이자·투자수익</span><span><i style="background:var(--peri)"></i>지배순이익</span></div>
+      <div class="chart" id="ni-bridge"></div>
+      <p class="cap">S&amp;P 집계 기준의 영업이익은 중국 회계의 영업이익과 범위가 달라, 회사 공시와 숫자가 다를 수 있다(<a class="cite" href="#src-sa">stockanalysis</a>) [확인 필요].</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>보유 지분·영업 밖 항목</th><th>지분율·규모</th><th>장부·조건</th><th>회사에 주는 것</th><th>성격</th></tr></thead>
+      <tbody>
+        <tr><td>중선재무 예금</td><td>857.9억 위안(2025-09)</td><td>2026년 하루 한도 1,700억 위안, 금리 0.06~3.70%</td><td class="ph-cell">이자수익, 그룹 자금 조달</td><td><span class="chip bad">그룹 의존</span></td></tr>
+        <tr><td>중선재무 대출·신용</td><td>33.1억 위안(2025-09)</td><td>2026년 대출 한도 330억, 신용 한도 800억 위안</td><td class="ph-cell">운전자금</td><td><span class="chip mit">본업 보조</span></td></tr>
+        <tr><td>장기투자</td><td>336.3억 위안(2026-09)</td><td>합병 전 약 170억 위안, 대상 [확인 필요]</td><td class="ph-cell">지분법 이익 등</td><td><span class="chip no">미확인</span></td></tr>
+        <tr><td>비지배지분</td><td>70.9억 위안(2026-09)</td><td>분기 몫 이익 1.6억~3.8억 위안</td><td class="ph-cell">자회사 소수주주 몫</td><td><span class="chip mit">축소 중</span></td></tr>
+        <tr><td>후둥중화(그룹, 상장사 밖)</td><td>0%</td><td>3년 안 편입 제안 약속, LNG선 잔고 57척</td><td class="ph-cell">편입 시 이익·주식 수 증가</td><td><span class="chip opp">선택지</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap" style="margin-top:12px">출처: <a class="cite" href="#src-sina">新浪财经</a>, <a class="cite" href="#src-dfcf">东方财富</a>, <a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-cicc">中金公司</a>, <a class="cite" href="#src-cd">China Daily</a>.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="cost">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>원가 구성과 인력</h2><p>매출원가, 연구개발비, 판관비가 매출에서 차지하는 몫과 인력 지표를 본다.</p></div>
+    <div class="prose">
+      <p>2026년 1~3분기 매출원가는 1,082.2억 위안으로 매출의 82.5%다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 2025년에는 87.8%였으므로 원가율이 5.3%p 내려간 것이 이익 증가의 대부분이다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 연구개발비는 같은 기간 42.9억 위안(매출의 3.3%), 판관비는 49.4억 위안(3.8%)이다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 2025년 연구개발비는 59.74억 위안, 매출의 3.93%였다(<a class="cite" href="#src-ifeng">凤凰网</a>). 원가의 성격별 구성(재료·인건비·외주)은 연차보고서 본문을 확인하지 못했다 [확인 필요]. 과거 공시에서 구매액의 약 31%가 그룹 계열사였고(<a class="cite" href="#src-ths">同花顺</a>), 합병 뒤에는 이 비중이 더 커졌을 것으로 본다 [추정].</p>
+      <p>직원은 41,839명이고, 1인당 매출은 약 420만 위안, 1인당 순이익은 약 36.9만 위안이다(<a class="cite" href="#src-sa">stockanalysis</a>). 중국 조선소는 직영 인력보다 사내 협력사와 분할 건조에 크게 기대는 구조로 알려져 있지만, 이 회사의 외주 인력 규모는 확인하지 못했다 [확인 필요]. 세계 조선소가 이미 3.7년치 능력을 팔아 납기가 길어지고 있어(<a class="cite" href="#src-seatrade">Seatrade</a>), 인력은 원가보다 인도 일정의 제약으로 먼저 나타날 수 있다. 회사는 2026년 상반기에 연간 인도 계획의 60.71%를 채웠다(<a class="cite" href="#src-csn2">中华航运网</a>).</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>매출 대비 비용 구성, 2026년 1~3분기</h3><span class="dm">% · stockanalysis, 필자 계산</span></div>
+        <ul class="blist wide" id="costmix"></ul>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>인력과 생산 지표</h3><span class="dm">stockanalysis, 凤凰网, 中华航运网</span></div>
+        <ul class="adj" id="people"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cash">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>자금 흐름과 조달</h2><p>차입, 증자, 설비투자, 배당이 어떻게 움직였는지 본다.</p></div>
+    <div class="prose">
+      <p>차입은 빠르게 줄었다. 총차입금은 2024년 말 451.6억, 2025년 말 363.5억, 2026년 9월 말 220.2억 위안이다(<a class="cite" href="#src-sa">stockanalysis</a>). 최근 12개월 순상환액은 116.9억 위안이다(<a class="cite" href="#src-sa">stockanalysis</a>). 설비투자는 최근 12개월 47.1억 위안으로 감가상각비 39.9억 위안을 조금 넘는다(<a class="cite" href="#src-sa">stockanalysis</a>). 국가 차원의 증설 경쟁이 한창이지만, 이 회사는 대규모 증설보다 기존 도크의 효율에 무게를 두고 있다고 본다 [추정]. 2026년 상반기 보고서는 지능형 생산라인과 산업용 로봇 투입을 언급했다(<a class="cite" href="#src-csn2">中华航运网</a>).</p>
+      <p>자본 쪽 가장 큰 사건은 2025년의 주식 교환이다. 중국중공 주주에게 1주당 0.1339주를 주는 방식으로 신주 30.53억주를 발행했다(<a class="cite" href="#src-pp">澎湃新闻</a>). 현금 유출 없이 자산을 두 배 넘게 키웠지만, 주당 지표는 그만큼 희석됐다. 배당은 늘고 있다. 2025년 결산 배당은 주당 0.365위안, 총 27.5억 위안으로 순이익의 35%였고(<a class="cite" href="#src-ar25">연차보고서 요약</a>), 2026년에는 처음으로 중간배당 주당 0.465위안, 총 35.0억 위안을 했다(<a class="cite" href="#src-21jj">21财经</a>). 두 배당의 합계 62.5억 위안은 최근 12개월 잉여현금흐름 218.6억 위안의 약 29%다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산).</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>현금, 계약부채, 총차입금</h3><span class="dm">억 위안 · 기말 · stockanalysis</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>현금</span><span><i style="background:var(--peri)"></i>계약부채(선수금)</span><span><i style="background:var(--bar-2)"></i>총차입금</span></div>
+        <div class="chart" id="cf3"></div>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>재무 지표</h3><span class="dm">stockanalysis, 연차보고서 요약, 21财经</span></div>
+        <ul class="adj" id="debt"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="fsrisk">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>재무제표에서 나온 리스크와 기회</h2><p>재무제표에서 드러나는 리스크와 기회를 모은다. 리스크를 줄여 주는 완화 요소도 따로 표시한다.</p></div>
+    <div class="prose">
+      <p>가장 큰 재무 리스크는 선수금의 되돌림이다. 계약부채가 현금보다 많기 때문에, 신규 수주가 줄어 계약금 유입이 끊기면 순현금은 빠르게 줄어든다 [추정]. 사이클 정점 우려와 같은 방향의 위험이라 겹쳐서 커질 수 있다. 두 번째는 그룹 재무회사에 대한 의존이다. 국유 그룹 안에서는 흔한 구조이지만, 예금 한도가 해마다 올라가고 이자·투자수익이 세전이익의 약 23%라는 점은 상장사 이익이 그룹 금융 정책에 일부 묶여 있다는 뜻이다(<a class="cite" href="#src-sina">新浪财经</a>, <a class="cite" href="#src-sa">stockanalysis</a>). 세 번째는 세율 정상화다.</p>
+      <p>기회는 이익률 상승이 현금으로 확인되고 있다는 점이다. 잉여현금흐름이 늘면서 배당성향 35%와 중간배당이 생겼다(<a class="cite" href="#src-ar25">연차보고서 요약</a>, <a class="cite" href="#src-21jj">21财经</a>). 완화 요소는 낮은 차입과 국유 그룹의 신용이다. 총차입금은 9월 말 220억 위안으로 현금의 15%다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산).</p>
+    </div>
+    <div class="cards">
+      <div class="rcard"><span class="chip risk">리스크</span><h3>선수금 되돌림</h3><p>계약부채 1,614억 위안이 현금 1,489억 위안보다 많다. 발주 감소 때 순현금이 먼저 줄어든다 [추정]</p><span class="src"><a class="cite" href="#src-sa">stockanalysis</a></span></div>
+      <div class="rcard"><span class="chip risk">리스크</span><h3>그룹 재무회사 의존</h3><p>예금 857.9억 위안(현금의 약 62%), 2026년 한도 1,700억 위안. 이자·투자수익이 세전이익의 약 23%</p><span class="src"><a class="cite" href="#src-sina">新浪财经</a>, <a class="cite" href="#src-sa">stockanalysis</a></span></div>
+      <div class="rcard"><span class="chip risk">리스크</span><h3>세율 정상화</h3><p>1·2분기 유효세율 9.2%, 10.7%. 우대세율·이월결손금 효과가 줄면 순이익 증가율 하락 [추측]</p><span class="src"><a class="cite" href="#src-sa">stockanalysis</a></span></div>
+      <div class="rcard"><span class="chip opp">기회</span><h3>배당 확대</h3><p>배당성향 35%, 2026년 첫 중간배당 주당 0.465위안. 최근 12개월 잉여현금흐름 218.6억 위안</p><span class="src"><a class="cite" href="#src-ar25">연차보고서 요약</a>, <a class="cite" href="#src-21jj">21财经</a>, <a class="cite" href="#src-sa">stockanalysis</a></span></div>
+      <div class="rcard"><span class="chip opp">기회</span><h3>후둥중화 편입</h3><p>그룹 LNG선 주력 조선소. 편입 시 LNG선 잔고 57척이 들어오지만 신주 발행 가능성 [추정]</p><span class="src"><a class="cite" href="#src-cicc">中金公司</a>, <a class="cite" href="#src-cd">China Daily</a></span></div>
+      <div class="rcard"><span class="chip mit">완화 요소</span><h3>낮은 차입과 국유 신용</h3><p>총차입금 220억 위안, 현금의 15%. 최근 12개월 순상환 116.9억 위안</p><span class="src"><a class="cite" href="#src-sa">stockanalysis</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="revise">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>기본 분석에서 고칠 점</h2></div>
+    <div class="prose">
+      <p>재무제표 확인 뒤 기본 분석에 두 가지를 반영했다. 첫째, 결론과 리스크 지도에서 순현금을 하방 지지 요소로 쓰지 않고, 계약부채가 현금보다 많다는 점을 함께 적었다(<a class="cite" href="#src-sa">stockanalysis</a>). 둘째, 목표가 산정에서 지속 ROE를 정점보다 낮은 12%로 잡은 이유에 선수금이 빠질 때 이자·투자수익이 함께 줄어든다는 점을 넣었다. 그룹 재무회사 예치는 리스크 지도(R4)로 옮겼다(<a class="cite" href="#src-sina">新浪财经</a>).</p>
+      <p>이익률과 수주에 대한 판단은 유지했다. 남은 의문은 세 가지다. 낮은 유효세율이 얼마나 이어지는지, 장기투자 336억 위안이 무엇인지, 군함 매출이 얼마인지다. 2026년 연차보고서 본문이 나오는 2027년 4월에 확인할 항목이다.</p>
+    </div>
+    <div class="cta">
+      <div><span class="k">기본 분석</span><h3>목표 주가 산정으로 돌아가기</h3><p>조정 요소와 다른 방식 비교를 다시 확인한다</p></div>
+      <a class="btn line" href="index.html#target">목표 주가 산정 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="src">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>출처와 남은 공백</h2></div>
+    <div class="ph"><span class="lab">주요 출처 · 확인하지 못한 내용: 군·민 매출 구분, 원가 성격별 구성, 장기투자 대상, 외주 인력, 9월 말 수주잔고 [확인 필요]</span><ul class="srcs">
+      <li id="src-sa"><b>stockanalysis</b>: <a href="https://stockanalysis.com/quote/sha/600150/history/">일별 시세 (2025-12-04~2026-12-04)</a>, <a href="https://stockanalysis.com/quote/sha/600150/statistics/">밸류·재무 통계 (12-05 갱신)</a>, <a href="https://stockanalysis.com/quote/sha/600150/financials/balance-sheet/?p=quarterly">분기 재무상태표</a>, <a href="https://stockanalysis.com/quote/sha/600150/financials/income-statement/?p=quarterly">분기 손익계산서</a>, <a href="https://stockanalysis.com/quote/sha/600150/financials/ratios/?p=quarterly">분기 배수 이력</a>, <a href="https://stockanalysis.com/quote/sha/600150/forecast/">S&amp;P 집계 목표가 6곳 (12-05)</a></li>
+      <li id="src-21jj"><b>21财经</b>: <a href="https://m.21jingji.com/article/20260831/herald/43e9de33f58919e75bb04a6c9b9e53b1.html">상반기 실적, 수주·잔고, 중간배당 (08-31)</a></li>
+      <li id="src-cnfin"><b>新华财经</b>: <a href="https://www.cnfin.com/yw-lb/detail/20261015/4481217_1.html">10월 15일 아시아 증시 급락, 조선 업종 하락 (10-15)</a></li>
+      <li id="src-gtht"><b>国泰海通</b>: <a href="https://m.10jqka.com.cn/20260519/c676793363.shtml">커버리지 개시, 목표가 47.0위안 (05-19)</a></li>
+      <li id="src-htzq"><b>华泰证券</b>: <a href="https://basic.10jqka.com.cn/600150/worth.html">3Q26 리포트 요약, 2027E PER 13배 목표가 47.32위안 (11-01)</a></li>
+      <li id="src-zqzx"><b>证券之星</b>: <a href="https://www.sohu.com/a/1095568592_115377">3Q26 재무 지표 요약 (11-01)</a></li>
+      <li id="src-ifeng"><b>凤凰网</b>: <a href="https://finance.ifeng.com/c/8sj6HQwN6eZ">2025년 실적, 수주·잔고, 2026 계획 (04-29)</a></li>
+      <li id="src-ths"><b>同花顺</b>: <a href="https://basic.10jqka.com.cn/600150/worth.html">12개 기관 실적 추정 평균, 증권사 요약 (12-04 기준)</a>, <a href="https://basic.10jqka.com.cn/600150/operate.html">주요 사업, 부문 총이익률</a></li>
+      <li id="src-pp"><b>澎湃新闻</b>: <a href="https://www.thepaper.cn/newsDetail_forward_31595240">중국중공 흡수합병 완료, 교환비율 (2025-09-11)</a></li>
+      <li id="src-dwzq"><b>东吴证券</b>: <a href="http://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846992477056/index.phtml">3Q26 점평, 비경상 세금 6.9억 위안 (11-03)</a></li>
+      <li id="src-sina"><b>新浪财经</b>: <a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600150&amp;id=11687003">중선재무 금융서비스협약 공시, 예금 잔액 (2025-12-10)</a></li>
+      <li id="src-dfcf"><b>东方财富</b>: <a href="https://caifuhao.eastmoney.com/news/20251209200410414947450">중선재무 예금 한도 1,700억 위안 해설 (2025-12-09)</a></li>
+      <li id="src-seatrade"><b>Seatrade</b>: <a href="https://www.seatrade-maritime.com/shipyards/shipbuilding-boom-tests-china-s-capacity-as-deliveries-set-to-soar">BIMCO: 중국 건조 능력과 인도량 전망</a>, <a href="https://www.seatrade-maritime.com/shipyards/planning-on-ordering-a-new-ship-be-prepared-for-a-long-wait">DSF: 3.7년치 능력 판매, 납기 지연 (2026-11-09)</a></li>
+      <li id="src-csn2"><b>中华航运网</b>: <a href="https://info.chineseshipping.com.cn/cninfo/News/202609/t20260902_1478785.shtml">상반기 수주·잔고·인도, 수리·기자재 (09-02)</a></li>
+      <li id="src-ar25"><b>연차보고서 요약</b>: <a href="https://pdf.dfcfw.com/pdf/H2_AN202604291821761384_1.pdf">2025년 연차보고서 요약: 7개 조선소, 대주주 지분, 배당 (04-30)</a></li>
+      <li id="src-cicc"><b>中金公司</b>: <a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/791285139851/index.phtml">후둥중화 주입 약속 (2025-01-27)</a></li>
+      <li id="src-cd"><b>China Daily</b>: <a href="https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260326/02ee3cc53da24d0ca4eaf3588eb394c8.html">후둥중화 LNG선 잔고·점유율 (03-26)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 기업 분석 04 · 심화 · 2026-12-06 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* figures */
+const kpis=[
+ {k:'수주잔고, 2026년 6월 말',v:'5,263',u:'억 위안',d:'729척, 9,389만 DWT · 2025년 매출의 약 3.5배 (<a class="cite" href="#src-21jj">21财经</a>, 필자 계산)'},
+ {k:'매출, 2026년 1~3분기',v:'1,311',u:'억 위안',d:'+22.1% · 연간 목표 1,650억 위안 이상 (<a class="cite" href="#src-zqzx">证券之星</a>, <a class="cite" href="#src-ifeng">凤凰网</a>)'},
+ {k:'매출총이익률, 2026년 1~3분기',v:'17.5',u:'%',d:'2025년 12.2%에서 +5.3%p (<a class="cite" href="#src-zqzx">证券之星</a>, <a class="cite" href="#src-sa">stockanalysis</a>)'},
+ {k:'순현금, 2026년 9월 말',v:'1,269',u:'억 위안',d:'현금 1,489억 − 차입 220억 · 선수금(계약부채) 1,614억 위안 (<a class="cite" href="#src-sa">stockanalysis</a>)'}];
+$('judge').innerHTML=`
+ <div class="fig"><span class="k">현재 주가</span><span class="v">35.45<small>위안</small></span><span class="d"><span class="up">+0.8%</span> vs 12-03 종가 · 5월 13일 종가 고점 41.77위안 대비 −15%</span></div>
+ <div class="fig tgt2"><div class="pair"><div><span class="k">12개월 목표 주가 · 2027년 실적 기반</span><span class="v">38.73<small>위안</small></span><span class="d"><span class="up">+9.3%</span> vs 현재 주가 (필자 추정)</span></div><div><span class="k">시장 기대 반영 주가 · 2028년 실적 기대 포함</span><span class="v">43.43<small>위안</small></span><span class="d"><span class="up">+22.5%</span> · S&amp;P 집계 6곳 평균 49.66위안</span></div></div><details class="rv"><summary>조건에 따른 가능 범위<span class="rg"><b>12개월</b>31.57~38.73위안</span><span class="rg"><b>시장 기대</b>34.88~43.43위안</span></summary><ul><li class="hd"><span>조건</span><span>12개월 목표</span><span>시장 기대 반영</span></li><li><span>필자<small>2027년 말 BPS 23.07위안, 지속 ROE 12%, COE 8.2%, g 3%, 조정 −3%</small></span><span>38.73위안</span><span>43.43위안</span></li><li><span>검토자 A (사실·출처)<small>조정 −5%: 흡수한 중국중공의 NS-CMIC 지정 승계 위험 −2% 추가</small></span><span>37.93위안</span><span>42.54위안</span></li><li><span>검토자 B (요청·규칙)<small>COE 8.5%(그룹 자금 풀 프리미엄), g 2.5%(중국 장기 금리 2% 안팎)</small></span><span>35.43위안</span><span>39.73위안</span></li><li><span>검토자 C (반박)<small>지속 ROE 11%, COE 8.5%, 조정 −5%(후둥중화 편입 희석 −2%), 4Q26E 45억·2027~28E 10~15% 하향 BPS 22.85위안</small></span><span>31.57위안</span><span>34.88위안</span></li><li><span>검토자 C 교차<small>지속 ROE 11%(2028년 ROE 17%에서 장기 10%로 수렴하는 경로의 등가값), COE 8.5%</small></span><span>32.55위안</span><span>36.50위안</span></li></ul><p>시장 기대 값은 각 산식에 2028년 말 BPS를 넣은 값이다(필자 계산).</p></details><a class="more" href="index.html#target">산정 방식과 범위 보기</a></div>
+ <div class="fig"><span class="k">시장 분위기, 필자 판단</span><div class="senti" role="img" aria-label="중립"><span class="bull">강세</span><span class="on neu">중립</span><span class="bear">약세</span></div><span class="d">이익 추정은 오르는데 주가는 1년 전 수준(52주 +5.8%). 종가는 20일 평균 위, 60·120일 평균 아래 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)</span></div>`;
+const vals=[
+ {k:'PER',u:'배',v:17.3,lo:18.1,hi:60.0,min:0,max:65,rl:'2024~26 분기말 18.1~60.0배',d:'최근 12개월 기준 · 2027E 10.2배 (<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-ths">同花顺</a>, 필자 계산)'},
+ {k:'P/B',u:'배',v:1.74,lo:1.45,hi:3.48,min:0,max:4,rl:'2022~26 분기말 1.45~3.48배',d:'9월 말 BPS 20.43위안 기준 · 2027년 말 추정 BPS 기준 1.54배 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)',dp:2},
+ {k:'EV/EBITDA',u:'배',v:7.9,lo:8.6,hi:70.1,min:0,max:75,rl:'2024~26 분기말 8.6~70.1배',d:'최근 12개월 기준 · 순현금이 시가총액의 48% (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)'}];
+$('val').innerHTML=vals.map(o=>{const pc=x=>((x-o.min)/(o.max-o.min)*100).toFixed(1)+'%';const hi=o.v>o.hi,lo=o.v<o.lo;
+ return `<div class="fig${hi?' warn':''}"><span class="k">${o.k}</span><span class="v">${o.v.toFixed(o.dp||1)}<small>${o.u}</small></span><span class="d">${o.d}</span>
+ <div class="rng" aria-hidden="true"><span class="b" style="left:${pc(o.lo)};width:calc(${pc(o.hi)} - ${pc(o.lo)})"></span><span class="m" style="left:${pc(o.v)}"></span></div>
+ <div class="rng-l"><span>${o.rl}</span></div>
+ <span class="flag${lo?' warn':''}">${hi?'자기 이력보다 높음':lo?'자기 이력 하단 아래':'자기 이력 범위 안 · 하단 쪽'}</span></div>`;}).join('');
+$('kpis').innerHTML=kpis.map(o=>`<div class="fig"><span class="k">${o.k}</span><span class="v">${o.v}<small>${o.u}</small></span><span class="d">${o.d}</span></div>`).join('');
+
+/* price + target chart, day 0 = 2025-12-01 */
+(function(){
+const DAY=s=>Math.round((new Date(s+'T00:00:00Z')-Date.UTC(2025,11,1))/864e5);
+const daily=[["2025-12-04", 33.5], ["2025-12-05", 33.77], ["2025-12-08", 33.74], ["2025-12-09", 34.56], ["2025-12-10", 34.66], ["2025-12-11", 34.09], ["2025-12-12", 34.21], ["2025-12-15", 33.81], ["2025-12-16", 32.81], ["2025-12-17", 32.95], ["2025-12-18", 32.65], ["2025-12-19", 33.2], ["2025-12-22", 33.17], ["2025-12-23", 33.28], ["2025-12-24", 33.37], ["2025-12-25", 33.84], ["2025-12-26", 33.68], ["2025-12-29", 33.54], ["2025-12-30", 33.26], ["2025-12-31", 33.26], ["2026-01-05", 34.48], ["2026-01-06", 35.11], ["2026-01-07", 34.47], ["2026-01-08", 35.88], ["2026-01-09", 35.77], ["2026-01-12", 36.14], ["2026-01-13", 35.85], ["2026-01-14", 35.73], ["2026-01-15", 36.0], ["2026-01-16", 35.33], ["2026-01-19", 35.75], ["2026-01-20", 35.57], ["2026-01-21", 35.27], ["2026-01-22", 36.06], ["2026-01-23", 35.53], ["2026-01-26", 35.34], ["2026-01-27", 34.9], ["2026-01-28", 34.69], ["2026-01-29", 34.57], ["2026-01-30", 33.54], ["2026-02-02", 33.1], ["2026-02-03", 34.62], ["2026-02-04", 35.11], ["2026-02-05", 34.66], ["2026-02-06", 33.91], ["2026-02-09", 34.09], ["2026-02-10", 34.8], ["2026-02-11", 34.99], ["2026-02-12", 36.06], ["2026-02-13", 36.35], ["2026-02-24", 37.32], ["2026-02-25", 38.1], ["2026-02-26", 38.11], ["2026-02-27", 37.75], ["2026-03-02", 38.13], ["2026-03-03", 37.57], ["2026-03-04", 38.56], ["2026-03-05", 38.76], ["2026-03-06", 38.93], ["2026-03-09", 37.32], ["2026-03-10", 37.0], ["2026-03-11", 36.56], ["2026-03-12", 36.0], ["2026-03-13", 35.18], ["2026-03-16", 34.91], ["2026-03-17", 34.4], ["2026-03-18", 34.58], ["2026-03-19", 34.16], ["2026-03-20", 33.15], ["2026-03-23", 31.13], ["2026-03-24", 31.58], ["2026-03-25", 31.85], ["2026-03-26", 30.67], ["2026-03-27", 30.84], ["2026-03-30", 30.55], ["2026-03-31", 30.84], ["2026-04-01", 31.05], ["2026-04-02", 30.9], ["2026-04-03", 30.51], ["2026-04-07", 31.98], ["2026-04-08", 32.42], ["2026-04-09", 32.23], ["2026-04-10", 32.65], ["2026-04-13", 32.66], ["2026-04-14", 33.0], ["2026-04-15", 32.71], ["2026-04-16", 32.72], ["2026-04-17", 33.03], ["2026-04-20", 35.28], ["2026-04-21", 36.32], ["2026-04-22", 36.48], ["2026-04-23", 38.6], ["2026-04-24", 38.8], ["2026-04-27", 38.41], ["2026-04-28", 41.32], ["2026-04-29", 41.16], ["2026-04-30", 41.76], ["2026-05-06", 41.18], ["2026-05-07", 40.61], ["2026-05-08", 41.15], ["2026-05-11", 41.18], ["2026-05-12", 40.5], ["2026-05-13", 41.77], ["2026-05-14", 40.22], ["2026-05-15", 40.55], ["2026-05-18", 38.17], ["2026-05-19", 37.49], ["2026-05-20", 38.7], ["2026-05-21", 38.4], ["2026-05-22", 38.4], ["2026-05-25", 37.9], ["2026-05-26", 38.69], ["2026-05-27", 38.02], ["2026-05-28", 38.18], ["2026-05-29", 37.38], ["2026-06-01", 36.74], ["2026-06-02", 36.45], ["2026-06-03", 36.33], ["2026-06-04", 36.89], ["2026-06-05", 35.95], ["2026-06-08", 34.83], ["2026-06-09", 34.65], ["2026-06-10", 35.06], ["2026-06-11", 34.45], ["2026-06-12", 34.89], ["2026-06-15", 35.91], ["2026-06-16", 35.99], ["2026-06-17", 37.15], ["2026-06-18", 36.14], ["2026-06-22", 37.33], ["2026-06-23", 35.81], ["2026-06-24", 35.35], ["2026-06-25", 35.33], ["2026-06-26", 33.4], ["2026-06-29", 33.59], ["2026-06-30", 33.79], ["2026-07-01", 35.19], ["2026-07-02", 34.36], ["2026-07-03", 37.15], ["2026-07-06", 37.64], ["2026-07-07", 37.33], ["2026-07-08", 35.98], ["2026-07-09", 36.06], ["2026-07-10", 37.04], ["2026-07-13", 34.21], ["2026-07-14", 33.77], ["2026-07-15", 34.31], ["2026-07-16", 33.0], ["2026-07-17", 32.34], ["2026-07-20", 33.01], ["2026-07-21", 32.96], ["2026-07-22", 33.02], ["2026-07-23", 33.76], ["2026-07-24", 33.06], ["2026-07-27", 33.53], ["2026-07-28", 33.49], ["2026-07-29", 34.73], ["2026-07-30", 34.63], ["2026-07-31", 35.18], ["2026-08-03", 35.1], ["2026-08-04", 34.48], ["2026-08-05", 35.2], ["2026-08-06", 34.9], ["2026-08-07", 34.85], ["2026-08-10", 34.83], ["2026-08-11", 33.97], ["2026-08-12", 33.89], ["2026-08-13", 33.78], ["2026-08-14", 33.42], ["2026-08-17", 33.65], ["2026-08-18", 33.49], ["2026-08-19", 33.14], ["2026-08-20", 32.99], ["2026-08-21", 33.68], ["2026-08-24", 33.8], ["2026-08-25", 33.84], ["2026-08-26", 34.11], ["2026-08-27", 34.52], ["2026-08-28", 34.78], ["2026-08-31", 34.08], ["2026-09-01", 34.43], ["2026-09-02", 33.93], ["2026-09-03", 34.32], ["2026-09-04", 37.47], ["2026-09-07", 38.38], ["2026-09-08", 39.08], ["2026-09-09", 39.53], ["2026-09-10", 40.82], ["2026-09-11", 39.75], ["2026-09-14", 38.98], ["2026-09-15", 38.16], ["2026-09-16", 37.79], ["2026-09-17", 38.96], ["2026-09-18", 39.47], ["2026-09-21", 41.02], ["2026-09-22", 40.12], ["2026-09-23", 38.59], ["2026-09-24", 38.09], ["2026-09-28", 38.08], ["2026-09-29", 38.95], ["2026-09-30", 39.1], ["2026-10-08", 39.81], ["2026-10-09", 38.54], ["2026-10-12", 38.0], ["2026-10-13", 39.15], ["2026-10-14", 38.11], ["2026-10-15", 35.45], ["2026-10-16", 35.77], ["2026-10-19", 36.06], ["2026-10-20", 35.22], ["2026-10-21", 34.86], ["2026-10-22", 34.53], ["2026-10-23", 35.1], ["2026-10-26", 35.17], ["2026-10-27", 34.64], ["2026-10-28", 33.77], ["2026-10-29", 33.86], ["2026-10-30", 33.39], ["2026-11-02", 34.11], ["2026-11-03", 35.3], ["2026-11-04", 35.52], ["2026-11-05", 35.38], ["2026-11-06", 35.17], ["2026-11-09", 35.01], ["2026-11-10", 34.26], ["2026-11-11", 34.06], ["2026-11-12", 34.2], ["2026-11-13", 34.11], ["2026-11-16", 34.14], ["2026-11-17", 33.98], ["2026-11-18", 34.71], ["2026-11-19", 34.7], ["2026-11-20", 34.5], ["2026-11-23", 34.3], ["2026-11-24", 35.34], ["2026-11-25", 34.92], ["2026-11-26", 34.6], ["2026-11-27", 35.29], ["2026-11-30", 35.84], ["2026-12-01", 35.53], ["2026-12-02", 35.16], ["2026-12-03", 35.17], ["2026-12-04", 35.45]].map(([s,v])=>[DAY(s),v]);
+const cons=[['2026-05-19',47.0,'궈타이하이퉁 47.0',0,-10],['2026-09-14',50.77,'S&amp;P 집계 평균 50.77',1,-10],['2026-11-01',47.32,'화타이 47.32',1,18],['2026-12-05',49.66,'S&amp;P 집계 평균 49.66',0,-10]];
+const now=DAY('2026-12-06'),end=DAY('2027-12-06'),cur=35.45,tgt=38.73,mkt=43.43,mlo=34.88,mhi=43.43;
+const ev=[['2026-04-29','4Q25·1Q26','e',0],['2026-08-30','2Q26','e',0],['2026-10-30','3Q26','e',0],
+ ['2026-06-10','1260H 명단 갱신','p',1],['2026-10-15','아시아 증시 급락','p',1],['2027-01-10','미·중 유예 만료','p',2],
+ ['2027-04-29','4Q26·1Q27','f',0],['2027-08-30','2Q27','f',0],['2027-10-30','3Q27','f',0]];
+const w=1100,h=400,P={l:52,r:120,t:20,b:84},t0=0,t1=DAY('2028-01-01'),ih=h-P.t-P.b,YM=60,Y0=20;
+const x=t=>P.l+(t-t0)/(t1-t0)*(w-P.l-P.r),y=v=>P.t+(1-(v-Y0)/(YM-Y0))*ih;let s='';
+[20,30,40,50,60].forEach(v=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(v)+4,v+'위안',{a:'end'});});
+for(let m=0;m<25;m+=2){const yr=2025+Math.floor((m+11)/12),mo=(m+11)%12;const t=DAY(`${yr}-${String(mo+1).padStart(2,'0')}-01`);s+=T(x(t),h-P.b+18,`${String(yr).slice(2)}.${String(mo+1).padStart(2,'0')}`);}
+s+=`<rect x="${x(now)}" y="${P.t}" width="${x(end)-x(now)}" height="${ih}" style="fill:var(--raised)" opacity=".6"/>`;
+s+=`<line x1="${x(now)}" x2="${x(now)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--t3)" stroke-dasharray="2 3"/>`+T(x(now)-6,P.t+14,'작성일 12-06',{a:'end',f:'var(--f)',s:12})+T(x(end)-6,P.t+14,'12개월 목표 기간',{a:'end',f:'var(--f)',s:12});
+const pl=a=>a.map(([t,v],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+s+=`<path d="${pl(daily)}" fill="none" style="stroke:var(--t1)" stroke-width="1.6"/>`;
+s+=T(x(DAY('2026-04-30')),y(41.76)-10,'주가',{f:'var(--f)',s:12,c:'var(--t1)',w:500});
+cons.forEach(([s0,v,l,r,dy])=>{const t=DAY(s0);s+=`<circle cx="${x(t)}" cy="${y(v)}" r="4.5" style="fill:var(--card);stroke:var(--t2)" stroke-width="1.5"><title>${l}위안</title></circle>`+T(x(t)+(r?-8:8),y(v)+dy,l,{a:r?'end':'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+const fut=ev.filter(e=>e[2]==='f').map(e=>DAY(e[0]));const lin=(v,t)=>cur+(v-cur)*(t-now)/(end-now);const path=[[now,cur],...fut.map(t=>[t,lin(tgt,t)]),[end,tgt]];const mpath=[[now,cur],...fut.map(t=>[t,lin(mkt,t)]),[end,mkt]];
+const rib=(lo,hi)=>{const ts=[now,...fut,end];return pl(ts.map(t=>[t,lin(hi,t)]))+' '+ts.slice().reverse().map(t=>`L${x(t).toFixed(1)},${y(lin(lo,t)).toFixed(1)}`).join(' ')+' Z';};
+s+=`<path d="${rib(mlo,mhi)}" style="fill:var(--peri)" opacity=".16"><title>조건에 따른 시장 기대 반영 가능 범위 ${mlo.toFixed(2)}~${mhi.toFixed(2)}위안</title></path>`;
+s+=`<line x1="${x(now)}" x2="${x(end)}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--peri)" stroke-width="2"/>`;
+s+=`<path d="${pl(path)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+path.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" style="fill:var(--peri)"/>`;});
+s+=`<circle cx="${x(now)}" cy="${y(cur)}" r="4" style="fill:var(--t1)"/>`;
+s+=`<path d="${pl(mpath)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="2 3"><title>시장 기대 반영 주가 경로 43.43위안</title></path>`;
+mpath.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="2.5" style="fill:var(--card);stroke:var(--peri)" stroke-width="1.2"><title>${v.toFixed(2)}위안</title></circle>`;});
+s+=T(x(end)+8,y(mkt)-2,'43.43',{a:'start',c:'var(--peri-ink)',w:400,s:13})+T(x(end)+8,y(mkt)+14,'시장 기대 반영',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(end)+8,y(tgt)+10,'38.73',{a:'start',c:'var(--peri-ink)',w:500,s:13})+T(x(end)+8,y(tgt)+26,'12개월 목표',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(now)-8,y(cur)+18,'35.45',{a:'end',c:'var(--t1)',w:500});
+const by=h-P.b+38;s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${by-14}" y2="${by-14}" style="stroke:var(--hair)"/>`;
+ev.forEach(([d0,l,k,row])=>{const t=DAY(d0),xx=x(t),yy=by+row*16;const c=k==='p'?'var(--risk)':k==='f'?'var(--peri)':'var(--bar-2)';
+ s+=`<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${h-P.b}" style="stroke:${c}" stroke-width="1" opacity="${k==='p'?.45:.2}"/>`;
+ s+=`<rect x="${xx-4}" y="${by-18}" width="8" height="8" transform="rotate(45 ${xx} ${by-14})" style="fill:${c}"/>`+T(xx,yy+6,l,{f:'var(--f)',s:11.5,c:k==='p'?'var(--t1)':'var(--t2)',a:row?'start':'middle'});});
+$('pxchart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="중국선박 주가와 목표 주가 추이, 2025년 12월부터 12개월 목표 기간까지">${s}</svg>`;const el=$('pxchart');requestAnimationFrame(()=>{el.scrollLeft=Math.max(0,x(now)/w*el.scrollWidth-el.clientWidth*.6);});})();
+
+function frame(w,h,P,yMin,yMax,ticks,labels,yFmt){
+  const iw=w-P.l-P.r, ih=h-P.t-P.b, y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;let s='';
+  ticks.forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:${t===0?'var(--bar-2)':'var(--hair)'}" stroke-width="1"/>`+T(P.l-8,y(t)+4,yFmt(t),{a:'end'});});
+  const bw=iw/labels.length;labels.forEach((l,i)=>{s+=T(P.l+bw*i+bw/2,h-P.b+20,l);});
+  return {s,y,bw,iw,ih};}
+const kr=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:1});
+const sgn=v=>(v<0?'−':'')+kr(Math.abs(v));
+function bars(id,L,series,yMin,yMax,ticks,yFmt,label,w=640,h=300){
+ const P={l:56,r:16,t:24,b:32};const F=frame(w,h,P,yMin,yMax,ticks,L,yFmt);let s=F.s;const n=series.length,bw=F.bw*(n>2?.2:.3);
+ L.forEach((l,i)=>{const x=P.l+F.bw*i+(F.bw-(bw*n+4*(n-1)))/2;
+  series.forEach(([vals,c,nm,ink],j)=>{const v=vals[i];if(v==null)return;const xx=x+j*(bw+4),y0=F.y(Math.max(0,v)),y1=F.y(Math.min(0,v));
+   s+=`<rect x="${xx}" y="${y0}" width="${bw}" height="${Math.max(1,y1-y0)}" rx="3" style="fill:${c}"><title>${l} ${nm} ${sgn(v)}억 위안</title></rect>`;
+   s+=T(xx+bw/2,v>=0?y0-6:y1+14,sgn(v),{c:ink?'var(--peri-ink)':'var(--t2)',w:ink?500:400,s:10});});});
+ $(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg>`;}
+
+/* net profit vs operating cash flow */
+bars('ocf',['2023','2024','2025','2026 1~3Q'],[[[29.6,42.2,78.5,134.4],'var(--bar)','지배순이익'],[[182.1,147.3,77.7,219.0],'var(--peri)','영업현금흐름',1]],0,250,[0,50,100,150,200,250],v=>v,'지배순이익과 영업활동현금흐름');
+
+/* cash conversion indicators */
+(function(){const rows=[['2023','영업현금흐름 182.1억, 순이익 29.6억 위안','6.2배',''],['2024','영업현금흐름 147.3억, 순이익 42.2억 위안','3.5배',''],['2025','영업현금흐름 77.7억, 순이익 78.5억 위안','1.0배',''],['2026 1~3분기','영업현금흐름 219.0억, 순이익 134.4억 위안','1.6배',''],['계약부채 ÷ 현금, 9월 말','1,614억 ÷ 1,489억 위안','108%','down'],['유효세율, 1Q26·2Q26','3Q26은 합병 세금으로 24.7%','9.2%·10.7%','down']];
+ $('contract').innerHTML=`<li class="tot"><span class="an">영업현금흐름 ÷ 지배순이익</span><span class="ap"></span><span class="aw"></span></li>`+rows.map(([n,d,v,c])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap ${c}"></span><span class="aw">${v}</span></li>`).join('');})();
+
+/* quarterly OP, interest & investment, NP */
+bars('ni-bridge',['1Q25','2Q25','3Q25','4Q25','1Q26','2Q26','3Q26'],[[[11.9,21.9,19.8,6.6,48.4,51.6,37.2],'var(--bar)','영업이익'],[[10.9,12.6,11.6,12.8,10.8,13.2,13.8],'var(--bar-2)','이자·투자수익'],[[13.7,24.0,20.7,20.0,48.3,51.2,34.9],'var(--peri)','지배순이익',1]],0,60,[0,15,30,45,60],v=>v,'분기별 영업이익, 이자·투자수익, 지배순이익',1100,300);
+
+/* cost mix */
+(function(){const rows=[['매출원가',82.5,1],['판관비',3.8],['연구개발비',3.3],['영업이익(S&amp;P 기준)',10.5]];
+ $('costmix').innerHTML=rows.map(([n,v,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v}%"></span></span><span class="vl">${fmt(v)}%</span><span class="vl"></span></li>`).join('');})();
+
+/* people */
+(function(){const rows=[['직원 수','S&amp;P 집계','41,839명'],['1인당 매출','최근 12개월','약 420만 위안'],['1인당 순이익','최근 12개월','약 36.9만 위안'],['연구개발비, 2025년','매출의 3.93%','59.74억 위안'],['2026년 인도 계획','상반기 102척, 60.71% 달성','168척']];
+ $('people').innerHTML=rows.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');})();
+
+/* cash, contract liabilities, debt */
+bars('cf3',['2024말','2025말','2026.9'],[[[1492.0,1468.4,1489.1],'var(--bar)','현금'],[[1358.2,1523.2,1613.7],'var(--peri)','계약부채',1],[[451.6,363.5,220.2],'var(--bar-2)','총차입금']],0,2000,[0,500,1000,1500,2000],v=>Math.round(v).toLocaleString('ko-KR'),'현금, 계약부채, 총차입금');
+
+/* key financial ratios */
+(function(){const rows=[['총차입금','2024년 말 451.6억 → 9월 말','220.2억 위안'],['최근 12개월 순상환','stockanalysis','116.9억 위안'],['설비투자, 최근 12개월','감가상각비 39.9억 위안','47.1억 위안'],['배당, 2025년 결산','주당 0.365위안, 배당성향 35%','27.5억 위안'],['배당, 2026년 중간','주당 0.465위안','35.0억 위안'],['주식 수','합병 신주 30.53억주','44.72억 → 75.26억주']];
+ $('debt').innerHTML=rows.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');})();
+
+})();
+</script>
+</body>
+</html>
