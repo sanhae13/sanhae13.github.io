@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>특집 · 기업과 산업 분석</title>
+<meta name="claude:search" content="기업·산업 분석 사이트의 특집 페이지. 기업과 산업 분석 사이에 생긴 궁금증을 따로 파고든 글을 카드로 모아, 날짜와 관련 산업·기업 태그, 한 줄 요약을 보여 준다. 준비 중인 특집도 함께 표시한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --page:light-dark(#f6f6f7,#121213); --card:light-dark(#ffffff,#19191b); --raised:light-dark(#f1f1f3,#222225);
+  --hair:light-dark(rgba(23,23,23,.09),rgba(237,237,237,.09)); --grid:light-dark(rgba(23,23,23,.16),rgba(237,237,237,.16));
+  --t1:light-dark(#171717,#ededed); --t2:light-dark(#525252,#a1a1a6); --t3:light-dark(#6f6f75,#8a8a90);
+  --peri:light-dark(#6667AB,#8F90D6); --peri-ink:light-dark(#4E4F8E,#B9BAEC); --peri-soft:light-dark(#e9e9f5,#2a2b45); --peri-run:light-dark(rgba(102,103,171,.22),rgba(143,144,214,.28));
+  --ok:light-dark(#2f7d55,#5fbf8c); --ok-soft:light-dark(#e7f2ec,#1b2a22); --top:light-dark(#1f5f3f,#86d6aa); --top-soft:light-dark(#d5eadd,#1e3528);
+  --bad:light-dark(#3a3a3d,#d4d4d8); --bad-soft:light-dark(#ececee,#2a2a2d);
+  --risk:light-dark(#b3700f,#E9A23B);
+  --hero:light-dark(#6667AB,#45467F);
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--t1);font:16px/1.6 var(--f);word-break:keep-all;overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--peri);outline-offset:2px;border-radius:6px}
+small{font-size:13px;color:var(--t3)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 상단 */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.wm{font-weight:600;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo-slot{width:28px;height:28px;border-radius:8px;border:1.5px dashed var(--t3);display:block;flex:none}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a[aria-current]{color:var(--t1);background:var(--raised)}
+.top nav a{font-size:15px;color:var(--t2);padding:6px 10px;border-radius:8px;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.top nav a:hover{background:var(--raised);color:var(--t1)}
+
+
+/* 머리 */
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st{background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.st > span{font-size:13px;color:var(--t2)}
+.st b{font-size:30px;line-height:1;font-weight:500;letter-spacing:-.02em}
+.st b small{font-size:18px;color:var(--t3);font-weight:400;margin-left:2px}
+.st.key b{color:var(--peri-ink)}
+
+/* 본문 그리드 */
+.main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.panel{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:20px 24px}
+.ph{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.ph h2{font-size:17px;font-weight:500;margin:0}
+.ph small{flex:1}
+.more{font-size:13px;color:var(--peri-ink);white-space:nowrap}
+.more:hover{text-decoration:underline}
+
+/* 추적 차트 */
+.trk{--lw:184px;--vw:84px;--sw:108px}
+.ax{display:grid;grid-template-columns:var(--lw) 1fr var(--vw) var(--sw);gap:12px;height:20px}
+.ax .lb{position:relative;grid-column:2}
+.ax .lb span{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--t3)}
+.tr{display:grid;grid-template-columns:var(--lw) 1fr var(--vw) var(--sw);gap:12px;align-items:center;min-height:62px;padding:0 8px;margin:0 -8px;border-radius:10px;border-top:1px solid var(--hair);transition:background-color .15s var(--ease)}
+.tr:hover{background:var(--raised)}
+.tn{display:flex;align-items:center;gap:10px}
+.tn img,.cos img{height:20px;width:44px;object-fit:contain;background:#fff;border-radius:4px;padding:2px 4px;box-sizing:content-box;flex:none;box-shadow:0 0 0 1px var(--hair)}
+.tn b{font-weight:500;font-size:15px;white-space:nowrap}
+.tn small{font-family:var(--mono);font-size:12px;display:block;white-space:nowrap}
+.tn > span{display:block}
+.tn{flex-wrap:nowrap}
+.tn b + small{margin-top:1px}
+.tk{position:relative;height:28px}
+.tk .g{position:absolute;inset:0}
+.tk .g i{position:absolute;bottom:0;width:1px;background:var(--grid)}
+.tk .g i.min{height:5px}
+.tk .g i.maj{height:100%;opacity:.55}
+.tk .zero{position:absolute;top:-4px;bottom:0;width:1px;background:var(--t2)}
+.tk .run{position:absolute;top:9px;height:10px;background:var(--peri-run);border-radius:3px}
+.tk .t1,.tk .t2{position:absolute;top:4px;height:20px;width:0;border-left:2px solid var(--t1);transform:translateX(-1px)}
+.tk .t2{border-left:2px dashed var(--t3)}
+.tk .now{position:absolute;top:7px;width:14px;height:14px;border-radius:50%;background:var(--peri);transform:translateX(-7px);box-shadow:0 0 0 3px var(--card)}
+.tr:hover .now{box-shadow:0 0 0 3px var(--raised)}
+.tr.new .now{background:var(--card);border:2px solid var(--peri)}
+.tr.bad .now{background:var(--bad)}
+.tv{text-align:right;display:flex;flex-direction:column;line-height:1.25}
+.tv b{font-weight:500;font-size:15px}
+.tv small{font-family:var(--mono);font-size:12px}
+.ts{text-align:right}
+.b{font-style:normal;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;display:inline-block}
+.b.ok{background:var(--ok-soft);color:var(--ok)}
+.b.top{background:var(--top-soft);color:var(--top);font-weight:500}
+.b.bad{background:var(--bad-soft);color:var(--bad)}
+.b.new{background:var(--peri-soft);color:var(--peri-ink)}
+.lg{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--hair);font-size:12px;color:var(--t3)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block}
+.lg .k1{width:10px;height:10px;border-radius:50%;background:var(--peri)}
+.lg .k2{width:0;height:12px;border-left:2px solid var(--t1)}
+.lg .k3{width:0;height:12px;border-left:2px dashed var(--t3)}
+.lg .k4{width:14px;height:8px;border-radius:2px;background:var(--peri-run)}
+
+/* 최근 게시 */
+.side{display:flex;flex-direction:column;gap:12px}
+.log{list-style:none;margin:0;padding:0}
+.log li a,.log li .na{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:baseline;padding:7px 8px;margin:0 -8px;border-radius:8px;transition:background-color .15s var(--ease)}
+.log li a:hover{background:var(--raised)}
+.log time{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.log span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.log small{font-size:12px}
+.nextup{display:flex;align-items:center;gap:12px;background:var(--peri-soft);border-radius:12px;padding:14px 16px}
+.nextup small{color:var(--peri-ink)}
+.nextup b{font-weight:500;font-size:16px;display:block;color:var(--t1)}
+.nextup em{font-style:normal;margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+
+/* 산업 */
+.sec{margin-top:28px}
+.sh{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.sh h2{font-size:17px;font-weight:500;margin:0}
+
+/* 자료 */
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--hair);border-radius:14px}
+.inv > div{padding:16px 20px;border-left:1px solid var(--hair)}
+.inv > div:first-child{border-left:0}
+.inv b{font-size:22px;font-weight:500;display:block;line-height:1.2}
+.inv span{font-size:13px;color:var(--t2);display:block}
+.inv small{font-size:12px}
+
+footer.wrap{margin-top:32px;border-top:1px solid var(--hair);padding-top:20px;padding-bottom:32px;display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+footer p{margin:0;font-size:13px;color:var(--t3)}
+footer .brand{margin-left:auto;font-family:var(--mono);color:var(--t2)}
+
+
+/* 히어로 */
+.hero{background:#0a0a0c;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.map,.routes,.fog,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map{z-index:-4}.shade{z-index:-3;background:linear-gradient(90deg,rgba(8,8,12,.8) 0%,rgba(8,8,12,.62) 38%,rgba(8,8,12,0) 58%)}.routes{z-index:-2}.fog{z-index:-1}
+.credit{position:absolute;right:24px;bottom:24px;margin:0;font-size:12px;color:rgba(255,255,255,.4)}
+.credit b{font-weight:400;color:rgba(255,255,255,.6)}
+@media (max-width:1080px){.shade{background:linear-gradient(180deg,rgba(8,8,12,.6) 0%,rgba(8,8,12,.35) 45%,rgba(8,8,12,.1) 100%)}}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:88px;padding-bottom:96px;min-height:min(620px,calc(100vh - 56px))}
+.kick{margin:0 0 16px;font-size:15px;color:rgba(255,255,255,.78)}
+.hero h1{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1.16;font-weight:500;letter-spacing:-.025em;max-width:13em;text-wrap:balance}
+.sub{margin:20px 0 0;font-size:18px;line-height:1.65;color:rgba(255,255,255,.86);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.cta a{height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:10px;font-size:16px;font-weight:500;border:1px solid rgba(255,255,255,.4);color:#fff;transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.cta a:hover{background:rgba(255,255,255,.12)}
+.cta a.p{background:#fff;color:#2f3066;border-color:#fff}
+.cta a.p:hover{background:#ececf7}
+.cta a:active,.hc-btn a:active{transform:scale(.98)}
+.draft{position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 60px) bottom/100% 16px no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 12px) bottom/100% 6px no-repeat}
+.hc{background:var(--card);color:var(--t1);border-radius:18px;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.hc-top{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--hair)}
+.hc-top img{height:24px;width:56px;object-fit:contain;background:#fff;border-radius:6px;padding:4px 6px;box-sizing:content-box;box-shadow:0 0 0 1px var(--hair)}
+.hc-top small{display:block;font-size:13px}
+.hc-top b{font-size:22px;font-weight:500;line-height:1.2}
+.hc-top em{margin-left:auto;font-style:normal;font-size:13px;color:var(--peri-ink);background:var(--peri-soft);padding:3px 10px;border-radius:6px}
+.hc-fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:20px 0}
+.hc-fig small{display:block;font-size:13px;color:var(--t2)}
+.hc-fig b{display:block;font-size:24px;font-weight:500;letter-spacing:-.01em;margin-top:4px;line-height:1.15}
+.hc-fig b i{font-style:normal;font-size:14px;color:var(--t3);margin-left:2px;font-weight:400}
+.hc-fig span{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.hc-fig .k b{color:var(--peri-ink)}
+.hc-btn{display:flex;gap:8px}
+.hc-btn a{flex:1;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:15px;border:1px solid var(--hair);background:var(--raised);transition:background-color .15s var(--ease),transform .15s var(--ease)}
+.hc-btn a.p{background:var(--peri);border-color:var(--peri);color:#fff}
+.hc-btn a.p:hover{background:var(--peri-ink)}
+.hc-btn a:not(.p):hover{background:var(--peri-soft)}
+main > .sh:first-child{margin-top:48px}
+.sh{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+.sh h2{font-size:22px;font-weight:500;margin:0;letter-spacing:-.01em}
+.nextup{transition:background-color .15s var(--ease)}
+a.nextup:hover{background:color-mix(in srgb,var(--peri-soft) 80%,var(--peri) 20%)}
+
+/* 산업 페이지 */
+.pg{padding:48px 0 24px}
+.pg h1{margin:0;font-size:clamp(30px,3.4vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.pg p{margin:12px 0 0;color:var(--t2);font-size:17px;max-width:40em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.chips a{display:inline-flex;align-items:baseline;gap:8px;height:40px;align-items:center;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--hair);font-size:15px;font-weight:500;transition:border-color .15s var(--ease)}
+.chips a:hover{border-color:var(--peri)}
+.chips small{font-family:var(--mono);font-size:12px;font-weight:400}
+.ind{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:28px;margin-top:16px;scroll-margin-top:72px}
+.ind h2{margin:0;font-size:26px;font-weight:500}
+.ind-l p{margin:8px 0 0;color:var(--t2);font-size:15px;line-height:1.6}
+.ind dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
+.ind dt{font-size:12px;color:var(--t3)}
+.ind dd{margin:2px 0 0;font-size:20px;font-weight:500}
+.ind .pr{display:flex;height:44px;align-items:center;justify-content:center;border-radius:10px;background:var(--peri);color:#fff;font-size:15px;font-weight:500;transition:background-color .15s var(--ease)}
+.ind .pr:hover{background:var(--peri-ink)}
+.ind table{width:100%;border-collapse:collapse;font-size:15px}
+.ind th{text-align:left;font-size:13px;font-weight:400;color:var(--t3);padding:0 10px 10px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.ind td{padding:10px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.ind tr:last-child td{border-bottom:0}
+.ind .r{text-align:right}
+.ind td.m{font-family:var(--mono);font-size:14px;color:var(--t2)}
+.ind td.k{color:var(--peri-ink);font-weight:500}
+.ind td.nm span{display:flex;align-items:center;gap:10px}
+.ind table{table-layout:fixed}.ind col.c1{width:27%}.ind col.c2{width:10%}.ind col.c3{width:15%}.ind col.c4{width:18%}
+.ind td .u{font-family:var(--f);font-size:13px;color:var(--t3);margin-left:2px}
+.ind td.btn{white-space:nowrap}
+.none{margin:0;color:var(--t2);font-size:15px;padding:12px 0}
+.soon{margin-top:20px;padding-top:16px;border-top:1px solid var(--hair)}
+.soon > small{display:block;font-size:13px;margin-bottom:10px}
+.soon div{display:flex;flex-wrap:wrap;gap:8px}
+.soon span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:var(--raised);font-size:14px;color:var(--t2)}
+.soon span.nx1{background:var(--peri-soft);color:var(--peri-ink);font-weight:500}
+.soon span small{font-size:12px;color:var(--peri-ink);font-weight:400}
+.ind tr:last-child td{border-bottom:1px solid var(--hair)}
+.ind td.nm img{height:20px;width:44px;object-fit:contain;background:#fff;border-radius:4px;padding:2px 4px;box-sizing:content-box;box-shadow:0 0 0 1px var(--hair)}
+.ind td.nm b{font-weight:500}
+.ind td.nm .ph{width:52px;height:24px;border-radius:4px;background:var(--raised);flex:none}
+.ind tr.soon td{color:var(--t3);font-size:14px}
+.ind tr.soon b{color:var(--t2);font-weight:400}
+.ind td.btn{text-align:right}
+.ind td.btn a{display:inline-flex;height:34px;align-items:center;padding:0 12px;border-radius:8px;font-size:14px;border:1px solid var(--hair);margin-left:4px;color:var(--t2);transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.ind td.btn a.p{background:var(--peri-soft);border-color:transparent;color:var(--peri-ink);font-weight:500}
+.ind td.btn a:hover{border-color:var(--peri)}
+
+@media (max-width:1080px){
+  .hero-in{grid-template-columns:1fr;gap:40px;padding-top:64px;padding-bottom:72px;min-height:0}
+  .hc{max-width:560px}
+  .ind{grid-template-columns:1fr;gap:20px}
+  .main{grid-template-columns:1fr}
+  .side{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .top nav a.opt{display:none}
+  .hero-in{padding-top:48px;padding-bottom:56px}
+  .sub{font-size:16px}
+  .hc{padding:20px}
+  .hc-fig b{font-size:19px}
+  .ind{padding:20px}
+  .ind td{white-space:normal}
+  .ind table{table-layout:auto}
+  .ind td.nm img{display:none}
+  .ind td.btn{text-align:start}
+  .ind td.btn a{margin:0 4px 0 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .side{display:flex}
+  .inv{grid-template-columns:1fr 1fr}
+  .inv > div:nth-child(3){border-left:0}
+  .inv > div:nth-child(n+3){border-top:1px solid var(--hair)}
+  .panel{padding:16px}
+  .trk{--lw:1fr;--vw:auto;--sw:auto}
+  .ax{grid-template-columns:1fr;padding:0}
+  .ax .lb{grid-column:1}
+  .tr{grid-template-columns:1fr auto auto;grid-template-areas:"n v s" "k k k";row-gap:6px;padding:10px 8px}
+  .tn{grid-area:n}.tv{grid-area:v}.ts{grid-area:s}.tk{grid-area:k}
+  .st b{font-size:26px}
+  .tn small{white-space:normal}
+  .tk,.ax .lb{margin:0 16px}
+  .ph{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--page:light-dark(#f6f6f7,#121213)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--t3);font-family:var(--f);font-size:12px}.stack td:empty{display:none}.stack td.nm{padding-inline-start:0}.stack td.nm::before,.stack td.btn::before{display:none}.stack td.btn{padding-inline-start:0}}
+
+/* 버튼 에코 */
+.cta a,.hc-btn a,.ind .pr,.ind td.btn a,.chips a,.top nav a,.nextup,a.fc{position:relative}
+.echo{position:absolute;inset:-1px;pointer-events:none;border:2px solid currentColor;animation:echo .5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes echo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.09,1.45)}}
+
+/* 특집 */
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fc{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:24px 28px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+a.fc:hover{border-color:var(--peri)}
+.fc.wait{background:transparent;border-style:dashed}
+.fm{display:flex;align-items:center;gap:12px}
+.fm time{font-family:var(--mono);font-size:13px;color:var(--t3)}
+.fc.wait .fm time{font-family:var(--f);color:var(--risk)}
+.ft{display:flex;gap:6px;flex-wrap:wrap}
+.ft span{font-size:12px;color:var(--peri-ink);background:var(--peri-soft);border-radius:6px;padding:2px 8px}
+.fc h2{margin:0;font-size:22px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.fc.wait h2{color:var(--t2)}
+.fc p{margin:0;color:var(--t2);font-size:15px;line-height:1.7}
+.fgo{margin-top:auto;padding-top:4px;font-size:14px;color:var(--peri-ink);font-weight:500}
+@media (max-width:760px){.fl{grid-template-columns:1fr}.fc{padding:20px}.top nav a{padding:6px 8px;font-size:14px}}
+.wip{color:var(--risk);font-weight:500}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wm" href="index.html"><span class="logo-slot" aria-hidden="true"></span>기업과 산업 분석</a>
+    <nav aria-label="주 메뉴"><a href="index.html">홈</a><a href="industries.html">산업과 기업</a><a href="features.html" aria-current="page">특집</a><a class="opt" href="index.html#track">목표가 기록</a><a class="opt" href="index.html#recent">최근 글</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="pg<main class="wrap">
+  <header class="pg">
+    <h1>특집</h1>
+    <p>기업과 산업을 분석하다 생긴 궁금증을 따로 파고든 글입니다. 게시 1편 · 준비 중 1편.</p>
+  </header>
+  <div class="fl"><article class="fc "><div class="fm"><time>12.19</time><div class="ft"><span>게임</span><span>넥슨</span></div></div><h2>메이플스토리는 왜 보는 게임으로 강한가</h2><p>방송·영상에서 메이플이 강한 이유를 따라갔다. 반박 35건을 검증해 다시 쓴 결론은, 넥슨의 반복적인 운영 투입이 직접 동인이고 유년기 이용 세대와 영상 친화 문법은 그 조건이라는 것.</p></article><article class="fc wait"><div class="fm"><time>준비 중</time><div class="ft"><span>밸류에이션</span><span>전 산업</span></div></div><h2>목표가 읽는 법</h2><p>증권사 목표가는 얼마나 맞을까. 해외·국내 적중률 연구와 산정식을 바탕으로, 목표가 숫자를 어떻게 읽어야 하는지 정리한다.</p></article></div>
+</main>
+<footer class="wrap">
+  <p>투자 권유가 아닌 개인의 분석입니다. 목표 주가는 글을 쓴 시점의 값이며 이후 고치지 않습니다.</p>
+  <p class="brand">쓰레기산의 왕</p>
+</footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 버튼 에코: 누른 자리에서 테두리 링이 한 번 퍼지고 사라짐
+  const sel = '.cta a,.hc-btn a,.ind .pr,.ind td.btn a,.chips a,.top nav a,.nextup,a.fc';
+  addEventListener('pointerdown', e => {
+    const el = e.target.closest(sel);
+    if (!el || reduce) return;
+    const r = el.getBoundingClientRect();
+    const ring = document.createElement('span');
+    ring.className = 'echo';
+    const cs = getComputedStyle(el);
+    ring.style.borderRadius = cs.borderRadius;
+    ring.style.color = /^rgba\(.*, 0\)$/.test(cs.backgroundColor) ? cs.color : cs.backgroundColor;
+    el.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove());
+  });
+
+  // 히어로 안개: 마우스를 따라 옅은 빛 안개가 번졌다 사라짐
+  const hero = document.querySelector('.hero');
+  const cv = hero && hero.querySelector('.fog');
+  if (cv && !reduce) {
+    const ctx = cv.getContext('2d');
+    const pts = [];
+    let w = 0, h = 0, dpr = 1, raf = 0, last = 0;
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const ro = new ResizeObserver(size); ro.observe(hero);
+    const LIFE = 1000;
+    const draw = now => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      while (pts.length && now - pts[0].t > LIFE) pts.shift();
+      for (const p of pts) {
+        const a = (now - p.t) / LIFE;
+        const rad = 105 + a * 135;
+        const x = p.x + p.dx * a * 16, y = p.y + p.dy * a * 16 - a * 8;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        const o = 0.075 * (1 - a) * (1 - a);
+        g.addColorStop(0, `rgba(196,197,240,${o})`);
+        g.addColorStop(0.5, `rgba(150,151,214,${o * 0.45})`);
+        g.addColorStop(1, 'rgba(120,121,190,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = pts.length ? requestAnimationFrame(draw) : 0;
+    };
+    let px = null, py = null;
+    hero.addEventListener('pointermove', e => {
+      const now = performance.now();
+      if (now - last < 24) return;
+      last = now;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const dx = px == null ? 0 : Math.max(-1, Math.min(1, (x - px) / 30));
+      const dy = py == null ? 0 : Math.max(-1, Math.min(1, (y - py) / 30));
+      px = x; py = y;
+      pts.push({ x, y, dx, dy, t: now });
+      if (pts.length > 60) pts.shift();
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+    hero.addEventListener('pointerleave', () => { px = py = null; });
+  }
+}
+
+// 히어로 밤의 지구: 새로 고침마다 6개 장면 중 하나 + 해로·육로 경로
+{
+  const hero = document.querySelector('.hero');
+  const map = hero && hero.querySelector('.map');
+  const img = document.getElementById('hero-img');
+  if (map && img) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rc = hero.querySelector('.routes');
+    const mx = map.getContext('2d'), rx = rc.getContext('2d');
+    const S = 's', L = 'l';
+    // c: 화면 기준점에 둘 경위도, span: 화면 가로에 보일 경도 폭
+    const SCENES = [
+      { id: 'east-asia', name: '동아시아', c: [119, 30], span: 130, r: [
+        [S, [[95,6],[100.5,3],[104,1.3],[107,6],[112,12],[117,19],[121,25],[123,31],[127,34],[129,35]]],
+        [S, [[56.5,26],[58,23],[62,20],[70,14],[78,8],[85,6],[92,6],[97,5],[100.5,3]]],
+        [S, [[43,12.5],[51,12.5],[60,14],[68,16],[72.8,19]]],
+        [S, [[129,35],[135,36],[142,39],[155,44],[175,48],[200,48]]],
+        [S, [[122,31],[130,30],[145,30],[170,28],[200,26]]],
+        [S, [[136,34],[138,25],[142,12],[147,0],[150,-10],[152,-15]]],
+        [S, [[104,1.3],[110,-4],[117,-8],[125,-10],[135,-12]]],
+        [S, [[114,22],[119,24],[124,27],[130,31],[135,34]]],
+        [L, [[114,30.5],[108,34],[103,36],[94,40],[87.5,43.8],[80,44],[71,43],[60,45],[45,52]]],
+        [L, [[131.9,43.1],[127,48],[116,50.5],[104.3,52.3],[92,56],[73,55],[60,56]]],
+        [L, [[75.9,39.5],[74,36],[72,33.7],[67,25]]],
+        [L, [[116.4,39.9],[111,43.6],[106.9,47.9],[104,52.3]]],
+        [L, [[88.4,22.6],[93,24],[97,24.5],[102.7,25]]],
+      ]},
+      { id: 'north-america', name: '북미', c: [-84, 38], span: 80, r: [
+        [S, [[-118.2,33.7],[-130,36],[-150,40],[-175,44]]],
+        [S, [[-74,40.5],[-60,42],[-40,46],[-20,49]]],
+        [S, [[-79.5,9.4],[-77,18],[-75,27],[-74,40.5]]],
+        [S, [[-79.5,9],[-90,12],[-105,18],[-118,33.7]]],
+        [S, [[-95,29.5],[-90,25],[-84,20],[-79.5,9.4]]],
+        [S, [[-123,49],[-140,52],[-165,52],[-180,48]]],
+        [S, [[-87.6,41.9],[-80,43],[-76,44],[-70,47],[-60,48]]],
+        [L, [[-118.2,34],[-112,35.2],[-106.6,35.1],[-97.5,35.5],[-94.6,39.1],[-87.6,41.9]]],
+        [L, [[-87.6,41.9],[-83,41.6],[-80,40.4],[-75.2,40],[-74,40.7]]],
+        [L, [[-122.3,47.6],[-117,47.7],[-108.5,45.8],[-100.8,46.8],[-93,45],[-87.6,41.9]]],
+        [L, [[-99.1,19.4],[-100.3,25.7],[-98.5,29.4],[-97,32.8]]],
+        [L, [[-80.2,25.8],[-81.4,30.3],[-79,34],[-77,38.9],[-74,40.7]]],
+      ]},
+      { id: 'europe', name: '유럽', c: [14, 49], span: 62, r: [
+        [S, [[4,52],[-5,50],[-20,47],[-40,44]]],
+        [S, [[32.5,31],[20,34],[10,37.5],[-5.6,36],[-9.5,39],[-9,44],[-5,48.5],[1.5,50.8],[4,52]]],
+        [S, [[4,52],[8,55.5],[10.5,57.7],[12.6,55.7],[18,57],[24.7,59.5]]],
+        [S, [[30.7,46.5],[29,41],[26,39.5],[24,37.5],[20,36]]],
+        [S, [[5.3,60.4],[3,58],[1,54],[1.5,51]]],
+        [L, [[13.4,52.5],[21,52.2],[27.6,53.9],[37.6,55.75]]],
+        [L, [[4.5,51.9],[6.9,50.9],[8.5,49.5],[7.6,47.6],[9.2,45.5]]],
+        [L, [[60,52],[50,52],[40,53],[30,53],[21,52.2]]],
+        [L, [[2.35,48.85],[0.7,45],[-1.7,43.3],[-3.7,40.4]]],
+        [L, [[50,53],[40,52.5],[30,52],[23,52],[14,52.5]]],
+      ]},
+      { id: 'middle-east', name: '중동·인도양', c: [68, 23], span: 72, r: [
+        [S, [[56.5,26.3],[58,23],[55,17],[48,13],[43.4,12.6],[38,20],[34,27],[32.5,30]]],
+        [S, [[56.5,26],[62,23],[68,20],[72.8,19]]],
+        [S, [[56.5,26],[62,20],[70,14],[78,8],[85,6],[92,6],[97,5]]],
+        [S, [[43,12],[50,5],[45,-10],[40,-20],[35,-30]]],
+        [S, [[72.8,19],[60,10],[45,-5],[39.5,-6.8]]],
+        [L, [[55.3,25.2],[50,25],[46.7,24.7],[40,29],[36,31],[35,32.8]]],
+        [L, [[75.9,39.5],[74,36],[72,33.7],[67,25],[62.3,25.1]]],
+        [L, [[56.3,27.2],[51.4,35.7],[49.5,37.5],[47,40],[44.8,41.7]]],
+        [L, [[44.4,33.3],[43.1,36.3],[40,37.5],[36,37],[32.8,39.9]]],
+      ]},
+      { id: 'south-america', name: '남미', c: [-50, -20], span: 62, r: [
+        [S, [[-46.3,-24],[-35,-28],[-10,-33],[15,-36]]],
+        [S, [[-46.3,-24],[-38,-13],[-34,-5],[-30,5],[-20,20]]],
+        [S, [[-79.5,9],[-81,0],[-78,-12],[-72,-25],[-71.6,-33]]],
+        [S, [[-77.1,-12],[-90,-12],[-110,-15],[-125,-18]]],
+        [S, [[-58.4,-34.6],[-52,-33],[-48,-28],[-46.3,-24]]],
+        [S, [[-60,-3.1],[-55,-2.4],[-51,-1.5],[-48.5,-1.4]]],
+        [L, [[-46.6,-23.5],[-54.6,-20.4],[-63.2,-17.8],[-68.1,-16.5],[-70.3,-18.5]]],
+        [L, [[-55.5,-12],[-55,-7],[-54.7,-2.4]]],
+        [L, [[-66.9,-22],[-68.2,-22.9],[-70.4,-23.6]]],
+        [L, [[-77,-12],[-78.5,-0.2],[-74,4.6],[-79.5,9]]],
+      ]},
+      { id: 'africa', name: '아프리카', c: [20, 10], span: 80, r: [
+        [S, [[-5.6,36],[-15,25],[-18,10],[-5,0],[10,-15],[18.4,-34.5],[30,-33],[40,-20],[45,-5],[51,11]]],
+        [S, [[32.5,30],[34,27],[38,20],[43.4,12.6],[51,12]]],
+        [S, [[3.4,6.4],[-10,10],[-18,20],[-12,32],[-6,36]]],
+        [S, [[31,-29.9],[45,-25],[60,-20],[75,-10]]],
+        [S, [[39.7,-4],[50,3],[62,10],[72.8,19]]],
+        [L, [[13.5,-12.4],[17,-12.5],[21,-11.5],[25.5,-11.7],[27.5,-12.5]]],
+        [L, [[28.3,-15.4],[31,-11],[35,-8.5],[39.3,-6.8]]],
+        [L, [[39.7,-4],[36.8,-1.3],[34,0.3],[32.6,0.3]]],
+        [L, [[3,36.7],[3.5,28],[5,19],[7.5,12],[7.5,9]]],
+        [L, [[31.2,30],[32.9,24.1],[31.3,21.5],[32.5,15.6]]],
+      ]},
+    ];
+    // 장면 고르기: 주소 끝 #map-<id>가 있으면 그 장면, 아니면 직전과 다른 장면을 무작위로
+    const want = (location.hash.match(/^#map-([a-z-]+)$/) || [])[1];
+    let scene = SCENES.find(x => x.id === want);
+    if (!scene) {
+      let prev = null; try { prev = localStorage.getItem('hero-scene'); } catch (e) {}
+      const pool = SCENES.filter(x => x.id !== prev);
+      scene = pool[Math.floor(Math.random() * pool.length)];
+    }
+    try { localStorage.setItem('hero-scene', scene.id); } catch (e) {}
+    const lab = hero.querySelector('.credit b'); if (lab) lab.textContent = scene.name;
+
+    let w = 0, h = 0, dpr = 1, T = null, paths = [];
+    const layout = () => {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      let s = w / (scene.span / 360 * iw);
+      s = Math.max(s, h / ih);
+      const fx = w > 1080 ? 0.54 : 0.5, fy = w > 1080 ? 0.4 : 0.33;
+      const px = (scene.c[0] + 180) / 360 * iw * s, py = (90 - scene.c[1]) / 180 * ih * s;
+      let oy = fy * h - py; oy = Math.min(0, Math.max(h - ih * s, oy));
+      T = { s, ox: fx * w - px, oy, iw, ih };
+    };
+    const wrap = lon => { while (lon - scene.c[0] > 180) lon -= 360; while (lon - scene.c[0] < -180) lon += 360; return lon; };
+    const P = (lon, lat) => [T.ox + (lon + 180) / 360 * T.iw * T.s, T.oy + (90 - lat) / 180 * T.ih * T.s];
+
+    // 나라 윤곽: 흰색, 해안선은 실선·국경은 점선 (Natural Earth 1:50m)
+    let BD = null;
+    try { BD = JSON.parse(document.getElementById('borders').textContent); } catch (e) {}
+    const drawBorders = () => {
+      if (!BD) return;
+      const line = (arcs, style, width, dash) => {
+        mx.strokeStyle = style; mx.lineWidth = width; mx.setLineDash(dash);
+        mx.beginPath();
+        for (const shift of [-360, 0, 360]) {
+          for (const a of arcs) {
+            let x = a[0], y = a[1];
+            let q = P(x / 10 + shift, y / 10); mx.moveTo(q[0], q[1]);
+            for (let i = 2; i < a.length; i += 2) {
+              x += a[i]; y += a[i + 1];
+              q = P(x / 10 + shift, y / 10); mx.lineTo(q[0], q[1]);
+            }
+          }
+        }
+        mx.stroke();
+      };
+      mx.lineJoin = 'round';
+      line(BD.c, 'rgba(255,255,255,0.34)', 1.35, []);
+      line(BD.b, 'rgba(255,255,255,0.24)', 1.2, [3, 3]);
+      mx.setLineDash([]);
+    };
+    const smooth = pts => {           // Catmull-Rom 보간
+      const out = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+        for (let t = 0; t < 1; t += 0.1) {
+          const t2 = t * t, t3 = t2 * t;
+          out.push([0, 1].map(k => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)));
+        }
+      }
+      out.push(pts[pts.length - 1]);
+      const len = [0];
+      for (let i = 1; i < out.length; i++) len.push(len[i - 1] + Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]));
+      return { pts: out, len, total: len[len.length - 1] };
+    };
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      for (const c of [map, rc]) { c.width = w * dpr; c.height = h * dpr; }
+      mx.setTransform(dpr, 0, 0, dpr, 0, 0); rx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layout();
+      mx.clearRect(0, 0, w, h);
+      const W = T.iw * T.s;
+      for (const k of [-1, 0, 1]) mx.drawImage(img, T.ox + k * W, T.oy, W, T.ih * T.s);
+      drawBorders();
+      paths = scene.r.map(([k, pts]) => {
+        const sh = wrap(pts[0][0]) - pts[0][0];
+        return { k, ...smooth(pts.map(([a, b]) => P(a + sh, b))) };
+      });
+    };
+    const start = () => {
+      new ResizeObserver(size).observe(hero);
+      size();
+      if (reduce) return;
+      const live = [];
+      let lastSpawn = 0, recent = [];
+      const DRAW = 1500, FADE = 700, TAIL = 0.32;
+      const at = (p, d) => {
+        let i = 1; while (i < p.len.length && p.len[i] < d) i++;
+        if (i >= p.len.length) return p.pts[p.pts.length - 1];
+        const a = p.pts[i - 1], b = p.pts[i], f = (d - p.len[i - 1]) / ((p.len[i] - p.len[i - 1]) || 1);
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      };
+      const frame = now => {
+        if (now - lastSpawn > 400 && !document.hidden) {   // 1초에 2~3개
+          lastSpawn = now;
+          let i, n = 0;
+          do { i = Math.floor(Math.random() * paths.length); n++; } while (recent.includes(i) && n < 20);
+          recent.push(i); if (recent.length > 4) recent.shift();
+          live.push({ i, t0: now });
+        }
+        rx.clearRect(0, 0, w, h);
+        rx.lineCap = 'round';
+        for (let j = live.length - 1; j >= 0; j--) {
+          const Lv = live[j], p = paths[Lv.i], age = now - Lv.t0;
+          if (age > DRAW + FADE) { live.splice(j, 1); continue; }
+          const e = 1 - Math.pow(1 - Math.min(1, age / DRAW), 2);
+          const fade = age > DRAW ? 1 - (age - DRAW) / FADE : 1;
+          const head = e * p.total, tail = Math.max(0, head - TAIL * p.total);
+          const col = p.k === S ? '186,192,255' : '255,206,140';
+          const steps = 18;
+          for (let s = 0; s < steps; s++) {
+            const a0 = at(p, tail + (head - tail) * s / steps), a1 = at(p, tail + (head - tail) * (s + 1) / steps);
+            rx.strokeStyle = `rgba(${col},${(0.12 + 0.6 * (s + 1) / steps) * fade})`;
+            rx.lineWidth = 2.2;
+            rx.beginPath(); rx.moveTo(a0[0], a0[1]); rx.lineTo(a1[0], a1[1]); rx.stroke();
+          }
+          const hp = at(p, head);
+          const g = rx.createRadialGradient(hp[0], hp[1], 0, hp[0], hp[1], 9);
+          g.addColorStop(0, `rgba(${col},${0.9 * fade})`); g.addColorStop(1, `rgba(${col},0)`);
+          rx.fillStyle = g; rx.beginPath(); rx.arc(hp[0], hp[1], 9, 0, Math.PI * 2); rx.fill();
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start);
+  }
+}
+</script>
+</body>
+</html>

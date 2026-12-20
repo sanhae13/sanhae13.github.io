@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[수정중] 크래프톤 기업 분석</title>
+<meta name="claude:search" content="한국 게임사 크래프톤(PUBG 배틀그라운드)의 개인 기업 분석 리포트. 주가와 12개월 목표 주가 추이, 지역별 이용자·매출, 비용과 매출 흐름 다이어그램, 각국 규제와 2·3차 파급, PER 기반 목표가 산정을 보라색 대시보드형 페이지로 정리했다. 섬 위로 수송기와 낙하산이 내려오는 실루엣이 히어로에 있다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 조선 기업 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}
+.chip.bad::before{background:var(--risk)}
+#segments li{grid-template-columns:120px minmax(0,1fr) 64px 56px}
+#mix26 li{grid-template-columns:132px minmax(0,1fr) 40px}
+#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 150px;gap:8px}
+#costmix li{grid-template-columns:150px minmax(0,1fr) 64px 48px}
+@media (max-width:600px){#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 112px}#segments li,#costmix li{grid-template-columns:96px minmax(0,1fr) 56px 48px}#mix26 li{grid-template-columns:108px minmax(0,1fr) 32px}}
+
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+.sec.alt details.range{background:var(--card)}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+.logo.wide img{height:.46em}
+#ustats li{grid-template-columns:minmax(0,1fr) 0 130px;gap:8px}
+@media (max-width:600px){#ustats li{grid-template-columns:minmax(0,1fr) 0 104px}}
+#segments li{grid-template-columns:96px minmax(0,1fr) 56px 76px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">크래프톤 분석</div>
+    <div class="links">
+      <a href="#company">개요</a><a href="#finance">재무</a><a href="#users">이용자·지역</a><a href="#flow">구매·판매</a><a href="#geo">정세</a><a href="#ripple">파급</a><a href="#riskmap">리스크</a><a href="#target">목표가</a><a href="#take">결론</a><a href="deep.html">심화 분석</a><a href="../" target="_top">산업 기초</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <span class="kick">기업 분석 05 · 게임 · 국내</span>
+      <h1><span class="logo wide" aria-hidden="true"><img src="data:image/png;base64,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" alt=""></span><span class="wip">[수정중]</span> 크래프톤</h1>
+      <p class="sub">10년 차 PUBG가 여전히 이익의 대부분을 벌고, 주가는 그 이익이 계속될지를 의심한다. 시장은 순현금과 자사주 소각까지 할인하고 있다</p>
+      <div class="meta-row"><span>KRX 259960 · KRAFTON</span><span>2026-12-19 작성</span><span>개인 견해, 투자 권유 아님</span></div>
+      <div class="ctas"><a class="btn pri" href="#users">이용자·지역 보기</a><a class="btn alt" href="#tldr">요약 읽기</a><a class="btn alt" href="deep.html">심화 분석 보기</a><a class="btn alt" href="../" target="_top">게임 산업 기초</a></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="섬 위로 수송기와 낙하산이 내려오는 실루엣">
+    <rect x="0" y="0" width="1600" height="320" style="fill:var(--scene)"/>
+    <!-- shrinking zone ring -->
+    <ellipse cx="1180" cy="250" rx="360" ry="70" fill="none" style="stroke:var(--peri-soft)" stroke-width="2" stroke-dasharray="6 8" stroke-opacity=".7"/>
+    <!-- island ridges -->
+    <path d="M0 236 L120 222 L260 230 L420 214 L560 226 L700 206 L820 218 L960 196 L1080 210 L1220 188 L1360 204 L1480 194 L1600 206 L1600 260 L0 260Z" style="fill:var(--scene-far)" fill-opacity=".7"/>
+    <path d="M760 260 L880 238 L1000 246 L1120 226 L1240 236 L1360 222 L1460 236 L1600 230 L1600 270 L760 270Z" style="fill:var(--hull)" fill-opacity=".55"/>
+    <rect x="0" y="258" width="1600" height="62" style="fill:var(--sea)"/>
+    <!-- compound buildings on the island -->
+    <g style="fill:var(--hull)"><rect x="1010" y="214" width="34" height="26"/><rect x="1050" y="206" width="22" height="34"/><rect x="1180" y="206" width="40" height="22"/><path d="M1180 206 L1200 194 L1220 206Z"/></g>
+    <!-- transport plane flight path -->
+    <line x1="460" y1="70" x2="1560" y2="38" style="stroke:var(--deck)" stroke-width="1.5" stroke-dasharray="3 9" stroke-opacity=".55"/>
+    <g style="fill:var(--deck)" transform="translate(1250 46) rotate(-1.7)">
+      <path d="M0 8 Q-6 0 6 -2 L120 -6 Q138 -5 142 4 Q138 12 120 12 L6 12 Q-4 12 0 8Z"/>
+      <path d="M50 2 L86 -36 L100 -36 L78 2Z"/><path d="M60 8 L92 44 L104 44 L80 8Z"/>
+      <path d="M8 -2 L-4 -24 L8 -24 L22 -3Z"/>
+    </g>
+    <!-- parachutes -->
+    <g style="fill:var(--deck)" fill-opacity=".92">
+      <path d="M800 110 Q820 86 840 110Z"/><line x1="802" y1="110" x2="820" y2="132" style="stroke:var(--deck)"/><line x1="838" y1="110" x2="820" y2="132" style="stroke:var(--deck)"/><rect x="816" y="132" width="8" height="12" rx="2"/>
+      <path d="M940 140 Q964 112 988 140Z"/><line x1="942" y1="140" x2="964" y2="166" style="stroke:var(--deck)"/><line x1="986" y1="140" x2="964" y2="166" style="stroke:var(--deck)"/><rect x="959" y="166" width="10" height="14" rx="2"/>
+      <path d="M1090 96 Q1106 78 1122 96Z"/><line x1="1092" y1="96" x2="1106" y2="113" style="stroke:var(--deck)"/><line x1="1120" y1="96" x2="1106" y2="113" style="stroke:var(--deck)"/><rect x="1103" y="113" width="6" height="9" rx="1.5"/>
+    </g>
+    <!-- supply crate with smoke -->
+    <g><path d="M1380 168 Q1404 140 1428 168Z" style="fill:var(--peri-soft)"/><line x1="1382" y1="168" x2="1404" y2="188" style="stroke:var(--peri-soft)"/><line x1="1426" y1="168" x2="1404" y2="188" style="stroke:var(--peri-soft)"/><rect x="1394" y="188" width="20" height="16" rx="2" style="fill:var(--peri-soft)"/></g>
+  </svg>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">주가와 판단 · 2026-12-18 종가 기준, 단위 원</span></div>
+  <div class="in row judge c3" id="judge"></div>
+  <div class="in fgroup"><span class="gl">주가와 목표 주가 추이 · 2025년 12월 ~ 12개월 목표 기간</span></div>
+  <div class="in"><div class="panel pxp">
+    <div class="flow-scroll px" id="pxchart"></div>
+    <div class="pxlg"><span><i class="ln"></i>주가, 일별 종가</span><span><i class="dot"></i>증권사 목표가와 평균</span><span><i class="ln peri"></i>필자 12개월 목표와 경로 [추측]</span><span><i class="ln peri dot2"></i>시장 기대 반영 주가 경로</span><span><i class="band"></i>시장 기대 반영 주가의 조건에 따른 가능 범위</span><span><i class="dia"></i>실적 발표</span><span><i class="dia risk"></i>회사·제도 사건</span></div>
+    <p class="cap">주가는 유가증권시장 일별 종가다(<a class="cite" href="#src-naver">네이버페이증권</a>). 증권사 목표가는 삼성증권 30만원(<a class="cite" href="#src-mt">머니투데이</a>), 하나증권 46만원(<a class="cite" href="#src-newspim">뉴스핌</a>), 교보증권 37만원(<a class="cite" href="#src-tg">더게임스데일리</a>), 미래에셋증권 28만원(<a class="cite" href="#src-mirae">미래에셋증권</a>), 하나증권·LS증권 32만원과 신한투자증권 27만원(<a class="cite" href="#src-4th">포쓰저널</a>)이다. 9월 21일 평균은 애널리스트 24명 평균 350,488원(<a class="cite" href="#src-inv">Investing.com</a>)이고, 12월 18일 평균은 필자가 확인한 12곳의 최근 목표가 평균 306,667원이다(필자 계산). 점선 경로는 실적 발표 때마다 목표가가 조금씩 반영된다고 가정한 필자의 그림이며 예측이 아니다. 2027년 실적 발표일과 PUBG 10주년(3월) 날짜는 2026년 일정과 2017년 출시일을 기준으로 한 [추정]이다.</p>
+  </div></div>
+  <div class="in fgroup"><span class="gl">밸류에이션 · 막대는 크래프톤 자신의 2022~26년 분기말 배수 범위, 세로선은 현재값 (<a class="cite" href="#src-sa">stockanalysis</a>)</span></div>
+  <div class="in row val c3" id="val"></div>
+  <div class="in fgroup"><span class="gl">실적 · 연결 기준, 원</span></div>
+  <div class="in row perf" id="kpis"></div>
+  <div class="in"><div class="note">출처: 주가(<a class="cite" href="#src-naver">네이버페이증권</a>), 배수·재무상태(<a class="cite" href="#src-sa">stockanalysis</a>), 실적(<a class="cite" href="#src-gp">Gamespress</a>, <a class="cite" href="#src-bw">비즈워치</a>, <a class="cite" href="#src-ceo">CEO스코어데일리</a>), 증권사 추정(<a class="cite" href="#src-mirae">미래에셋증권</a>, <a class="cite" href="#src-fn">파이낸셜뉴스</a>). 특정 회사와 직접 비교하지 않고, 회사 자신의 과거 배수 범위를 기준으로 삼았다. 최근 12개월 PER이 높게 나오는 것은 2분기와 3분기에 순손실이 나서 분모가 작아졌기 때문이고, 영업이익 기준 배수인 EV/EBITDA는 자기 이력의 바닥에 있다(<a class="cite" href="#src-sa">stockanalysis</a>). 2025년 4분기부터 일본 광고·애니메이션 회사 ADK가 연결돼 매출이 크게 늘었으므로, 2026년 매출 증가율에는 인수 효과가 섞여 있다(<a class="cite" href="#src-bw">비즈워치</a>). 등락률과 배수 계산은 필자 계산이며, 목표 주가와 시장 분위기는 필자의 판단이다.</div></div>
+</section>
+
+<section class="sec alt" id="tldr">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>요약</h2></div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">현재 위치</span><span class="g">이익은 사상 최대인데 주가는 1년 사이 19% 내렸다. 2026년 1~3분기 영업이익은 1조1,975억원으로 전년보다 13.8% 늘었지만(<a class="cite" href="#src-gp">Gamespress</a>), 3분기 PC 매출이 전년보다 32.5% 줄면서 PUBG의 지속성에 대한 의심이 커졌다(<a class="cite" href="#src-gp">Gamespress</a>). 주가는 2027년 필자 추정 이익의 8.9배다(필자 계산).</span></li>
+      <li><span class="n">2</span><span class="t">구조</span><span class="g">매출의 82%가 아시아에서 나오고(<a class="cite" href="#src-sa">stockanalysis</a>), 그 중심에는 텐센트가 있다. 텐센트 계열은 지분 14.4%를 가진 2대 주주이면서 중국판 '화평정영'과 PUBG 모바일 해외판의 퍼블리셔다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 수익 배분 조건은 공개되지 않는다.</span></li>
+      <li><span class="n">3</span><span class="t">가장 큰 리스크</span><span class="g">PUBG 하나에 기대는 구조가 10년째 바뀌지 않았다는 점이다. 2027년 신작 5종이 예정돼 있지만 출시일은 정해지지 않았고(<a class="cite" href="#src-inews">아이뉴스24</a>), 그 사이 ADK 인수 7,100억원(<a class="cite" href="#src-tf">더팩트</a>)과 AI 인프라 5,270억원(<a class="cite" href="#src-inven">Inven Global</a>) 같은 게임 밖 투자가 이어지고 있다.</span></li>
+    </ol>
+    <div class="prose">
+      <span class="tagline">2026-12-19 작성 · 작성 시점 기준</span>
+      <p>크래프톤은 2017년 출시된 배틀로열 게임 'PUBG: 배틀그라운드'의 지식재산(IP)을 가진 회사다. 이 IP가 PC·콘솔판, 모바일판(PUBG 모바일), 중국판(화평정영), 인도판(BGMI)으로 나뉘어 전 세계에서 매출을 낸다. 2025년 매출은 3조3,266억원으로 처음 3조원을 넘었고(<a class="cite" href="#src-respawn">Outlook Respawn</a>), 2026년 1~3분기 누적 매출은 3조6,330억원(+50.9%), 영업이익은 1조1,975억원(+13.8%)으로 이미 2025년 연간 영업이익의 114%다(<a class="cite" href="#src-gp">Gamespress</a>). 그러나 분기 흐름은 꺾였다. 2분기에 사상 처음 5,000억원을 넘었던 PC 매출이(<a class="cite" href="#src-inven">Inven Global</a>) 3분기에 2,389억원으로 떨어졌고, 영업이익도 2,250억원으로 전년보다 35.5% 줄었다(<a class="cite" href="#src-gp">Gamespress</a>). PC·콘솔 월간 이용자는 두 자릿수로 늘었는데(<a class="cite" href="#src-gp">Gamespress</a>) 매출은 줄었다. 이용자가 아니라 유료 콘텐츠의 주기가 매출을 정한다는 뜻이다. 순이익은 더 흔들렸다. 2분기에는 언노운월즈 언아웃(인수 후 성과 보상) 관련 비용으로(<a class="cite" href="#src-mtn">MTN</a>), 3분기에는 달러 약세로 생긴 외화 손실 3,058억원으로 두 분기 연속 순손실이 났다(<a class="cite" href="#src-ceo">CEO스코어데일리</a>).</p>
+      <p>주가는 12월 18일 종가 196,700원으로 1년 전보다 18.9%, 5월 고점보다 33.0% 낮다(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산). 필자가 확인한 증권사 12곳의 목표가는 27만~37만원이고 평균은 306,667원이다(<a class="cite" href="#src-4th">포쓰저널</a>, <a class="cite" href="#src-supple">서플</a>, <a class="cite" href="#src-fn">파이낸셜뉴스</a>, <a class="cite" href="#src-tg">더게임스데일리</a>, <a class="cite" href="#src-sat">토요경제</a>, <a class="cite" href="#src-mirae">미래에셋증권</a>, 필자 계산). 이 가운데 5곳은 3분기 실적 전인 10월의 목표가다. 시장이 증권사를 믿지 않는 이유는 두 가지라고 본다. 하나는 PUBG 매출이 정점을 지났다는 의심이고, 다른 하나는 번 돈이 게임 밖으로 나간다는 불만이다(<a class="cite" href="#src-supple">서플</a>). 필자는 2027년 영업이익을 1.25조원으로, 2026년 추정치(약 1.29조원)보다 3% 줄어드는 수준에서 버틴다고 가정한다. 여기에 PER 12배를 적용하고, 2027년 신작 5종의 가능성(+3%)과 게임 밖 투자의 자본 배분 할인(−5%)을 반영했다. 그 결과 2027년 실적 기반 12개월 목표 주가는 현재가보다 32.4% 높은 260,468원으로, 12곳 가운데 가장 낮은 목표가(27만원)보다도 낮다(필자 계산). 증권사 관행처럼 2028년 이익 기대까지 넣으면 287,773원이다(<a class="cite" href="#src-mirae">미래에셋증권</a>, 필자 계산). 시장 분위기는 약세로 본다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="company">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>회사 개요</h2><p>크래프톤은 PUBG IP를 가진 게임사이며, 2025년 일본 광고·애니메이션 회사 ADK를 인수해 콘텐츠 사업으로 범위를 넓혔다.</p></div>
+    <div class="prose">
+      <p>최대주주는 창업자인 장병규 의장으로 알려져 있고 [확인 필요], 텐센트 계열 이미지프레임 인베스트먼트가 6월 말 기준 14.4%를 가진 2대 주주다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 주주 간 약정에 따라 장 의장이 경영권이 바뀌는 방식으로 지분을 팔면 이미지프레임이 같은 조건으로 함께 팔 권리(동반매도권)를 가진다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 텐센트는 주주이면서 사업 상대방이기도 하다. 중국에서 서비스되는 '화평정영'과 PUBG 모바일 해외판의 퍼블리싱에 참여하지만, 수익 배분과 결정권은 영업 비밀이라는 이유로 공개되지 않는다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 2025년 매출은 모바일 1조7,407억원(52.3%), PC 1조1,846억원(35.6%), ADK 등 기타 3,585억원(10.8%), 콘솔 428억원(1.3%)이다(<a class="cite" href="#src-respawn">Outlook Respawn</a>, 필자 계산). 게임 매출의 대부분이 PUBG IP에서 나온다.</p>
+      <p>PUBG 밖의 사업은 아직 작다. 2021년 인수한 언노운월즈의 '서브노티카 2'가 2026년 5월 얼리 액세스로 나와 22일 만에 500만 장이 팔렸고(<a class="cite" href="#src-inven">Inven Global</a>), 언노운월즈의 상반기 매출은 856.9억원이었다(<a class="cite" href="#src-inven">Inven Global</a>). 생활 시뮬레이션 '인조이'와 '미메시스'는 각각 100만 장을 넘었다(<a class="cite" href="#src-respawn">Outlook Respawn</a>). 2025년 6월에는 일본 광고·애니메이션 회사 ADK를 7,100억원에 인수했다(<a class="cite" href="#src-tf">더팩트</a>). ADK는 2026년 3분기에 매출 1,984억원을 냈지만 영업비용도 1,895억원이어서 이익 기여는 작다(<a class="cite" href="#src-bw">비즈워치</a>). 회사는 애니메이션 사업은 기대 이상, 광고 사업은 계획에 못 미친다고 밝혔다(<a class="cite" href="#src-inews">아이뉴스24</a>). 12월에는 GPU 구매 2,770억원과 AI 데이터센터 자회사 '크래프톤 그리드' 출자 2,500억원을 공시했다(<a class="cite" href="#src-inven">Inven Global</a>).</p>
+    </div>
+      <div class="panel cap-s">
+        <div class="ptop"><h3>2025년 매출 구성</h3><span class="dm">억원 · 합계 3조3,266억 · Outlook Respawn</span></div>
+        <ul class="blist wide" id="segments"></ul>
+        <p class="cap">기타에는 2025년 4분기부터 연결된 ADK 매출 3,138억원이 들어 있다(<a class="cite" href="#src-mt">머니투데이</a>). 2026년 1~3분기에는 기타 매출 비중이 더 커졌다(<a class="cite" href="#src-gp">Gamespress</a>).</p>
+      </div>
+  </div>
+</section>
+
+<section class="sec alt" id="finance">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>재무 추이</h2><p>매출은 PUBG의 콘텐츠 주기와 인수로 늘었고, 이익률은 ADK 연결과 일회성 비용으로 내려왔다.</p></div>
+    <div class="prose">
+      <p>매출은 2021~23년 1.85조~1.91조원에 머물다가 2024년 2조7,098억원, 2025년 3조3,266억원으로 뛰었다(<a class="cite" href="#src-sa">stockanalysis</a>). 2024~25년의 성장은 PUBG PC의 유료 콘텐츠와 협업, 인도 BGMI의 성장에서 나왔고, 2025년 4분기부터는 ADK 연결이 더해졌다(<a class="cite" href="#src-respawn">Outlook Respawn</a>, <a class="cite" href="#src-mt">머니투데이</a>). 영업이익률은 2024년 43.6%가 정점이었다. 2025년에는 31.7%로 내려왔는데, 4분기 사옥 이전·출산 장려 비용 816억원과 언노운월즈 소송 비용 250억원 같은 일회성 비용이 컸다(<a class="cite" href="#src-mt">머니투데이</a>, 필자 계산). 2026년 1~3분기 영업이익률은 33.0%로, 이익률이 낮은 ADK 매출이 섞인 것을 감안하면 게임 사업만의 이익률은 이보다 높다(<a class="cite" href="#src-gp">Gamespress</a>, <a class="cite" href="#src-bw">비즈워치</a>, 필자 계산).</p>
+      <p>분기로 보면 변동이 크다. 영업이익률은 2026년 1분기 41.0%, 2분기 31.8%, 3분기 23.2%로 내려왔다(<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-gp">Gamespress</a>, 필자 계산). 3분기 영업비용은 7,464억원으로 43.0% 늘었는데, ADK 비용 1,895억원과 게임스컴 참가에 따른 마케팅비 650억원(+50%)이 들어 있다(<a class="cite" href="#src-bw">비즈워치</a>). 인건비는 2,097억원(+34.9%), 지급수수료는 2,846억원(+101%)이었다(<a class="cite" href="#src-gm">게임메카</a>). LS증권은 4분기 영업이익을 876억원으로, 영업이익률 9.5%까지 낮아질 것으로 추정한다(<a class="cite" href="#src-4th">포쓰저널</a>). 연간 영업이익은 1.29조원 안팎으로 2025년보다 20% 남짓 늘어나는 셈이다(<a class="cite" href="#src-gp">Gamespress</a>, <a class="cite" href="#src-4th">포쓰저널</a>, 필자 계산). 재무상태는 탄탄하다. 9월 말 현금과 금융자산은 2조7,012억원, 총차입금은 4,847억원이다(<a class="cite" href="#src-sa">stockanalysis</a>).</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>매출과 영업이익률</h3><span class="dm">억원, % · 2026은 1~3분기 누적 · stockanalysis, Gamespress</span></div>
+      <div class="legend"><span><i style="background:var(--bar)"></i>매출(억원)</span><span><i style="background:var(--peri)"></i>2026 1~3분기 매출</span><span><i style="background:var(--t2)"></i>영업이익률(%, 오른쪽 축)</span></div>
+      <div class="chart" id="combo"></div>
+      <p class="cap">2025년 4분기부터 ADK가 연결됐다(<a class="cite" href="#src-mt">머니투데이</a>). 2026년 1~3분기 매출에는 ADK 몫이 약 7,000억원 들어 있는 것으로 보인다. 기타 매출 7,656억원에서 ADK 외 기타 매출을 분기 210억원 안팎으로 보고 뺀 값이다(<a class="cite" href="#src-inven">Inven Global</a>, <a class="cite" href="#src-gp">Gamespress</a>, 필자 계산) [추정].</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>분기 영업이익률</h3><span class="dm">% · stockanalysis, Gamespress, 필자 계산</span></div>
+        <ul class="blist lg" id="qopm"></ul>
+        <p class="cap">2025년 4분기는 일회성 비용 1,069억원이 반영돼 영업이익이 24억원에 그쳤다(<a class="cite" href="#src-mt">머니투데이</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>재무상태와 주주환원</h3><span class="dm">stockanalysis, Gamespress</span></div>
+        <ul class="adj" id="backlog"></ul>
+        <p class="cap">현금·금융자산은 S&amp;P 집계의 '현금과 단기투자' 기준이다(<a class="cite" href="#src-sa">stockanalysis</a>). 12개월 안에 자사주 3,000억원(<a class="cite" href="#src-mtn">MTN</a>), GPU 2,770억원과 크래프톤 그리드 출자 2,500억원(<a class="cite" href="#src-inven">Inven Global</a>)이 예정돼 있어 합계 8,270억원이 나간다(필자 계산).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="users">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>이용자와 지역별 매출</h2><p>PUBG는 전 세계에서 플레이되지만 돈은 아시아에서 들어온다. 어느 지역의 어떤 이용자가 매출을 만드는지 정리한다.</p></div>
+    <div class="prose">
+      <p>2025년 매출의 82.4%인 2조7,400억원이 아시아에서 나왔고, 미주·유럽은 8.5%, 한국은 8.4%였다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 2024년 아시아 비중 84.5%보다 조금 낮아졌지만, 2025년 아시아 매출에는 일본 ADK의 4분기 매출 3,138억원이 들어 있다고 보면 게임만의 아시아 비중은 더 많이 내려간 셈이다(<a class="cite" href="#src-mt">머니투데이</a>, 필자 계산) [추정]. 아시아가 큰 이유는 세 가지 경로가 모두 아시아로 잡히기 때문이다. 중국 화평정영의 수익은 텐센트를 거쳐 들어오고, PUBG 모바일 해외판도 텐센트 계열이 퍼블리싱에 참여하며(<a class="cite" href="#src-tomato">뉴스토마토</a>), 인도 BGMI는 크래프톤이 직접 서비스한다. 지역 구분이 이용자 위치가 아니라 거래 상대방 기준이라면, 중동·중남미의 PUBG 모바일 매출도 아시아로 잡혔을 수 있다 [추측]. 이용자 규모는 중국이 압도적이다. 화평정영은 2026년 1분기 일간 이용자 9,000만 명을 처음 넘었다(<a class="cite" href="#src-wn">WN Hub</a>). 반면 2025년 4분기에는 텐센트가 화평정영 프로모션을 줄이면서 크래프톤의 모바일 매출이 전년보다 19% 줄었다(<a class="cite" href="#src-mt">머니투데이</a>). 중국 매출은 크래프톤이 아니라 텐센트의 운영 판단에 따라 움직인다.</p>
+      <p>PC는 다른 그림이다. PUBG PC의 스팀 월평균 동시접속은 2025년 9월~2026년 2월 평균 27.7만 명에서 2026년 3~8월 평균 32.8만 명으로 18.6% 늘었고, 3월 최고치는 129.1만 명이었다(<a class="cite" href="#src-icon">icon-era</a>, 필자 계산). 스팀 PUBG 이용자의 큰 비중은 출시 초부터 중국 이용자였다(<a class="cite" href="#src-pcg">PC Gamer</a>). 그런데 3분기 PC 매출은 2분기 5,608억원에서 2,389억원으로 줄었다(<a class="cite" href="#src-gp">Gamespress</a>, 필자 계산). 2분기 PC 매출에는 서브노티카 2 출시 효과가 들어 있어, PUBG만의 흐름은 전년 대비 −32.5%로 보는 편이 정확하다(<a class="cite" href="#src-gp">Gamespress</a>). 스팀 이용자의 상당수가 중국 이용자인데 PC 매출이 어느 지역으로 잡히는지는 공시에서 확인하지 못했다 [확인 필요]. 증권사는 유료 콘텐츠가 줄고 서브노티카 2 출시 효과가 사라진 것을 이유로 든다(<a class="cite" href="#src-supple">서플</a>, <a class="cite" href="#src-4th">포쓰저널</a>). 이용자가 늘어도 협업 아이템과 유료 패스가 없는 분기에는 매출이 반 토막 날 수 있다는 뜻이다. 인도는 성장 시장이다. BGMI 결제 이용자는 2025년 27% 늘었고(<a class="cite" href="#src-respawn">Outlook Respawn</a>), 저사양 휴대폰용 'BGMI 에어'는 사전예약 1,400만 명을 모아 12월 10일 출시됐다(<a class="cite" href="#src-fone">Fonearena</a>). PUBG 모바일은 2026년 8월 앱마켓 매출 1.57억 달러로 전월보다 11% 늘었다(<a class="cite" href="#src-pg">PocketGamer.biz</a>). 필자는 크래프톤의 지역 구조를 '중국에서 규모, 인도에서 성장, PC에서 변동'으로 요약한다 [추측].</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>지역별 매출</h3><span class="dm">억원 · 회사 공시 지역 구분 · stockanalysis</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>2024년</span><span><i style="background:var(--peri)"></i>2025년</span></div>
+        <div class="chart" id="geo-rev"></div>
+        <p class="cap">2025년 아시아 매출에는 ADK(일본) 4분기 매출이 들어 있다 [추정]. 한국 매출은 1년 사이 43.6% 늘었다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>지역별 이용자 지표</h3><span class="dm">회사·제3자 집계</span></div>
+        <ul class="adj" id="ustats"></ul>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>PUBG PC 스팀 동시접속</h3><span class="dm">만 명 · 월평균(막대)과 월 최고(점) · icon-era</span></div>
+        <div class="chart" id="steam"></div>
+        <p class="cap">스팀 집계라 스팀 밖 PC 이용자와 콘솔 이용자는 빠져 있다.</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>2026년 분기 플랫폼 매출</h3><span class="dm">억원 · 필자 계산</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>PC</span><span><i style="background:var(--peri)"></i>모바일</span></div>
+        <div class="chart" id="plat"></div>
+        <p class="cap">3분기 금액(<a class="cite" href="#src-gp">Gamespress</a>)과 전분기 증감률, 상반기 합계(<a class="cite" href="#src-inven">Inven Global</a>)로 1·2분기를 역산했다(필자 계산).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="flow">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>구매·판매 구조</h2><p>왼쪽은 영업비용에서 차지하는 비중, 오른쪽은 매출에서 차지하는 비중이다. 주황 번호는 리스크, 테두리 번호는 기회 지점이다. 번호를 가리키면 연결된 흐름만 남는다.</p></div>
+    <div class="prose">
+      <p>게임 회사의 원가는 원자재가 아니라 사람과 수수료다. 3분기 영업비용 7,464억원 가운데 인건비가 2,097억원(28%), 지급수수료가 2,846억원(38%)이었다(<a class="cite" href="#src-gm">게임메카</a>, 필자 계산). 지급수수료에는 앱마켓 결제 수수료, 퍼블리셔와 플랫폼에 주는 몫, 외부 개발비가 섞여 있고, 3분기에는 ADK 연결과 'PUBG 2.0' 제작비 때문에 두 배로 늘었다(<a class="cite" href="#src-gm">게임메카</a>). 마케팅비는 650억원(9%), 감가상각비는 527억원(7%)이다(<a class="cite" href="#src-bw">비즈워치</a>, <a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 공급망 리스크는 반도체보다 플랫폼에 있다. 텐센트, 애플·구글 앱마켓, 스팀이 결제와 유통을 쥐고 있어, 수수료율이 바뀌거나 프로모션 결정이 달라지면 크래프톤의 매출과 비용이 함께 움직인다(<a class="cite" href="#src-tomato">뉴스토마토</a>) [추정]. 메모리 가격 상승은 PC·콘솔 기기 값을 올려 이용자 유입을 늦출 수 있는 간접 요인이다(<a class="cite" href="#src-trendforce">TrendForce</a>).</p>
+      <p>판매 쪽은 2026년 3분기 플랫폼 비중(모바일 52%, PC 25%, ADK 등 기타 22%, 콘솔 1%)과 2025년 지역 비중을 겹쳐 그렸다(<a class="cite" href="#src-gp">Gamespress</a>, <a class="cite" href="#src-sa">stockanalysis</a>) [추정]. 흐름 위에서 가장 충격이 큰 리스크는 PUBG 단일 IP의 과금 둔화(R1)와 텐센트·중국 의존(R2)이다. R1은 3분기 PC 매출 급감으로 이미 숫자에 나타났고, R2는 2025년 4분기 화평정영 프로모션 축소로 한 번 확인됐다(<a class="cite" href="#src-mt">머니투데이</a>). 인도의 규제와 지정학(R3)은 2020년과 2022년 두 차례 서비스 중단을 겪은 위험이다(<a class="cite" href="#src-tc">TechCrunch</a>). 게임 밖 투자(R4)와 달러 자산의 환율 손실(R5)은 영업이익이 아니라 순이익과 자본 배분에 닿는다. 기회는 PUBG 10주년과 플랫폼화(O1), 2027년 신작(O2), 인도 저사양 시장(O3), 자사주 소각(O4)에서 나온다.</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>리소스 플로우</h3><span class="dm">비용 비중은 3분기 영업비용 기준, 지역 배분은 추정 [추정] · 게임메카, 비즈워치, Gamespress, stockanalysis</span></div>
+      <div class="flow-legend">
+        <span><span class="sw" style="background:var(--bar)"></span>비용</span>
+        <span><span class="sw" style="background:var(--peri);opacity:.55"></span>매출</span>
+        <span style="display:inline-flex;align-items:center"><span class="mk r">R</span>리스크</span>
+        <span style="display:inline-flex;align-items:center"><span class="mk o">O</span>기회</span>
+      </div>
+      <div class="flow-scroll"><svg id="sankey" viewBox="0 0 1040 500" role="img" aria-label="크래프톤 비용과 매출 흐름 다이어그램"></svg></div>
+      <ul class="risk-list" id="risk-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="geo">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>규제와 국제 정세</h2><p>지역별 정책과 사건이 크래프톤의 어느 매출에 닿는지. 중국과 텐센트, 인도, 한국·EU의 이용자 보호 규제, 환율 네 축으로 나눠 본다. 방향 표시는 필자의 판단이다.</p></div>
+    <div class="prose">
+      <p>크래프톤에 가장 중요한 정세 변수는 중국이다. PUBG는 중국에서 원작 그대로 서비스되지 못하고, 텐센트가 내용을 바꾼 '화평정영'으로 들어갔다. 그래서 크래프톤은 중국 이용자 9,000만 명(<a class="cite" href="#src-wn">WN Hub</a>)에 닿는 대신, 수익 배분과 운영 결정을 텐센트에 맡기는 구조를 택했다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 한중 FTA 후속 협상에서 게임 최혜국 대우와 심의 비차별이 논의되고(<a class="cite" href="#src-inven">Inven Global</a>), 중국이 한국 게임에 수입 판호를 다시 내주는 흐름은 신작의 중국 진출에는 기회다. 다만 같은 흐름은 중국 게임사가 해외로 나오는 길도 넓힌다. 중국 게임의 해외 매출은 2026년 상반기 30.2% 늘었고(<a class="cite" href="#src-cadpa">CADPA</a>), 이들은 PUBG 모바일의 주력 시장인 동남아·중동에서 직접 경쟁한다 [추정]. 1월에는 김창한 대표가 방중 경제사절단으로 한중 비즈니스 포럼에 참석해 리우융 텐센트 부회장을 만났다(<a class="cite" href="#src-newsis">뉴시스</a>).</p>
+      <p>인도는 지정학이 한 번 사업을 멈춘 곳이다. 2020년 인도 정부는 중국 앱 차단 때 텐센트가 퍼블리싱하던 PUBG 모바일을 막았고, 크래프톤은 텐센트를 빼고 직접 서비스하는 BGMI로 돌아왔지만 2022년 다시 차단됐다가 2023년 재출시 승인을 받았다(<a class="cite" href="#src-tc">TechCrunch</a>). 2025년 8월 제정된 인도 온라인게임법은 현금을 거는 온라인 머니 게임을 금지하고 e스포츠와 일반 게임은 진흥 대상으로 나눴다(<a class="cite" href="#src-indiacode">India Code</a>). BGMI는 일반 게임 쪽이라 규제 위험이 줄었고, 머니 게임에 쓰이던 광고비와 이용자가 옮겨 올 여지가 생겼다고 본다 [추측]. 이용자 보호 규제는 강해지고 있다. 한국은 국내외 게임사의 이용자 보호 의무를 강화하는 게임산업법 개정안을 10월 통과시켰고(<a class="cite" href="#src-lawtimes">법률신문</a>), EU는 확률형 아이템과 게임 내 가상화폐를 디지털공정법안에서 다룬다(<a class="cite" href="#src-liaise">Liaise</a>). 마지막 변수는 환율이다. 크래프톤은 해외 매출을 달러로 받아 쌓아 두기 때문에, 달러가 약해진 3분기에 영업외손실 3,058억원이 났다(<a class="cite" href="#src-ceo">CEO스코어데일리</a>). 달러 약세는 원화 환산 매출도 줄인다 [추정]. 달러 자산의 규모는 확인하지 못했다 [확인 필요].</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>지역</th><th>정책·사건</th><th>닿는 매출</th><th>방향</th></tr></thead>
+      <tbody>
+        <tr><td>중국·텐센트</td><td>화평정영 일간 이용자 9,000만 명, 수익 배분 비공개. 2025년 4분기 프로모션 축소로 모바일 매출 −19% (<a class="cite" href="#src-wn">WN Hub</a>, <a class="cite" href="#src-tomato">뉴스토마토</a>, <a class="cite" href="#src-mt">머니투데이</a>)</td><td class="ph-cell">모바일 매출 최대 경로</td><td><span class="dir">양면</span></td></tr>
+        <tr><td>한중 통상</td><td>FTA 후속 협상 게임 최혜국·심의 비차별, 수입 판호 재개 (<a class="cite" href="#src-inven">Inven Global</a>)</td><td class="ph-cell">신작의 중국 진출, 중국 게임 해외 공세</td><td><span class="dir">양면</span></td></tr>
+        <tr><td>인도</td><td>2020·2022년 차단, 2023년 재개. 2025년 온라인게임법은 머니 게임만 금지 (<a class="cite" href="#src-tc">TechCrunch</a>, <a class="cite" href="#src-indiacode">India Code</a>)</td><td class="ph-cell">BGMI, BGMI 에어</td><td><span class="dir up">기회</span></td></tr>
+        <tr><td>한국</td><td>이용자 보호 의무 강화 게임산업법 개정 (<a class="cite" href="#src-lawtimes">법률신문</a>)</td><td class="ph-cell">국내 PC·모바일 과금 설계</td><td><span class="dir down">리스크</span></td></tr>
+        <tr><td>EU</td><td>디지털공정법안: 확률형 아이템·가상화폐 (<a class="cite" href="#src-liaise">Liaise</a>)</td><td class="ph-cell">유럽 PC 유료 콘텐츠</td><td><span class="dir down">리스크</span></td></tr>
+        <tr><td>환율</td><td>3분기 달러 약세로 영업외손실 3,058억원 (<a class="cite" href="#src-ceo">CEO스코어데일리</a>)</td><td class="ph-cell">순이익, 원화 환산 매출</td><td><span class="dir down">리스크</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="ripple">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>2·3차 파급</h2><p>사건 하나가 몇 단계를 거쳐 크래프톤 실적과 주가에 닿는지. 단계마다 가설이며, 확인된 수치와 출처를 함께 적었다.</p></div>
+    <div class="prose">
+      <p>주가에 가장 직접 닿는 경로는 A다. 크래프톤은 달러로 번 돈을 달러 자산으로 들고 있어 [추정], 달러가 약해지면 1차로 외화 평가손실이 생기고 2차로 순이익이 영업이익과 따로 움직인다. 3분기에는 영업이익 2,250억원에도 순손실 684억원이 났다(<a class="cite" href="#src-ceo">CEO스코어데일리</a>). 3차로는 PER을 보는 투자자에게 이익이 불안정해 보이고, 주당순이익 기반의 목표가도 흔들린다. 증권사들이 3분기 뒤 목표가를 일제히 낮춘 근거에는 2027년 순이익 추정 하향이 있었다(<a class="cite" href="#src-supple">서플</a>, <a class="cite" href="#src-fn">파이낸셜뉴스</a>). 반대로 달러가 강해지면 같은 경로가 이익을 키운다.</p>
+      <p>경로 B는 인도에서 시작된다. 온라인 머니 게임 금지(<a class="cite" href="#src-indiacode">India Code</a>)로 그 시장에 쓰이던 광고와 이용자가 일반 게임으로 옮겨 오고, 저사양 휴대폰용 BGMI 에어(<a class="cite" href="#src-fone">Fonearena</a>)가 그 이용자를 받는다는 가설이다 [추측]. 인도 이용자의 결제액은 아직 작아 매출 효과는 늦게 나타나지만, 결제 이용자 증가율 27%(<a class="cite" href="#src-respawn">Outlook Respawn</a>)가 이어지면 중국 의존을 줄이는 쪽으로 작용한다. 경로 C는 중국 게임의 해외 공세다. 판호 확대와 FTA 협상으로 중국 게임사가 자국 시장에서 자금을 벌어 해외로 나오면(<a class="cite" href="#src-cadpa">CADPA</a>), PUBG 모바일이 강한 동남아·중동에서 이용자 획득 비용이 오른다 [추정]. 그때 크래프톤이 쓸 수 있는 방어 수단은 협업 콘텐츠다. 3분기 모바일 매출은 나루토·페라리 협업으로 전분기보다 12% 늘었다(<a class="cite" href="#src-gp">Gamespress</a>).</p>
+    </div>
+    <div class="chains">
+      <div class="chain"><span class="lab">경로 A</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">달러 약세, 2026년 3분기</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">달러 자산 평가손실</span><span class="s">영업외손실 3,058억원 (<a class="cite" href="#src-ceo">CEO스코어데일리</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">순이익과 영업이익 괴리</span><span class="s">영업이익 2,250억원, 순손실 684억원 (<a class="cite" href="#src-ceo">CEO스코어데일리</a>)</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">EPS 추정·목표가 하향</span><span class="s">IBK 42만→30만원, 한화 40만→30만원 (<a class="cite" href="#src-supple">서플</a>, <a class="cite" href="#src-fn">파이낸셜뉴스</a>)</span></div>
+      </div>
+      <div class="chain"><span class="lab">경로 B</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">인도 온라인게임법, 2025-08</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">머니 게임 금지</span><span class="s">e스포츠·일반 게임은 진흥 대상 (<a class="cite" href="#src-indiacode">India Code</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">광고·이용자 이동</span><span class="s">BGMI 에어 사전예약 1,400만 명 (<a class="cite" href="#src-fone">Fonearena</a>) [추측]</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">중국 의존 완화</span><span class="s">BGMI 결제 이용자 2025년 +27% (<a class="cite" href="#src-respawn">Outlook Respawn</a>)</span></div>
+      </div>
+      <div class="chain"><span class="lab">경로 C</span>
+        <div class="step trig"><span class="o">사건 · 진행 중</span><span class="t">중국 판호 확대·한중 FTA 협상</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">중국 게임사 자금력 확대</span><span class="s">수입 판호와 게임 조항 협상 (<a class="cite" href="#src-inven">Inven Global</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">동남아·중동 경쟁 격화</span><span class="s">이용자 획득 비용 상승 [추정]</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">협업 콘텐츠 의존 심화</span><span class="s">3분기 모바일 전분기 +12% (<a class="cite" href="#src-gp">Gamespress</a>)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="riskmap">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>리스크·기회 지도</h2><p>04의 번호를 가능성과 충격 크기로 배치했다. 위치는 필자의 판단이다.</p></div>
+    <div class="prose">
+      <p>우상단에는 PUBG 단일 IP의 과금 둔화(R1)가 있다. 3분기 PC 매출이 전분기보다 57.4% 줄어 이미 숫자로 나타났고(<a class="cite" href="#src-inven">Inven Global</a>), 신작이 나오기 전까지 실적을 좌우한다(<a class="cite" href="#src-4th">포쓰저널</a>). 텐센트·중국 의존(R2)은 가능성은 중간이지만, 한 번의 프로모션 결정으로 분기 모바일 매출이 19% 움직인 전례가 있다(<a class="cite" href="#src-mt">머니투데이</a>). 환율 손실(R5)은 가능성이 높지만 현금 흐름보다 장부 이익에 닿아 충격을 중간으로 두었다. 게임 밖 투자(R4)는 지금 진행 중인 문제다. AI 인프라 5,270억원은 9월 말 현금·금융자산의 약 20%이고(<a class="cite" href="#src-inven">Inven Global</a>, <a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산), 메리츠증권은 3년 가까이 이어진 게임 밖 대형 투자가 아직 성과로 증명되지 않았다고 지적했다(<a class="cite" href="#src-supple">서플</a>).</p>
+      <p>기회 가운데 자사주 소각(O4)은 확정된 것이다. 2026년 주주환원은 9,172억원으로 시가총액의 약 11%다(<a class="cite" href="#src-gp">Gamespress</a>, 필자 계산). PUBG 10주년(O1)은 2027년 3월 사상 최대 규모 업데이트가 예정돼 있고(<a class="cite" href="#src-inven">Inven Global</a>), 신작(O2)은 게임스컴에서 공개한 5종이 2027년 출시를 목표로 한다(<a class="cite" href="#src-inews">아이뉴스24</a>). 이 판단이 틀릴 수 있는 조건은 두 가지다. 4분기와 2027년 1분기에 PC 매출이 2분기 수준으로 돌아오는 경우, 그리고 신작 하나가 서브노티카 2 이상의 성과를 내는 경우다.</p>
+    </div>
+    <div class="panel cap-w">
+      <div class="ptop"><h3>가능성과 충격</h3><span class="dm">위치는 필자 판단</span></div>
+      <div class="chart" id="scatter"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="target">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>목표 주가 산정</h2><p>목표 주가는 향후 12개월 안에 도달할 것으로 보는 가격이다. 국내 증권사는 게임사의 목표 주가를 주로 다음 해 지배주주 순이익에 목표 PER을 곱해 낸다. 필자도 이 방식을 기본값으로 쓰고, EV/EBITDA와 P/B는 비교에 쓴다. 두 값을 낸다. 12개월 목표 주가는 2027년 이익에 기반한 값이고, 시장 기대 반영 주가는 같은 배수에 2028년 이익 기대를 넣은 값이다. 원 단위에서 반올림한다.</p></div>
+    <div class="prose">
+      <p>증권사의 산정 근거는 미래에셋증권이 2027F 지배순이익 8,490억원에 PER 15배(목표가 28만원)(<a class="cite" href="#src-mirae">미래에셋증권</a>), 교보증권이 2027년 지배순이익 1조2,330억원에 PER 13.8배(37만원), 하나증권이 12개월 선행 EPS 21,464원에 PER 16배였다(<a class="cite" href="#src-sat">토요경제</a>). 3분기 뒤 SK증권은 목표 PER을 12.9배로 낮췄고(<a class="cite" href="#src-4th">포쓰저널</a>), 한화투자증권은 2027년 기준 11.5배를 "부담 없는 수준"으로 봤다(<a class="cite" href="#src-fn">파이낸셜뉴스</a>). 2027년 영업이익은 1.25조원으로 가정했다. 2026년 추정치 약 1.29조원(1~3분기 실적과 LS증권 4분기 추정의 합)보다 3% 적고, 미래에셋증권 1.163조원과 한화투자증권 1.489조원 사이에서 아래쪽이다(<a class="cite" href="#src-gp">Gamespress</a>, <a class="cite" href="#src-4th">포쓰저널</a>, <a class="cite" href="#src-mirae">미래에셋증권</a>, <a class="cite" href="#src-fn">파이낸셜뉴스</a>, 필자 계산). 하반기 영업이익은 3분기 2,250억원, 4분기 추정 876억원으로 내려와 있다(<a class="cite" href="#src-gp">Gamespress</a>, <a class="cite" href="#src-4th">포쓰저널</a>). 다만 이 부진에는 ADK 편입 비용과 게임스컴 마케팅비(<a class="cite" href="#src-bw">비즈워치</a>), 9월 베트남에서 선수 제재 논란 뒤 PC방과 스트리머가 PUBG PC를 내린 보이콧(<a class="cite" href="#src-vnn">VietNamNet</a>) 같은 2026년 고유의 악재가 섞여 있다. 2027년에는 PUBG 10주년 업데이트(<a class="cite" href="#src-inven">Inven Global</a>)와 스튜디오 재편에 따른 비용 정리(<a class="cite" href="#src-mtn">MTN</a>)로 이 정도 수준은 회복할 수 있다고 보았다 [추측]. 순이익은 영업이익의 73%로 잡았다. 미래에셋증권의 2027F 비율이 73.0%, 2025년 실제 비율이 69.7%다(<a class="cite" href="#src-mirae">미래에셋증권</a>, <a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 환율·평가 손익을 0으로 둔 값이라, 2026년처럼 영업 밖 손실이 반복되면 이익은 이보다 낮아진다. 그 결과 2027년 지배순이익은 9,125억원이다(필자 계산). 주식 수는 9월 말 유통주식 4,285만주에서 11월 결정한 매입·소각분 165만1,073주를 뺀 4,119.9만주를 썼다(<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-mtn">MTN</a>). 2027년 EPS는 22,149원이다(필자 계산).</p>
+      <p>목표 PER은 12배다. 크래프톤의 2022~26년 분기말 PER(이익이 난 분기)은 10.5~22.9배, 중앙값 16.1배였다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). 이 값은 과거 이익 기준이고 목표 PER은 다음 해 이익 기준이라, 같은 회사라도 목표 배수가 더 낮게 나오는 것이 보통이다. 증권사가 쓰는 11.5~16배의 하단 근처로 잡은 이유는 PUBG가 출시 10년 차이고, 2027년 신작은 아직 출시일이 없으며(<a class="cite" href="#src-inews">아이뉴스24</a>), 순이익이 환율에 따라 크게 흔들리기 때문이다(<a class="cite" href="#src-ceo">CEO스코어데일리</a>). 순현금 2.2조원은 시가총액의 26%지만(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산), 그중 상당액이 AI 인프라와 자사주 매입에 쓰일 예정이라 PER에 따로 더하지 않았다. 조정 요소는 두 가지다. 하나증권이 추정에 넣지 않은 2027년 신작 5종의 가능성(<a class="cite" href="#src-4th">포쓰저널</a>)으로 +3%를, ADK와 AI 인프라처럼 게임 밖으로 나가는 대형 투자의 자본 배분 할인으로 −5%를 넣었다(<a class="cite" href="#src-supple">서플</a>) [추측]. 결과는 260,468원으로 현재가보다 32.4% 높고, 필자가 확인한 12곳 평균 306,667원보다 15.1% 낮다(필자 계산). 같은 PER과 조정을 유지한 채 이익만 미래에셋증권의 2028F 증가율(+10.5%)로 늘린 2028년 EPS 24,471원을 넣으면 시장 기대 반영 주가 287,773원이 된다(<a class="cite" href="#src-mirae">미래에셋증권</a>, 필자 계산).</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>1단계 · 기본 산식 (2027년 실적 기반)</h3><span class="dm">입력값은 필자 가정 [추측]</span></div>
+      <div class="formula">
+        <div class="term"><span class="tl">2027년 지배주주 EPS</span><span class="tv">22,149<small>원</small></span><span class="tn">영업이익 1.25조원 × 73% ÷ 4,119.9만주</span></div>
+        <span class="op">×</span>
+        <div class="term"><span class="tl">목표 PER</span><span class="tv">12<small>배</small></span><span class="tn">자기 이력 중앙값 16.1배보다 낮게</span></div>
+        <span class="op">=</span>
+        <div class="term res"><span class="tl">기준 목표가</span><span class="tv">265,784<small>원</small></span><span class="tn">조정 전</span></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>2단계 · 필자 조정</h3><span class="dm">기준 목표가 대비</span></div>
+        <div class="chart" id="bridge"></div>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>조정 요소</h3><span class="dm">크기는 필자 판단</span></div>
+        <ul class="adj" id="adj"></ul>
+      </div>
+    </div>
+    <div class="eq">12개월 목표 주가 (2027년 실적 기반) = 22,149원 × 12배 × (1 − 2%) = 260,468원 (EPS는 반올림 표시, 필자 계산)</div>
+    <div class="eq" style="margin-top:8px">시장 기대 반영 주가 (2028년 실적 기대 포함) = 24,471원 × 12배 × (1 − 2%) = 287,773원 (EPS는 반올림 표시, 필자 계산)</div>
+    <details class="range">
+      <summary>조건에 따른 가능 범위</summary>
+      <p>검토 단계에서 검토자들이 필자의 산식에 바꿔 넣어 본 변수를 하나씩 바꾼 결과다(필자 계산). 주식 수는 그대로 두고, 2027년 영업이익, 목표 PER, 조정 요소만 바꿨다.</p>
+      <ul class="adj" id="sens"><li class="hd"><span class="an">바꾼 변수</span><span class="ap">12개월 목표</span><span class="aw">시장 기대 반영</span></li><li class="tot"><span class="an">본문 가정<small>영업이익 1.25조원, 순이익/영업이익 73%, PER 12배, 조정 −2%</small></span><span class="ap">260,468원</span><span class="aw">287,773원</span></li><li class=""><span class="an">조정 −5%<small>신작 +3% 제외(검토자 B 원안)</small></span><span class="ap">252,494원</span><span class="aw">278,963원</span></li><li class=""><span class="an">조정 0%<small>자본 배분 할인도 PER에 들어 있다고 볼 때</small></span><span class="ap">265,784원</span><span class="aw">293,646원</span></li><li class=""><span class="an">2027년 영업이익 1.20조원<small>2026년 추정 1.29조원에서 −7%(초안 가정)</small></span><span class="ap">250,049원</span><span class="aw">276,262원</span></li><li class=""><span class="an">2027년 영업이익 1.30조원<small>2026년 수준 유지</small></span><span class="ap">270,887원</span><span class="aw">299,284원</span></li><li class=""><span class="an">순이익/영업이익 70%<small>2025년 실제 69.7%</small></span><span class="ap">249,764원</span><span class="aw">275,946원</span></li><li class=""><span class="an">PER 11배<small></small></span><span class="ap">238,762원</span><span class="aw">263,792원</span></li><li class=""><span class="an">PER 13배<small>SK증권 12.9배 수준</small></span><span class="ap">282,174원</span><span class="aw">311,754원</span></li></ul>
+      <p>주식 수 4,119.9만주는 그대로 두고 변수 하나씩만 바꿨다(필자 계산).</p>
+    </details>
+    <div class="panel">
+      <div class="ptop"><h3>3단계 · 다른 방식과 비교</h3><span class="dm">세로선은 현재 주가 196,700원</span></div>
+      <ul class="adj cmp" id="cmp"></ul>
+      <p class="cap">현재 주가는 필자 추정 2027년 EPS의 8.9배, 9월 말 BPS 159,957원의 1.23배다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). EV/EBITDA 방식은 2027년 EBITDA(영업이익 1.25조원 + 감가상각 약 2,060억원)에 6배를 곱하고 순현금 2.2조원을 더했다(<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). P/B 방식은 2027년 ROE 13.3%, COE 8%, g 3%로 구한 P/B 2.06배를 9월 말 BPS에 곱한 값이다(필자 계산). 두 방식이 PER 방식보다 높게 나오는 것은 순현금과 자본을 온전히 가치로 인정하기 때문이다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="take">
+  <div class="in">
+    <div class="head"><span class="no">09</span><h2>결론</h2></div>
+    <div class="prose">
+      <p>작성 시점에서 확실한 것은 PUBG가 아직 돈을 잘 번다는 사실이다. 2026년 1~3분기 영업이익은 1조1,975억원으로 사상 최대이고(<a class="cite" href="#src-gp">Gamespress</a>), 화평정영의 일간 이용자는 9,000만 명을 넘었으며(<a class="cite" href="#src-wn">WN Hub</a>), BGMI 결제 이용자는 늘고 있다(<a class="cite" href="#src-respawn">Outlook Respawn</a>). 회사는 그 돈으로 2026년에만 9,172억원을 주주에게 돌려준다(<a class="cite" href="#src-gp">Gamespress</a>). 불확실한 것은 세 가지다. PC 매출이 유료 콘텐츠 주기에 따라 반 토막 나는 구조가 2027년에도 이어질지, 텐센트가 중국에서 어떤 운영 판단을 할지, 게임 밖 투자가 이익을 만들지다. 필자는 2026년의 일회성 비용과 베트남 보이콧 같은 악재가 걷히면 2027년 영업이익이 2026년보다 3% 적은 수준까지는 회복한다고 보고 PER 12배를 적용해, 2027년 실적 기반 12개월 목표 주가를 현재가보다 32.4% 높은 260,468원으로 제시한다(필자 계산). 2028년 이익 기대까지 넣은 시장 기대 반영 주가는 287,773원이다(<a class="cite" href="#src-mirae">미래에셋증권</a>, 필자 계산). 시장 분위기는 약세로 판단한다. 종가는 20일 평균(201,310원)과 120일 평균(213,245원)을 밑돌고, 60일 평균(197,815원) 근처에 있으며, 52주 등락률은 −18.9%다(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산). 향후 확인할 지표는 세 가지다. 2027년 2월 4분기 실적에서 PC 매출이 반등했는지, 3월 PUBG 10주년 업데이트 뒤 스팀 동시접속이 2026년 3월 최고치 129.1만 명을 넘는지(<a class="cite" href="#src-icon">icon-era</a>), 신작 5종의 출시일이 정해지는지다.</p>
+      <p>크래프톤의 강점은 한 번 만든 IP를 플랫폼과 나라별로 쪼개 오래 파는 능력이다. PC, 콘솔, 모바일, 중국판, 인도판이 서로 다른 주기로 움직여 한쪽이 약할 때 다른 쪽이 받친다. 약점은 그 모든 줄기가 한 뿌리에서 나온다는 점이다. 뿌리가 흔들리면 다섯 줄기가 함께 흔들린다. 시장이 증권사 평균보다 35.9% 낮은 가격을 매기는 것은 이 뿌리가 10년 넘게 버틸지를 의심하기 때문이라고 본다(필자 계산) [추측]. 필자는 그 의심에 일리가 있다고 보고, 목표가를 증권사보다 낮게 잡았다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="deep-cta">
+  <div class="in">
+    <div class="cta">
+      <div><span class="k">심화 분석</span><h3>재무제표로 다시 보기</h3><p>영업이익과 순이익이 왜 따로 움직이는지, 언노운월즈 언아웃과 달러 자산의 환율 손실, 영업현금흐름이 영업이익보다 적은 이유, 줄어드는 현금과 게임 밖 투자의 규모까지 확인한다.</p></div>
+      <a class="btn dark" href="deep.html">심화 분석 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="src">
+  <div class="in">
+    <div class="head"><span class="no">10</span><h2>출처</h2></div>
+    <div class="ph"><span class="lab">주요 출처 · 확인하지 못한 내용은 [확인 필요], 필자의 추론은 [추측].</span><ul class="srcs">
+      <li id="src-naver"><b>네이버페이증권</b>: <a href="https://fchart.stock.naver.com/sise.nhn?symbol=259960&timeframe=day&count=300&requestType=0">크래프톤 일별 종가 (2025-09-25~2026-12-18)</a></li>
+      <li id="src-mt"><b>머니투데이</b>: <a href="https://www.mt.co.kr/article/2026021008305888816">삼성증권 목표가 30만원, 화평정영 매출 감소·4분기 일회성 비용 (02-10)</a></li>
+      <li id="src-newspim"><b>뉴스핌</b>: <a href="https://www.newspim.com/news/view/20260630000183">하나증권 목표가 46만원 (06-30)</a></li>
+      <li id="src-tg"><b>더게임스데일리</b>: <a href="https://www.tgdaily.co.kr/news/articleView.html?idxno=407321">NH·KB·교보 목표가 하향 (10-08)</a></li>
+      <li id="src-mirae"><b>미래에셋증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/market-report/%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4%EC%9E%A0%EC%8B%9C20261022%EB%AF%B8%EB%9E%98%EC%97%90%EC%85%8B%EC%A6%9D%EA%B6%8C.pdf">목표주가 28만원, 2027F PER 15배, 추정 실적표 (10-22)</a></li>
+      <li id="src-4th"><b>포쓰저널</b>: <a href="https://www.4th.kr/news/articleView.html?idxno=2121583">SK·신한·하나·LS 목표가, LS 4분기 영업이익 876억원 추정 (11-11)</a></li>
+      <li id="src-inv"><b>Investing.com</b>: <a href="https://kr.investing.com/equities/krafton">크래프톤 지표, 애널리스트 24명 평균 목표가 (09-21)</a></li>
+      <li id="src-sa"><b>stockanalysis</b>: <a href="https://stockanalysis.com/quote/krx/259960/financials/balance-sheet/?p=quarterly">분기 재무상태표</a>, <a href="https://stockanalysis.com/quote/krx/259960/financials/?p=quarterly">분기·연간 손익계산서</a>, <a href="https://stockanalysis.com/quote/krx/259960/financials/cash-flow-statement/?p=quarterly">분기 현금흐름표</a>, <a href="https://stockanalysis.com/quote/krx/259960/financials/ratios/?p=quarterly">분기말 배수 이력 (12-03 갱신)</a>, <a href="https://stockanalysis.com/quote/krx/259960/financials/metrics/">부문·지역별 매출 (S&amp;P 집계)</a>, <a href="https://stockanalysis.com/quote/krx/259960/statistics/">밸류·재무 통계</a></li>
+      <li id="src-gp"><b>Gamespress</b>: <a href="https://www.gamespress.com/zh-TW/KRAFTON-ANNOUNCES-THIRD-QUARTER-2026-RESULTS">크래프톤 2026년 3분기 실적 발표문 (11-10)</a></li>
+      <li id="src-bw"><b>비즈워치</b>: <a href="https://news.bizwatch.co.kr/article/mobile/2026/11/10/0044">3분기 실적, ADK 매출·비용, 주주환원 (11-10)</a></li>
+      <li id="src-ceo"><b>CEO스코어데일리</b>: <a href="https://www.ceoscoredaily.com/page/view/2026111016381246712">3분기 영업외손실 3,058억원, 순손실 684억원 (11-10)</a>, <a href="https://www.ceoscoredaily.com/page/view/2026011512544444530">신작 파이프라인 26개, 2년 안 12개 출시 (2026-01-15)</a></li>
+      <li id="src-fn"><b>파이낸셜뉴스</b>: <a href="https://www.fnnews.com/news/202611110827516687">한화투자증권 목표가 40만→30만원, 2027년 영업이익 1.489조원 (11-11)</a></li>
+      <li id="src-tomato"><b>뉴스토마토</b>: <a href="https://newstomato.com/ReadNews.aspx?no=1318938">텐센트 계열 이미지프레임 지분 14.4%, 퍼블리싱 조건 비공개 (2026-11)</a></li>
+      <li id="src-inews"><b>아이뉴스24</b>: <a href="https://inews24.com/view/2024737">3분기 컨퍼런스콜: 자사주 7,000억원은 최소, 신작 5종 (11-10)</a></li>
+      <li id="src-tf"><b>더팩트</b>: <a href="https://news.tf.co.kr/read/economy/2219447.htm">크래프톤, 7,100억원에 일본 ADK 인수 (2025-06)</a></li>
+      <li id="src-inven"><b>Inven Global</b>: <a href="https://www.invenglobal.com/articles/28397/krafton-preparing-largest-ever-scale-content-for-pubg-10th-anniversary-in-2027">3분기 실적, PUBG 10주년 계획 (11-10)</a>, <a href="https://www.invenglobal.com/articles/24244/krafton-hits-record-h1-2026-revenue-of-krw-266-trillion">2026년 상반기 실적 (07-29)</a>, <a href="https://www.invenglobal.com/articles/24806/kraftons-q2-review-profits-from-pubg-losses-from-investments">반기보고서 분석: 금융부채 평가손실, 출자 현황 (08)</a>, <a href="https://www.invenglobal.com/articles/29313/krafton-to-invest-527-billion-won-in-gpus-and-ai-data-center">GPU 2,770억·크래프톤 그리드 2,500억 투자 공시 (12-01)</a>, <a href="https://www.invenglobal.com/articles/29276/china-grants-7-import-game-licenses-including-titles-based-on-mgames-ghost-online-and-actoz-softs-la-tale-ips">중국 수입 판호와 한중 FTA 후속 협상 게임 조항 (11-30)</a></li>
+      <li id="src-respawn"><b>Outlook Respawn</b>: <a href="https://respawn.outlookindia.com/gaming/gaming-news/bgmi-paying-users-jump-27-yoy-as-krafton-hits-record-revenue">2025년 실적, BGMI 결제 이용자 +27% (2026-02)</a>, <a href="https://respawn.outlookindia.com/gaming/gaming-news/krafton-settles-unknown-worlds-lawsuit-over-subnautica-2">언노운월즈 소송 합의 (07-02)</a></li>
+      <li id="src-mtn"><b>MTN</b>: <a href="https://news.mtn.co.kr/article/2026110412245184720">3,000억원 자사주 매입·소각 결정 (11-04)</a>, <a href="https://news.mtn.co.kr/news-detail/2026072917300346005">2분기 순손실: 언노운월즈 언아웃·환율 (07-29)</a>, <a href="https://news.mtn.co.kr/article/2026121414423141199">산하 스튜디오 프로젝트 재심사, 5인 이하 팀 재편 (12-14)</a></li>
+      <li id="src-supple"><b>서플</b>: <a href="https://supple.kr/news/cmwbcrgiak5uval9pw92jbjx2">IBK투자증권 목표가 42만→30만원 (11-11)</a>, <a href="https://supple.kr/news/cmwbcripck5z5al9pmyiffdh2">메리츠증권 목표가 29만원 유지 (11-11)</a></li>
+      <li id="src-sat"><b>토요경제</b>: <a href="https://sateconomy.co.kr/news/view/1065586306863150">증권사 5곳 목표가와 산정 근거 (10-15)</a></li>
+      <li id="src-gm"><b>게임메카</b>: <a href="https://www.gamemeca.com/view.php?gid=1783249">3분기 인건비·지급수수료 (11-10)</a></li>
+      <li id="src-wn"><b>WN Hub</b>: <a href="https://wnhub.io/news/finance/item-50829">텐센트 1분기: 화평정영 일간 이용자 9,000만 명 돌파 (05-13)</a></li>
+      <li id="src-icon"><b>icon-era</b>: <a href="https://icon-era.com/statistics/pubg/">PUBG 스팀 동시접속 월별 평균·최고 (Steam Charts 집계, 09-02 확인)</a></li>
+      <li id="src-pcg"><b>PC Gamer</b>: <a href="https://pcgamer.com/thanks-to-pubg-china-may-now-have-more-steam-users-than-any-other-country">PUBG로 중국이 스팀 최대 이용국이 됐을 가능성 (2017)</a></li>
+      <li id="src-fone"><b>Fonearena</b>: <a href="https://fonearena.com/blog/496392/bgmi-air-launch-date.html">BGMI 에어 12월 10일 출시, 사전예약 1,400만 명</a></li>
+      <li id="src-pg"><b>PocketGamer.biz</b>: <a href="https://pocketgamer.biz/august-2026-mobile-game-charts">2026년 8월 모바일 게임 매출 순위, PUBG 모바일 1.57억 달러 (AppMagic)</a></li>
+      <li id="src-trendforce"><b>TrendForce</b>: <a href="https://www.trendforce.com/presscenter/news/20251202-12811.html">메모리 가격 급등, 2026년 콘솔 출하 전망 하향 (2025-12-02)</a></li>
+      <li id="src-tc"><b>TechCrunch</b>: <a href="https://techcrunch.com/2023/05/18/krafton-to-relaunch-bgmi-mobile-game-in-india-a-year-after-ban">BGMI 2022년 차단, 2023년 재출시 승인</a></li>
+      <li id="src-cadpa"><b>CADPA</b>: <a href="https://www.invenglobal.com/articles/24349/chinas-gaming-market-h1-2026-revenue-exceeds-39-trillion-user-base-surpasses-600-million">2026년 상반기 중국 게임산업 보고서, 해외 매출 +30.2%, 인벤글로벌 보도 (2026-07-30)</a></li>
+      <li id="src-newsis"><b>뉴시스</b>: <a href="https://mobile.newsis.com/view/NISX20260106_0003466914">방중 경제사절단, 김창한 대표·리우융 텐센트 부회장 면담 (2026-01-06)</a></li>
+      <li id="src-indiacode"><b>India Code</b>: <a href="https://www.indiacode.nic.in/bitstream/123456789/22148/1/a2025-32.pdf">온라인게임 진흥·규제법 2025 (법률 제32호)</a></li>
+      <li id="src-lawtimes"><b>법률신문</b>: <a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=228326">국내외 게임사업자 이용자 보호 의무 강화 게임산업법 개정안 통과 (2026-10)</a></li>
+      <li id="src-liaise"><b>Liaise</b>: <a href="https://www.liaiseadvocaten.nl/en/digital-fairness-act-video-games/">EU 디지털공정법안과 게임: 확률형 아이템·가상화폐 (2026-11)</a></li>
+      <li id="src-vnn"><b>VietNamNet</b>: <a href="https://vietnamnet.vn/en/vietnam-gaming-community-turns-against-unlicensed-pubg-pc-2558783.html">베트남 PUBG PC 보이콧, 선수 영구 제재 뒤 PC방·스트리머 삭제 (09-25)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 기업 분석 05 · 2026-12-19 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const won=v=>Math.round(v).toLocaleString('ko-KR');
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* figures */
+const kpis=[
+ {k:'매출, 2026년 1~3분기',v:'3조6,330',u:'억원',d:'+50.9% · ADK 연결 효과 포함 (<a class="cite" href="#src-gp">Gamespress</a>)'},
+ {k:'영업이익, 2026년 1~3분기',v:'1조1,975',u:'억원',d:'+13.8% · 영업이익률 33.0%, 2025년 31.7% (<a class="cite" href="#src-gp">Gamespress</a>, 필자 계산)'},
+ {k:'당기순이익, 2026년 1~3분기',v:'4,190',u:'억원',d:'영업이익의 35% · 2·3분기 순손실 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)'},
+ {k:'순현금, 2026년 9월 말',v:'2조2,165',u:'억원',d:'현금·금융자산 2조7,012억 − 차입 4,847억 · 시가총액의 26% (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)'}];
+$('judge').innerHTML=`
+ <div class="fig"><span class="k">현재 주가</span><span class="v">196,700<small>원</small></span><span class="d"><span class="down">−1.7%</span> vs 12-17 종가 · 5월 14일 종가 고점 293,500원 대비 −33.0%</span></div>
+ <div class="fig tgt2"><div class="pair"><div><span class="k">12개월 목표 주가 · 2027년 실적 기반</span><span class="v">260,468<small>원</small></span><span class="d"><span class="up">+32.4%</span> vs 현재 주가 (필자 추정)</span></div><div><span class="k">시장 기대 반영 주가 · 2028년 실적 기대 포함</span><span class="v">287,773<small>원</small></span><span class="d"><span class="up">+46.3%</span> · 증권사 12곳 평균 306,667원</span></div></div><details class="rv"><summary>조건에 따른 가능 범위<span class="rg"><b>12개월</b>234,472~260,468원</span><span class="rg"><b>시장 기대</b>259,052~287,773원</span></summary><ul><li class="hd"><span>조건</span><span>12개월 목표</span><span>시장 기대 반영</span></li><li><span>필자 (검토자 B안 채택)<small>2027년 영업이익 1.25조원(2026년 대비 −3%, 2026년 일회성 비용·베트남 보이콧 뒤 회복), 순이익/영업이익 73%, PER 12배, 조정 −2%(신작 +3%, 게임 밖 투자 −5%)</small></span><span>260,468원</span><span>287,773원</span></li><li><span>검토자 A (사실·출처)<small>조정 −5%: 출시일 없는 신작 +3%는 이익 가정과 겹친다고 보고 제외</small></span><span>242,395원</span><span>267,805원</span></li><li><span>검토자 B (요청·규칙)<small>2027년 영업이익 1.25조원(2026년 대비 −3%, 10주년 효과·인력 재편), 조정 −5%</small></span><span>252,494원</span><span>278,963원</span></li><li><span>검토자 C (반박)<small>2027년 영업이익 1.15조원(2025년 일회성 제외 기저), 순이익/영업이익 70%, 조정 0%(PER 할인과 이중 계산 제거)</small></span><span>234,472원</span><span>259,052원</span></li><li><span>검토자 C 교차<small>PER 10배(현금 뺀 사업가치) + 예정 지출 뺀 잔여 순현금 주당 33,726원, 조정 0%</small></span><span>246,353원</span><span>268,642원</span></li></ul><p>시장 기대 값은 각 산식에 2028년 EPS(2027년 × 938/849)를 넣은 값이다(<a class="cite" href="#src-mirae">미래에셋증권</a>, 필자 계산).</p></details><a class="more" href="#target">산정 방식과 범위 보기</a></div>
+ <div class="fig"><span class="k">시장 분위기, 필자 판단</span><div class="senti" role="img" aria-label="약세"><span class="bull">강세</span><span class="neu">중립</span><span class="on bear">약세</span></div><span class="d">3분기 뒤 증권사 목표가 일제 하향, 52주 −18.9%. 종가는 20·120일 평균 아래, 60일 평균 근처 (<a class="cite" href="#src-supple">서플</a>, <a class="cite" href="#src-4th">포쓰저널</a>, <a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산)</span></div>`;
+const vals=[
+ {k:'PER',u:'배',v:21.1,lo:10.5,hi:22.9,min:0,max:30,rl:'2022~26 분기말 10.5~22.9배',d:'최근 12개월, 2·3분기 순손실 포함 · 필자 추정 2027년 EPS 기준 9.3배 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)'},
+ {k:'P/B',u:'배',v:1.23,lo:1.21,hi:2.67,min:0,max:3,rl:'2022~26 분기말 1.21~2.67배',d:'9월 말 BPS 159,957원 기준 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)',dp:2},
+ {k:'EV/EBITDA',u:'배',v:4.7,lo:4.4,hi:13.6,min:0,max:15,rl:'2022~26 분기말 4.4~13.6배',d:'최근 12개월 · 순현금이 시가총액의 26% (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)'}];
+$('val').innerHTML=vals.map(o=>{const pc=x=>((x-o.min)/(o.max-o.min)*100).toFixed(1)+'%';const hi=o.v>o.hi,lo=o.v<o.lo,low=(o.v-o.lo)/(o.hi-o.lo)<.1,top=(o.v-o.lo)/(o.hi-o.lo)>.85;
+ return `<div class="fig${hi||top?' warn':''}"><span class="k">${o.k}</span><span class="v">${o.v.toFixed(o.dp||1)}<small>${o.u}</small></span><span class="d">${o.d}</span>
+ <div class="rng" aria-hidden="true"><span class="b" style="left:${pc(o.lo)};width:calc(${pc(o.hi)} - ${pc(o.lo)})"></span><span class="m" style="left:${pc(o.v)}"></span></div>
+ <div class="rng-l"><span>${o.rl}</span></div>
+ <span class="flag${lo||low?' warn':''}">${hi?'자기 이력보다 높음':lo?'자기 이력 하단 아래':low?'자기 이력 바닥권':top?'자기 이력 상단 · 이익 감소 때문':'자기 이력 범위 안'}</span></div>`;}).join('');
+$('kpis').innerHTML=kpis.map(o=>`<div class="fig"><span class="k">${o.k}</span><span class="v">${o.v}<small>${o.u}</small></span><span class="d">${o.d}</span></div>`).join('');
+
+/* price + target chart, day 0 = 2025-12-01 */
+(function(){
+const DAY=s=>Math.round((new Date(s+'T00:00:00Z')-Date.UTC(2025,11,1))/864e5);
+const daily=[["2025-12-01", 252000.0], ["2025-12-02", 253000.0], ["2025-12-03", 252000.0], ["2025-12-04", 243500.0], ["2025-12-05", 247500.0], ["2025-12-08", 247500.0], ["2025-12-09", 245500.0], ["2025-12-10", 247500.0], ["2025-12-11", 241500.0], ["2025-12-12", 249000.0], ["2025-12-15", 242000.0], ["2025-12-16", 244000.0], ["2025-12-17", 247500.0], ["2025-12-18", 242500.0], ["2025-12-19", 247000.0], ["2025-12-22", 247000.0], ["2025-12-23", 250000.0], ["2025-12-24", 248000.0], ["2025-12-26", 242500.0], ["2025-12-29", 242500.0], ["2025-12-30", 246000.0], ["2026-01-02", 248000.0], ["2026-01-05", 246000.0], ["2026-01-06", 248000.0], ["2026-01-07", 232000.0], ["2026-01-08", 229500.0], ["2026-01-09", 230000.0], ["2026-01-12", 236000.0], ["2026-01-13", 235000.0], ["2026-01-14", 235000.0], ["2026-01-15", 233500.0], ["2026-01-16", 234000.0], ["2026-01-19", 238000.0], ["2026-01-20", 239000.0], ["2026-01-21", 231500.0], ["2026-01-22", 236500.0], ["2026-01-23", 238500.0], ["2026-01-26", 255500.0], ["2026-01-27", 265500.0], ["2026-01-28", 263000.0], ["2026-01-29", 260500.0], ["2026-01-30", 254000.0], ["2026-02-02", 249000.0], ["2026-02-03", 245500.0], ["2026-02-04", 244000.0], ["2026-02-05", 238500.0], ["2026-02-06", 238000.0], ["2026-02-09", 236500.0], ["2026-02-10", 246500.0], ["2026-02-11", 259000.0], ["2026-02-12", 258000.0], ["2026-02-13", 257000.0], ["2026-02-19", 262000.0], ["2026-02-20", 260500.0], ["2026-02-23", 259500.0], ["2026-02-24", 265000.0], ["2026-02-25", 266000.0], ["2026-02-26", 254000.0], ["2026-02-27", 248500.0], ["2026-03-03", 236000.0], ["2026-03-04", 211000.0], ["2026-03-05", 220000.0], ["2026-03-06", 226000.0], ["2026-03-09", 218500.0], ["2026-03-10", 237000.0], ["2026-03-11", 227500.0], ["2026-03-12", 226000.0], ["2026-03-13", 244500.0], ["2026-03-16", 234500.0], ["2026-03-17", 232500.0], ["2026-03-18", 234000.0], ["2026-03-19", 232000.0], ["2026-03-20", 235500.0], ["2026-03-23", 228000.0], ["2026-03-24", 236500.0], ["2026-03-25", 240500.0], ["2026-03-26", 241500.0], ["2026-03-27", 254500.0], ["2026-03-30", 250500.0], ["2026-03-31", 255000.0], ["2026-04-01", 262000.0], ["2026-04-02", 247500.0], ["2026-04-03", 243500.0], ["2026-04-06", 236500.0], ["2026-04-07", 233000.0], ["2026-04-08", 234000.0], ["2026-04-09", 234000.0], ["2026-04-10", 237500.0], ["2026-04-13", 241500.0], ["2026-04-14", 239000.0], ["2026-04-15", 244000.0], ["2026-04-16", 256500.0], ["2026-04-17", 263500.0], ["2026-04-20", 261500.0], ["2026-04-21", 255000.0], ["2026-04-22", 265500.0], ["2026-04-23", 266500.0], ["2026-04-24", 274500.0], ["2026-04-27", 276000.0], ["2026-04-28", 283500.0], ["2026-04-29", 277500.0], ["2026-04-30", 265000.0], ["2026-05-04", 288500.0], ["2026-05-06", 284000.0], ["2026-05-07", 270000.0], ["2026-05-08", 273000.0], ["2026-05-11", 284500.0], ["2026-05-12", 277500.0], ["2026-05-13", 281000.0], ["2026-05-14", 293500.0], ["2026-05-15", 279000.0], ["2026-05-18", 282000.0], ["2026-05-19", 276000.0], ["2026-05-20", 265500.0], ["2026-05-21", 258000.0], ["2026-05-22", 271000.0], ["2026-05-26", 260500.0], ["2026-05-27", 255000.0], ["2026-05-28", 255500.0], ["2026-05-29", 257500.0], ["2026-06-01", 249500.0], ["2026-06-02", 252000.0], ["2026-06-04", 254500.0], ["2026-06-05", 257500.0], ["2026-06-08", 244500.0], ["2026-06-09", 244500.0], ["2026-06-10", 232000.0], ["2026-06-11", 233000.0], ["2026-06-12", 237000.0], ["2026-06-15", 236500.0], ["2026-06-16", 237000.0], ["2026-06-17", 247000.0], ["2026-06-18", 238000.0], ["2026-06-19", 241500.0], ["2026-06-22", 225000.0], ["2026-06-23", 221500.0], ["2026-06-24", 220000.0], ["2026-06-25", 208000.0], ["2026-06-26", 204000.0], ["2026-06-29", 223500.0], ["2026-06-30", 236000.0], ["2026-07-01", 245000.0], ["2026-07-02", 244500.0], ["2026-07-03", 235500.0], ["2026-07-06", 234500.0], ["2026-07-07", 245000.0], ["2026-07-08", 245000.0], ["2026-07-09", 238500.0], ["2026-07-10", 238000.0], ["2026-07-13", 238000.0], ["2026-07-14", 230000.0], ["2026-07-15", 230000.0], ["2026-07-16", 240500.0], ["2026-07-20", 222500.0], ["2026-07-21", 234500.0], ["2026-07-22", 231000.0], ["2026-07-23", 237500.0], ["2026-07-24", 242500.0], ["2026-07-27", 248000.0], ["2026-07-28", 244000.0], ["2026-07-29", 244000.0], ["2026-07-30", 259000.0], ["2026-07-31", 243000.0], ["2026-08-03", 235000.0], ["2026-08-04", 238000.0], ["2026-08-05", 229000.0], ["2026-08-06", 230000.0], ["2026-08-07", 241500.0], ["2026-08-10", 242000.0], ["2026-08-11", 244000.0], ["2026-08-12", 235000.0], ["2026-08-13", 234500.0], ["2026-08-14", 238000.0], ["2026-08-18", 226500.0], ["2026-08-19", 221500.0], ["2026-08-20", 222500.0], ["2026-08-21", 222000.0], ["2026-08-24", 224000.0], ["2026-08-25", 223000.0], ["2026-08-26", 228000.0], ["2026-08-27", 219500.0], ["2026-08-28", 222500.0], ["2026-08-31", 227000.0], ["2026-09-01", 231000.0], ["2026-09-02", 221000.0], ["2026-09-03", 218000.0], ["2026-09-04", 216500.0], ["2026-09-07", 218000.0], ["2026-09-08", 213500.0], ["2026-09-09", 209000.0], ["2026-09-10", 208500.0], ["2026-09-11", 212500.0], ["2026-09-14", 211000.0], ["2026-09-15", 209500.0], ["2026-09-16", 204000.0], ["2026-09-17", 205500.0], ["2026-09-18", 204500.0], ["2026-09-21", 200500.0], ["2026-09-22", 202000.0], ["2026-09-23", 198500.0], ["2026-09-28", 200500.0], ["2026-09-29", 198300.0], ["2026-09-30", 195500.0], ["2026-10-01", 198600.0], ["2026-10-02", 199500.0], ["2026-10-06", 199600.0], ["2026-10-07", 200000.0], ["2026-10-08", 186600.0], ["2026-10-12", 187700.0], ["2026-10-13", 187300.0], ["2026-10-14", 191200.0], ["2026-10-15", 192800.0], ["2026-10-16", 194400.0], ["2026-10-19", 198100.0], ["2026-10-20", 196300.0], ["2026-10-21", 194200.0], ["2026-10-22", 190900.0], ["2026-10-23", 185400.0], ["2026-10-26", 182000.0], ["2026-10-27", 182400.0], ["2026-10-28", 182800.0], ["2026-10-29", 181600.0], ["2026-10-30", 181300.0], ["2026-11-02", 182700.0], ["2026-11-03", 193700.0], ["2026-11-04", 210500.0], ["2026-11-05", 218000.0], ["2026-11-06", 220000.0], ["2026-11-09", 218500.0], ["2026-11-10", 205500.0], ["2026-11-11", 195100.0], ["2026-11-12", 200500.0], ["2026-11-13", 198200.0], ["2026-11-16", 199600.0], ["2026-11-17", 190700.0], ["2026-11-18", 202500.0], ["2026-11-19", 197700.0], ["2026-11-20", 202000.0], ["2026-11-23", 191400.0], ["2026-11-24", 194600.0], ["2026-11-25", 203500.0], ["2026-11-26", 209500.0], ["2026-11-27", 210000.0], ["2026-11-30", 208500.0], ["2026-12-01", 209500.0], ["2026-12-02", 201500.0], ["2026-12-03", 198000.0], ["2026-12-04", 194200.0], ["2026-12-07", 196200.0], ["2026-12-08", 197800.0], ["2026-12-09", 198300.0], ["2026-12-10", 201500.0], ["2026-12-11", 200500.0], ["2026-12-14", 207000.0], ["2026-12-15", 206000.0], ["2026-12-16", 201500.0], ["2026-12-17", 200000.0], ["2026-12-18", 196700.0]].map(([s,v])=>[DAY(s),v]);
+const cons=[['2026-02-10',300000,'삼성 30만',0,-10],['2026-06-30',460000,'하나 46만',0,-10],['2026-09-21',350488,'24명 평균 35.0만',1,-10],['2026-10-08',370000,'교보 37만',1,-10],['2026-10-22',280000,'미래에셋 28만',1,18],['2026-11-11',320000,'하나·LS 32만',0,-12],['2026-11-11',270000,'신한 27만',0,18],['2026-12-18',306667,'12곳 평균 30.7만',1,-10]];
+const now=DAY('2026-12-19'),end=DAY('2027-12-19'),cur=196700,tgt=260468,mkt=287773,mlo=259052,mhi=287773;
+const ev=[['2026-02-09','4Q25','e',0],['2026-04-30','1Q26','e',0],['2026-07-29','2Q26','e',0],['2026-11-10','3Q26','e',0],
+ ['2026-07-01','언노운월즈 합의','p',1],['2026-11-03','자사주 3,000억','p',2],['2026-12-01','AI 투자 5,270억','p',1],
+ ['2027-02-10','4Q26','f',0],['2027-03-23','PUBG 10주년','p',2],['2027-04-29','1Q27','f',0],['2027-07-29','2Q27','f',0],['2027-11-10','3Q27','f',0]];
+const w=1100,h=400,P={l:64,r:120,t:20,b:84},t0=0,t1=DAY('2028-01-01'),ih=h-P.t-P.b,YM=500000,Y0=150000;
+const x=t=>P.l+(t-t0)/(t1-t0)*(w-P.l-P.r),y=v=>P.t+(1-(v-Y0)/(YM-Y0))*ih;let s='';
+[150000,250000,350000,450000].forEach(v=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(v)+4,(v/10000)+'만원',{a:'end'});});
+for(let m=0;m<25;m+=2){const yr=2025+Math.floor((m+11)/12),mo=(m+11)%12;const t=DAY(`${yr}-${String(mo+1).padStart(2,'0')}-01`);s+=T(x(t),h-P.b+18,`${String(yr).slice(2)}.${String(mo+1).padStart(2,'0')}`);}
+s+=`<rect x="${x(now)}" y="${P.t}" width="${x(end)-x(now)}" height="${ih}" style="fill:var(--raised)" opacity=".6"/>`;
+s+=`<line x1="${x(now)}" x2="${x(now)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--t3)" stroke-dasharray="2 3"/>`+T(x(now)-6,P.t+14,'작성일 12-19',{a:'end',f:'var(--f)',s:12})+T(x(end)-6,P.t+14,'12개월 목표 기간',{a:'end',f:'var(--f)',s:12});
+const pl=a=>a.map(([t,v],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+s+=`<path d="${pl(daily)}" fill="none" style="stroke:var(--t1)" stroke-width="1.6"/>`;
+s+=T(x(DAY('2026-05-14')),y(293500)-10,'주가',{f:'var(--f)',s:12,c:'var(--t1)',w:500});
+cons.forEach(([s0,v,l,r,dy])=>{const t=DAY(s0);s+=`<circle cx="${x(t)}" cy="${y(v)}" r="4.5" style="fill:var(--card);stroke:var(--t2)" stroke-width="1.5"><title>${l} (${won(v)}원)</title></circle>`+T(x(t)+(r?-8:8),y(v)+dy,l,{a:r?'end':'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+const fut=ev.filter(e=>e[2]==='f').map(e=>DAY(e[0]));const lin=(v,t)=>cur+(v-cur)*(t-now)/(end-now);const path=[[now,cur],...fut.map(t=>[t,lin(tgt,t)]),[end,tgt]];const mpath=[[now,cur],...fut.map(t=>[t,lin(mkt,t)]),[end,mkt]];
+const rib=(lo,hi)=>{const ts=[now,...fut,end];return pl(ts.map(t=>[t,lin(hi,t)]))+' '+ts.slice().reverse().map(t=>`L${x(t).toFixed(1)},${y(lin(lo,t)).toFixed(1)}`).join(' ')+' Z';};
+s+=`<path d="${rib(mlo,mhi)}" style="fill:var(--peri)" opacity=".16"><title>조건에 따른 시장 기대 반영 가능 범위 ${won(mlo)}~${won(mhi)}원</title></path>`;
+s+=`<line x1="${x(now)}" x2="${x(end)}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--peri)" stroke-width="2"/>`;
+s+=`<path d="${pl(path)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+path.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" style="fill:var(--peri)"/>`;});
+s+=`<circle cx="${x(now)}" cy="${y(cur)}" r="4" style="fill:var(--t1)"/>`;
+s+=`<path d="${pl(mpath)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="2 3"><title>시장 기대 반영 주가 경로 ${won(mkt)}원</title></path>`;
+mpath.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="2.5" style="fill:var(--card);stroke:var(--peri)" stroke-width="1.2"><title>${won(v)}원</title></circle>`;});
+s+=T(x(end)+8,y(mkt)-4,won(mkt),{a:'start',c:'var(--peri-ink)',w:400,s:13})+T(x(end)+8,y(mkt)+12,'시장 기대 반영',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(end)+8,y(tgt)+12,won(tgt),{a:'start',c:'var(--peri-ink)',w:500,s:13})+T(x(end)+8,y(tgt)+28,'12개월 목표',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(now)-8,y(cur)+18,won(cur),{a:'end',c:'var(--t1)',w:500});
+const by=h-P.b+38;s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${by-14}" y2="${by-14}" style="stroke:var(--hair)"/>`;
+ev.forEach(([d0,l,k,row])=>{const t=DAY(d0),xx=x(t),yy=by+row*16;const c=k==='p'?'var(--risk)':k==='f'?'var(--peri)':'var(--bar-2)';
+ s+=`<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${h-P.b}" style="stroke:${c}" stroke-width="1" opacity="${k==='p'?.45:.2}"/>`;
+ s+=`<rect x="${xx-4}" y="${by-18}" width="8" height="8" transform="rotate(45 ${xx} ${by-14})" style="fill:${c}"/>`+T(xx,yy+6,l,{f:'var(--f)',s:11.5,c:k==='p'?'var(--t1)':'var(--t2)',a:row?'start':'middle'});});
+$('pxchart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="크래프톤 주가와 목표 주가 추이, 2025년 12월부터 12개월 목표 기간까지">${s}</svg>`;const el=$('pxchart');requestAnimationFrame(()=>{el.scrollLeft=Math.max(0,x(now)/w*el.scrollWidth-el.clientWidth*.6);});})();
+
+/* 2025 revenue mix */
+const seg=[['모바일',52.3,'1조7,407억'],['PC',35.6,'1조1,846억'],['ADK 등 기타',10.8,'3,585억'],['콘솔',1.3,'428억']];
+$('segments').innerHTML=seg.map(([n,v,m],i)=>`<li class="${i===0?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v}%"></span></span><span class="vl">${fmt(v)}%</span><span class="vl">${m}</span></li>`).join('');
+
+/* quarterly operating margin */
+const qo=[['1Q25',52.3,''],['2Q25',37.2,''],['3Q25',40.0,''],['4Q25',0.3,'일회성 비용'],['1Q26',41.0,'',1],['2Q26',31.8,''],['3Q26',23.2,'PC 급감']];
+$('qopm').innerHTML=qo.map(([y,v,n,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${y}</span><span class="tr"><span style="width:${v/55*100}%"></span></span><span class="vl">${fmt(v)}%</span><span class="vl" style="font-family:var(--f);font-size:12px">${n}</span></li>`).join('');
+
+/* balance sheet and returns */
+const bl=[['현금·금융자산, 2026년 9월 말','3월 말 3조3,546억원에서 6개월 새 −6,534억 (<a class="cite" href="#src-sa">stockanalysis</a>)','2조7,012억원'],['총차입금, 2026년 9월 말','ADK 연결 뒤 증가, 2025년 6월 말 336억원 (<a class="cite" href="#src-sa">stockanalysis</a>)','4,847억원'],['지배주주 자본, 2026년 9월 말','BPS 159,957원 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)','6조8,542억원'],['영업권·무형자산, 2026년 9월 말','ADK 인수로 2025년 4분기 급증 (<a class="cite" href="#src-sa">stockanalysis</a>)','1조7,069억원'],['2026년 주주환원','자사주 매입·소각, 감액 배당 (<a class="cite" href="#src-gp">Gamespress</a>)','9,172억원']];
+$('backlog').innerHTML=bl.map(([n,d,v],i)=>`<li class="${i===4?'tot':''}"><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');
+
+/* user stats by region */
+const us=[['중국 · 화평정영 일간 이용자','2026년 1분기, 사상 최대 (<a class="cite" href="#src-wn">WN Hub</a>)','9,000만 명+'],['인도 · BGMI 결제 이용자','2025년 전년 대비 (<a class="cite" href="#src-respawn">Outlook Respawn</a>)','+27%'],['인도 · BGMI 에어 사전예약','12월 10일 출시 (<a class="cite" href="#src-fone">Fonearena</a>)','1,400만 명'],['글로벌 · PUBG 모바일 앱마켓 매출','2026년 8월, 전월 대비 +11% (<a class="cite" href="#src-pg">PocketGamer.biz</a>)','1.57억 달러'],['PC · 스팀 월 최고 동시접속','2026년 3월, 2018년 최고치 325.7만 명 (<a class="cite" href="#src-icon">icon-era</a>)','129.1만 명'],['PC·콘솔 · 월간 이용자','2026년 3분기, 전년 대비 (<a class="cite" href="#src-gp">Gamespress</a>)','두 자릿수 증가']];
+$('ustats').innerHTML=us.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');
+
+function frame(w,h,P,yMin,yMax,ticks,labels,yFmt,right){
+  const iw=w-P.l-P.r, ih=h-P.t-P.b, y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;let s='';
+  ticks.forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--hair)" stroke-width="1"/>`+T(P.l-8,y(t)+4,yFmt(t),{a:'end'});});
+  if(right)right.ticks.forEach(t=>{const yy=P.t+(1-(t-right.min)/(right.max-right.min))*ih;s+=T(w-P.r+8,yy+4,right.fmt(t),{a:'start'});});
+  const bw=iw/labels.length;labels.forEach((l,i)=>{s+=T(P.l+bw*i+bw/2,h-P.b+20,l);});
+  return {s,y,bw,iw,ih};}
+function gbars(id,L,series,yMax,ticks,label,w,h,lab){
+ const P={l:56,r:16,t:28,b:32};const F=frame(w,h,P,0,yMax,ticks,L,v=>v.toLocaleString('ko-KR'));let s=F.s;const n=series.length,bw=F.bw*(n>1?.3:.4);
+ L.forEach((l,i)=>{const x=P.l+F.bw*i+(F.bw-(bw*n+6*(n-1)))/2;
+  series.forEach(([vals,c,nm,ink],j)=>{const v=vals[i];const xx=x+j*(bw+6);
+   s+=`<rect x="${xx}" y="${F.y(v)}" width="${bw}" height="${Math.max(1,F.y(0)-F.y(v))}" rx="3" style="fill:${c}"><title>${l} ${nm} ${v.toLocaleString('ko-KR')}${lab}</title></rect>`;
+   s+=T(xx+bw/2,F.y(v)-6,Math.round(v).toLocaleString('ko-KR'),{c:ink?'var(--peri-ink)':'var(--t3)',w:ink?500:400,s:11});});});
+ $(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg>`;}
+
+/* main chart: revenue + operating margin */
+(function(){const L=['2021','2022','2023','2024','2025','2026 1~3Q'],rev=[18854,18540,19106,27098,33266,36330],om=[34.5,40.5,40.2,43.6,31.7,33.0];
+ const w=1100,h=320,P={l:60,r:48,t:20,b:32};
+ const F=frame(w,h,P,0,40000,[0,10000,20000,30000,40000],L,v=>v.toLocaleString('ko-KR'),{min:0,max:50,ticks:[0,10,20,30,40,50],fmt:v=>v+'%'});let s=F.s;const yr=v=>P.t+(1-v/50)*F.ih;
+ rev.forEach((v,i)=>{const x=P.l+F.bw*i+F.bw*.3,bw=F.bw*.4,last=i===rev.length-1;s+=`<rect x="${x}" y="${F.y(v)}" width="${bw}" height="${F.y(0)-F.y(v)}" rx="4" style="fill:${last?'var(--peri)':'var(--bar)'}"><title>${L[i]} 매출 ${v.toLocaleString('ko-KR')}억원, 영업이익률 ${om[i]}%</title></rect>`;
+  s+=T(x+bw/2,F.y(v)-8,v.toLocaleString('ko-KR'),{c:last?'var(--peri-ink)':'var(--t2)',w:last?500:400});});
+ s+=`<line x1="${P.l+F.bw*4.75}" x2="${P.l+F.bw*4.75}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--bar-2)" stroke-dasharray="3 3"/>`+T(P.l+F.bw*4.75+6,P.t+12,'ADK 연결 →',{a:'start',f:'var(--f)',s:11.5});
+ const pts=om.map((v,i)=>[P.l+F.bw*i+F.bw/2,yr(v)]);
+ let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;}
+ s+=`<path d="${d}" fill="none" style="stroke:var(--t2)" stroke-width="1.75"/>`;
+ pts.forEach((q,i)=>{const last=i===pts.length-1;s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${last?4:2.5}" style="fill:var(--t2)"><title>${L[i]} 영업이익률 ${om[i]}%</title></circle>`;
+  s+=T(q[0]+(last?30:22),q[1]-6,om[i]+'%',{c:last?'var(--t1)':'var(--t3)',w:last?500:400,a:'start'});});
+ $('combo').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="매출과 영업이익률, 2021년~2026년 1~3분기">${s}</svg>`;})();
+
+/* region revenue */
+gbars('geo-rev',['아시아','미주·유럽','한국','기타'],[[[22900,2030,1954,172],'var(--bar)','2024년'],[[27400,2831,2806,244],'var(--peri)','2025년',1]],30000,[0,10000,20000,30000],'지역별 매출, 2024년과 2025년',640,280,'억원');
+
+/* steam concurrent users */
+(function(){const L=['25.09','10','11','12','26.01','02','03','04','05','06','07','08'],av=[27.8,26.7,27.8,27.9,29.0,26.7,32.7,35.3,32.2,31.7,32.7,32.1],pk=[70.8,75.0,69.1,75.1,71.2,69.4,129.1,98.0,82.2,82.0,79.2,77.2];
+ const w=640,h=280,P={l:48,r:16,t:24,b:32};const F=frame(w,h,P,0,140,[0,35,70,105,140],L,v=>v);let s=F.s;
+ av.forEach((v,i)=>{const x=P.l+F.bw*i+F.bw*.25,bw=F.bw*.5,hl=i===6;s+=`<rect x="${x}" y="${F.y(v)}" width="${bw}" height="${F.y(0)-F.y(v)}" rx="3" style="fill:${i>=6?'var(--peri)':'var(--bar)'}"><title>${L[i]} 월평균 ${v}만 명, 최고 ${pk[i]}만 명</title></rect>`;});
+ pk.forEach((v,i)=>{const cx=P.l+F.bw*i+F.bw/2;s+=`<circle cx="${cx}" cy="${F.y(v)}" r="${i===6?4:2.5}" style="fill:var(--t2)"/>`;if(i===6)s+=T(cx+8,F.y(v)+4,'129.1만, 3월 최고',{a:'start',f:'var(--f)',s:11.5,c:'var(--t1)'});});
+ s+=T(P.l+F.bw*9,F.y(32.8)-12,'3~8월 평균 32.8만',{f:'var(--f)',s:11.5,c:'var(--peri-ink)'})+T(P.l+F.bw*3,F.y(27.7)-12,'9~2월 평균 27.7만',{f:'var(--f)',s:11.5,c:'var(--t2)'});
+ $('steam').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="PUBG 스팀 월평균·월 최고 동시접속, 2025년 9월~2026년 8월">${s}</svg>`;})();
+
+/* platform revenue by quarter */
+gbars('plat',['1Q26','2Q26','3Q26'],[[[3634,5608,2389],'var(--bar)','PC'],[[7026,4511,5043],'var(--peri)','모바일',1]],8000,[0,2000,4000,6000,8000],'2026년 분기 PC·모바일 매출',640,280,'억원');
+
+/* target price: bridge, adjustments, comparison */
+(function(){const base=265784,res=260468;
+ const adj=[['2027년 신작 5종','게임스컴 공개 5종 2027년 출시 목표, 하나증권 추정 미반영(<a class="cite" href="#src-inews">아이뉴스24</a>, <a class="cite" href="#src-4th">포쓰저널</a>) [추측]',3],['게임 밖 투자 할인','ADK 7,100억원, AI 인프라 5,270억원. 메리츠증권 "게임 밖 투자 성과 미증명"(<a class="cite" href="#src-tf">더팩트</a>, <a class="cite" href="#src-inven">Inven Global</a>, <a class="cite" href="#src-supple">서플</a>) [추측]',-5],['PUBG 단일 IP·텐센트 의존','목표 PER 12배(자기 이력 중앙값 16.1배보다 낮게)에 반영',0],['환율 손실','2026년 3분기 영업외손실 3,058억원(<a class="cite" href="#src-ceo">CEO스코어데일리</a>). 영업이익 기준 이익 추정이라 미반영',0]];
+ const sg=p=>p>0?'+':p<0?'−':'';
+ let rows=adj.map(([n,why,p])=>`<li><span class="an">${n}<small>${why}</small></span><span class="ap ${p>0?'up':p<0?'down':''}">${sg(p)}${Math.abs(p)}%</span><span class="aw">${sg(p)}${won(Math.abs(base*p/100))}</span></li>`).join('');
+ const tot=adj.reduce((a,x)=>a+x[2],0);
+ rows+=`<li class="tot"><span class="an">조정 합계</span><span class="ap ${tot>0?'up':tot<0?'down':''}">${tot?sg(tot):''}${Math.abs(tot)}%</span><span class="aw">${tot?sg(tot):''}${won(Math.abs(base*tot/100))}</span></li>`;
+ $('adj').innerHTML=rows;
+ const w=560,h=300,P={l:64,r:16,t:24,b:56},yMin=240000,yMax=280000,iw=w-P.l-P.r,ih=h-P.t-P.b,y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;
+ const cols=[['기준',base,'base'],...adj.map(([n,,p])=>[n,base*p/100,p>0?'pos':p<0?'neg':'zero']),['목표',res,'res']];
+ const bw=iw/cols.length;let s='',acc=0;
+ [240000,250000,260000,270000,280000].forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(t)+4,(t/10000)+'만',{a:'end'});});
+ cols.forEach(([n,v,k],i)=>{const x=P.l+bw*i+bw*.2,ww=bw*.6;let y0,y1,c;
+  if(k==='base'||k==='res'){y0=y(yMin);y1=y(v);c=k==='res'?'var(--peri)':'var(--bar)';acc=k==='base'?v:acc;}
+  else{const a=acc,b=acc+v;y0=y(Math.min(a,b));y1=y(Math.max(a,b));c=v>0?'var(--bull)':v<0?'var(--bear)':'var(--bar-2)';
+   s+=`<line x1="${x-bw*.4}" x2="${x}" y1="${y(a)}" y2="${y(a)}" style="stroke:var(--bar-2)" stroke-dasharray="2 2"/>`;acc=b;}
+  s+=`<rect x="${x}" y="${y1}" width="${ww}" height="${Math.max(2,y0-y1)}" rx="3" style="fill:${c}"><title>${n} ${won(v)}원</title></rect>`;
+  const lab=k==='base'||k==='res'?won(v):k==='zero'?'0':(v>0?'+':'−')+won(Math.abs(v));
+  s+=T(x+ww/2,y1-6,lab,{c:k==='res'?'var(--peri-ink)':'var(--t2)',w:k==='res'?500:400,s:10});
+  s+=`<text x="${x+ww/2}" y="${h-P.b+16}" text-anchor="end" transform="rotate(-30 ${x+ww/2} ${h-P.b+16})" style="fill:var(--t3);font-family:var(--f);font-size:11px;cursor:default"><title>${n}</title>${n.length>8?n.slice(0,8)+'…':n}</text>`;});
+ s+=T(P.l-8,12,'세로축 24만원부터',{a:'start',f:'var(--f)'});
+ $('bridge').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="기준 목표가에서 조정 후 목표가까지">${s}</svg>`;
+ const now=196700,lo=150000,hi=400000,pc=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+ const cmp=[['12개월 목표 · 2027년 실적 기반','2027년 EPS 22,149원 × 12배, 조정 −2% (필자 계산)',260468,true],['시장 기대 반영 · 2028년 실적 기대 포함','2028년 EPS 24,471원 × 12배, 조정 −2% (<a class="cite" href="#src-mirae">미래에셋증권</a>, 필자 계산)',287773,true],['EV/EBITDA 6배 + 순현금','2027년 EBITDA 1.46조원, 순현금 2.22조원 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)',265843],['P/B 교차 확인','ROE 13.3%, COE 8%, g 3% → 2.06배 × 9월 말 BPS (필자 계산)',329930],['교보증권 (10-08)','2027년 지배순이익 1조2,330억원 × PER 13.8배, 12곳 중 최고 (<a class="cite" href="#src-sat">토요경제</a>)',370000],['12곳 평균 (12-18)','필자가 확인한 최근 목표가 평균 (필자 계산)',306667],['SK증권 (11-11)','목표 PER 12.9배 (<a class="cite" href="#src-4th">포쓰저널</a>)',300000],['미래에셋증권 (10-22)','2027F 지배순이익 8,490억원 × PER 15배 (<a class="cite" href="#src-mirae">미래에셋증권</a>)',280000],['신한투자증권 (11-11)','12곳 중 최저 (<a class="cite" href="#src-4th">포쓰저널</a>)',270000]];
+ $('cmp').innerHTML=cmp.map(([n,how,v,lead])=>{const up=((v/now-1)*100).toFixed(1);
+  return `<li class="${lead?'lead':''}"><span class="an">${n}<small>${how}</small></span><span class="tr"><span class="seg" style="left:${pc(now)};width:calc(${pc(v)} - ${pc(now)})"></span><span class="now" style="left:${pc(now)}"></span><span class="dot" style="left:${pc(v)}"></span></span><span class="aw">${won(v)}원<small style="display:block;font-size:12px" class="up">+${up}%</small></span></li>`;}).join('');
+})();
+
+/* sankey */
+const RISKS=[
+ {id:'R1',t:'r',n:'PUBG 단일 IP·과금 둔화',d:'3분기 PC 매출 2,389억원, 전분기 대비 −57.4%. PC·콘솔 이용자는 증가 (<a class="cite" href="#src-gp">Gamespress</a>, <a class="cite" href="#src-inven">Inven Global</a>)',node:'pc',p:0.74,i:0.78,ls:'l',dy:-10},
+ {id:'R2',t:'r',n:'텐센트·중국 의존',d:'텐센트 계열 지분 14.4%, 퍼블리싱 조건 비공개. 2025년 4분기 화평정영 프로모션 축소로 모바일 −19% (<a class="cite" href="#src-tomato">뉴스토마토</a>, <a class="cite" href="#src-mt">머니투데이</a>)',node:'asia',p:0.42,i:0.66,ls:'l',dy:-14},
+ {id:'R3',t:'r',n:'인도 규제·지정학',d:'2020·2022년 서비스 차단, 2023년 재개 (<a class="cite" href="#src-tc">TechCrunch</a>)',node:'mob',p:0.15,i:0.55,ls:'r',dy:-14},
+ {id:'R4',t:'r',n:'게임 밖 투자·자본 배분',d:'ADK 7,100억원, AI 인프라 5,270억원. ADK 3분기 매출 1,984억원, 비용 1,895억원 (<a class="cite" href="#src-tf">더팩트</a>, <a class="cite" href="#src-inven">Inven Global</a>, <a class="cite" href="#src-bw">비즈워치</a>)',node:'adk',p:0.6,i:0.48,ls:'r'},
+ {id:'R5',t:'r',n:'달러 자산 환율 손실',d:'3분기 영업외손실 3,058억원, 순손실 684억원 (<a class="cite" href="#src-ceo">CEO스코어데일리</a>)',node:'co',p:0.66,i:0.28,ls:'r'},
+ {id:'O1',t:'o',n:'PUBG 10주년·플랫폼화',d:'2027년 3월 사상 최대 업데이트, PC UGC·모드 (<a class="cite" href="#src-inven">Inven Global</a>, <a class="cite" href="#src-gp">Gamespress</a>)',node:'pc',p:0.5,i:0.58,ls:'r',dy:14},
+ {id:'O2',t:'o',n:'2027년 신작 5종',d:'PUBG: 데드넷, NO LAW, 타래, 에이지 트위스터, 프로젝트 제타. 출시일 미정 (<a class="cite" href="#src-inews">아이뉴스24</a>)',node:'con',p:0.35,i:0.42,ls:'l'},
+ {id:'O3',t:'o',n:'인도 저사양 시장',d:'BGMI 에어 사전예약 1,400만 명, 결제 이용자 +27% (<a class="cite" href="#src-fone">Fonearena</a>, <a class="cite" href="#src-respawn">Outlook Respawn</a>)',node:'mob',p:0.5,i:0.2,ls:'l',dy:14},
+ {id:'O4',t:'o',n:'자사주 소각',d:'2026년 주주환원 9,172억원, 시가총액의 약 11% (<a class="cite" href="#src-gp">Gamespress</a>, 필자 계산)',node:'co',p:0.9,i:0.4,ls:'l',dy:40}];
+(function(){
+ const svg=$('sankey');const S=3.4,GAP=12,TOP=52,H=100*S+5*GAP,NW=12;
+ const inputs=[{id:'fee',l:'지급수수료',sub:'앱마켓·퍼블리셔·외부 개발',v:38},{id:'lab',l:'인건비',sub:'ADK 포함',v:28},{id:'mkt',l:'마케팅',sub:'게임스컴, 협업',v:9},{id:'dep',l:'감가상각',sub:'서버·사옥·무형자산',v:7},{id:'etc',l:'기타',sub:'ADK 매체비 등',v:18}];
+ const types=[{id:'mob',l:'모바일',v:52},{id:'pc',l:'PC',v:25},{id:'adk',l:'ADK 등 기타',v:22},{id:'con',l:'콘솔',v:1}];
+ const regions=[{id:'asia',l:'아시아',v:82},{id:'ame',l:'미주·유럽',v:9},{id:'kr',l:'한국',v:8},{id:'oth',l:'기타',v:1}];
+ const M={mob:{asia:46,ame:3,kr:3},pc:{asia:15,ame:5,kr:5},adk:{asia:21,oth:1},con:{ame:1}};
+ function col(nodes,x){const tot=nodes.reduce((a,n)=>a+n.v*S,0)+GAP*(nodes.length-1);let y=TOP+(H-tot)/2;nodes.forEach(n=>{n.x=x;n.y=y;n.h=n.v*S;n.o=0;n.i=0;y+=n.h+GAP;});}
+ col(inputs,200);col(types,650);col(regions,880);
+ const co={id:'co',l:'크래프톤',x:420,y:TOP+(H-100*S)/2,h:100*S,o:0,i:0,v:100};
+ const ALL={};[...inputs,...types,...regions,co].forEach(n=>ALL[n.id]=n);
+ let bands='',nodes='',labels='',markers='';
+ function link(a,b,v,cls,c,op,wa){const h=v*S,x0=a.x+(wa||NW),x1=b.x,y0=a.y+a.o,y1=b.y+b.i,xm=(x0+x1)/2;a.o+=h;b.i+=h;
+  bands+=`<path class="band ${cls}" d="M${x0},${y0}C${xm},${y0} ${xm},${y1} ${x1},${y1}L${x1},${y1+h}C${xm},${y1+h} ${xm},${y0+h} ${x0},${y0+h}Z" style="fill:${c}" fill-opacity="${op}"><title>${a.l} → ${b.l} ${v}%</title></path>`;}
+ inputs.forEach(n=>link(n,co,n.v,'f-'+n.id,'var(--bar)',.7));
+ types.forEach(n=>link(co,n,n.v,'f-'+n.id,'var(--peri)',.45,20));
+ types.forEach(t=>regions.forEach(r=>{const v=(M[t.id]||{})[r.id];if(v)link(t,r,v,`f-${t.id} f-${r.id}`,'var(--peri)',.28);}));
+ inputs.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${n.h}" rx="2" style="fill:var(--bar-2)"/>`;
+  labels+=T(n.x-12,n.y+n.h/2-4,n.l,{a:'end',c:'var(--t1)',f:'var(--f)',s:13,w:500})+T(n.x-12,n.y+n.h/2+12,n.sub+' · '+n.v+'%',{a:'end',f:'var(--f)'});});
+ nodes+=`<rect x="${co.x}" y="${co.y}" width="20" height="${co.h}" rx="4" style="fill:var(--hull)"/>`;
+ labels+=T(co.x+10,co.y-12,'크래프톤',{c:'var(--t1)',f:'var(--f)',s:14,w:500});
+ types.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${Math.max(2,n.h)}" rx="2" style="fill:var(--peri)"/>`;
+  labels+=`<text x="${n.x+NW+8}" y="${n.y+n.h/2+4}" style="fill:var(--t1);font-family:var(--f);font-size:12px;font-weight:500;paint-order:stroke;stroke:var(--page);stroke-width:4px;stroke-linejoin:round">${n.l} <tspan style="font-family:var(--mono);font-weight:400;font-size:11px;fill:var(--t2)">${n.v}%</tspan></text>`;});
+ regions.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${Math.max(2,n.h)}" rx="2" style="fill:var(--peri-ink)"/>`;
+  labels+=T(n.x+NW+12,n.y+n.h/2-2,n.l,{a:'start',c:'var(--t1)',f:'var(--f)',s:13,w:500})+T(n.x+NW+12,n.y+n.h/2+12,n.v+'%',{a:'start'});});
+ const hd=(x,s,a)=>T(x,24,s,{a:a||'middle',c:'var(--t3)',s:12,f:'var(--f)'});
+ labels+=hd(212,'비용 · 3분기 영업비용 비중','end')+hd(430,'회사')+hd(656,'매출 · 3분기 플랫폼 비중')+hd(880,'지역 · 2025년 비중','start');
+ RISKS.forEach(r=>{const n=ALL[r.node];let y=n.y+n.h/2+(r.dy||0);const x=inputs.includes(n)?n.x+NW+16:n.x-16;const risk=r.t==='r';
+  markers+=`<g class="marker" tabindex="0" data-id="${r.id}" data-node="${r.node}" role="button" aria-label="${r.id} ${r.n}"><title>${r.id} ${r.n}: ${r.d.replace(/<[^>]+>/g,"")}</title><circle cx="${x}" cy="${y}" r="11" style="fill:${risk?'var(--risk)':'var(--card)'};stroke:${risk?'var(--page)':'var(--peri-ink)'}" stroke-width="${risk?2:1.5}"/>${T(x,y+4,r.id,{c:risk?'var(--risk-ink)':'var(--peri-ink)',s:9.5,w:500})}</g>`;});
+ svg.innerHTML=`<g>${bands}</g><g>${nodes}</g><g>${labels}</g><g>${markers}</g>`;
+ $('risk-list').innerHTML=RISKS.map(r=>`<li data-id="${r.id}" data-node="${r.node}" tabindex="0"><span class="mk ${r.t}">${r.id}</span><div>${r.n}<small>${r.d}</small></div></li>`).join('');
+ function hl(node,id,on){svg.classList.toggle('dim',on);svg.querySelectorAll('.band').forEach(b=>b.classList.toggle('hl',on&&(b.classList.contains('f-'+node)||node==='co')));
+  document.querySelectorAll('#risk-list li').forEach(li=>li.classList.toggle('on',on&&li.dataset.id===id));}
+ document.querySelectorAll('.marker,#risk-list li').forEach(el=>{const f=on=>()=>hl(el.dataset.node,el.dataset.id,on);
+  el.addEventListener('mouseenter',f(true));el.addEventListener('mouseleave',f(false));el.addEventListener('focus',f(true));el.addEventListener('blur',f(false));});
+})();
+
+/* scatter */
+(function(){const w=600,h=340,P={l:44,r:24,t:20,b:40},iw=w-P.l-P.r,ih=h-P.t-P.b,X=v=>P.l+v*iw,Y=v=>P.t+(1-v)*ih;let s='';
+ s+=`<rect x="${X(.5)}" y="${Y(1)}" width="${iw/2}" height="${ih/2}" style="fill:var(--raised)"/>`;
+ [0,.25,.5,.75,1].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--hair)"/><line x1="${P.l}" x2="${w-P.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--hair)"/>`;});
+ s+=T(P.l+iw/2,h-12,'가능성 →',{f:'var(--f)',s:12})+`<text transform="translate(16 ${P.t+ih/2}) rotate(-90)" text-anchor="middle" style="fill:var(--t3);font-family:var(--f);font-size:12px">충격 →</text>`;
+ s+=T(X(.98),Y(.97)+12,'먼저 볼 것',{a:'end',f:'var(--f)',s:12,c:'var(--t2)'});
+ RISKS.forEach(r=>{const x=X(r.p),y=Y(r.i),risk=r.t==='r',left=r.ls==='l';
+  s+=`<circle cx="${x}" cy="${y}" r="12" style="fill:${risk?'var(--risk)':'var(--card)'};stroke:${risk?'var(--card)':'var(--peri-ink)'}" stroke-width="${risk?2:1.5}"><title>${r.id} ${r.n}</title></circle>`+T(x,y+4,r.id,{c:risk?'var(--risk-ink)':'var(--peri-ink)',s:10,w:500})+T(left?x-18:x+18,y+4,r.n,{a:left?'end':'start',c:'var(--t2)',f:'var(--f)',s:12});});
+ $('scatter').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="리스크와 기회의 가능성·충격 지도">${s}</svg>`;})();
+
+})();
+</script>
+</body>
+</html>

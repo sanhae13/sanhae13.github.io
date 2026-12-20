@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[수정중] 게임 산업 기초</title>
+<meta name="claude:search" content="세계 게임 산업의 시장 구조와 제도 쟁점을 정리한 산업 기초 보고서. 기기·지역별 시장 규모, 중국 판호와 해외 공세, 메모리 가격과 콘솔 가격, 앱마켓 수수료, 확률형 아이템·아동 보호 규제 등 중요도 순 쟁점 11개, 쟁점 연결 지도, 국가별 정책 표, 일정, 국제정치경제 질문 카드를 담았다. 보라색 히어로에 PC 모니터·스마트폰·휴대용 게임기·컨트롤러 실루엣이 있는 대시보드형 리포트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 한화오션 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0}
+.pol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;background:var(--page);border-radius:16px;padding:28px;margin-bottom:28px;align-items:start}
+.pol-txt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pol-txt h3{font-size:17px;margin:0}
+.pol-lede{margin:0;font-size:15px;color:var(--t1);text-wrap:pretty}
+.pred{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.pred li{font-size:14px;color:var(--t2);padding-left:16px;position:relative}
+.pred li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--peri)}
+.pred summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.pred summary::-webkit-details-marker{display:none}
+.pred b{color:var(--t1);font-weight:600}
+.pred .more{font-size:12.5px;color:var(--peri-ink);width:max-content}
+.pred summary:hover .more{text-decoration:underline}
+.pred summary:focus-visible{outline:2px solid var(--peri);outline-offset:2px;border-radius:4px}
+.pred .m2{display:none}.pred details[open] .m1{display:none}.pred details[open] .m2{display:inline}
+.pred details p{margin:6px 0 2px;text-wrap:pretty}
+.pol-fig{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pf-scroll{overflow-x:auto}
+.pf-scroll svg{width:100%;min-width:560px;height:auto;display:block}
+.pol-fig figcaption{font-size:12.5px;color:var(--t3)}
+.pf-k{font-family:var(--mono);font-size:11.5px;fill:var(--peri-ink)}
+.pf-k.risk{fill:var(--t2)}
+.pf-h{font-size:13.5px;font-weight:600;fill:var(--t1)}
+.pf-hb{font-size:13px;font-weight:600;fill:var(--peri-ink)}
+.pf-t{font-size:12.5px;fill:var(--t2)}
+.pf-n{font-family:var(--mono);font-size:11.5px;fill:var(--t2)}
+.pf-s{font-size:11.5px;fill:var(--t3)}
+.pf-node{fill:var(--card);stroke:var(--bar-2);stroke-width:1.2}
+.pf-hub{fill:var(--peri-soft);stroke:none}
+.pf-e{fill:none;stroke-width:1.4}
+.pf-e.push{stroke:var(--risk)}
+.pf-e.hold{stroke:var(--peri);stroke-dasharray:4 3}
+.pf-e.tie{stroke:var(--bar-2);stroke-dasharray:2 3}
+.pf-fd.push{fill:var(--risk)}.pf-fd.hold{fill:var(--peri)}
+.pf-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--t2)}
+.pf-lg i{display:inline-block;width:18px;height:0;border-top:1.5px solid var(--risk);vertical-align:middle;margin-right:6px}
+.pf-lg i.hold{border-top:1.5px dashed var(--peri)}
+.pred-all>summary{list-style:none;cursor:pointer;margin-top:4px}
+.pred-all>summary::-webkit-details-marker{display:none}
+.pred-all>summary .more{font-size:13px;color:var(--peri-ink)}
+.pred-all>summary:hover .more{text-decoration:underline}
+.pred-all .m2{display:none}.pred-all[open]>summary .m1{display:none}.pred-all[open]>summary .m2{display:inline}
+.pred-all .pred .m1{display:inline}.pred-all .pred .m2{display:none}.pred-all .pred details[open] .m1{display:none}.pred-all .pred details[open] .m2{display:inline}
+.pol.stack{grid-template-columns:minmax(0,1fr);gap:20px}
+.pol-fig.wide .pf-scroll svg{min-width:640px;max-width:760px}
+.pf-c{fill:var(--card);stroke:var(--bar-2);stroke-width:1.2}
+.pf-c.cn{fill:var(--risk-soft);stroke:var(--risk)}
+.pf-c.us{fill:var(--peri-soft)}
+.pf-c.gain{stroke:var(--peri);stroke-width:2.5}
+.pf-e{fill:none;stroke:var(--bar-2)}
+.pf-e.dash{stroke-dasharray:4 3}
+.pf-e.risk{stroke:var(--risk)}
+.pf-gt{font-size:12.5px;font-weight:600;fill:var(--peri-ink)}
+.pf-mk{fill:var(--risk)}
+.pf-mkt{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--risk-ink)}
+.pf-leg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;font-size:13px;color:var(--t2)}
+.pf-leg2 ul,.pf-leg2 ol{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.pf-leg2 ol li::marker{color:var(--risk);font-family:var(--mono);font-weight:600}
+.pf-leg2 ul{list-style:none;padding-left:0}
+.pf-leg2 b{color:var(--t1);font-weight:600;margin-right:6px}
+.lg-h{margin:0;font-weight:600;color:var(--t1);display:flex;align-items:center;gap:8px}
+.lg-h::before{content:"";width:10px;height:10px;border-radius:50%}
+.lg-h.gain::before{background:var(--peri-soft);box-shadow:inset 0 0 0 2.5px var(--peri)}
+.lg-h.risk::before{background:var(--risk)}
+@media (max-width:700px){.pf-leg2{grid-template-columns:minmax(0,1fr)}}
+.keyl{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px}
+.keyl .kh{margin:6px 0 0;font-size:12.5px;font-family:var(--mono);color:var(--peri-ink)}
+.keyl ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.keyl li::before{display:none}
+.keyl li{padding-left:0}
+.pf-leg2 ul.risk li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--risk);margin-right:8px;vertical-align:middle}
+.pf-leg2 ul:not(.risk) li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--peri);margin-right:8px;vertical-align:middle}
+.pol-sub{font-size:15px;margin:0 0 14px;color:var(--t1)}
+@media (max-width:1000px){.pol{grid-template-columns:minmax(0,1fr);padding:20px;gap:24px}}
+.outlook{display:flex;flex-direction:column;gap:16px;margin-bottom:24px}
+.ol-top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;background:var(--page);border-radius:16px;padding:24px;box-shadow:inset 0 0 0 1.5px var(--peri)}
+.ol-top .k{font-size:13px;color:var(--peri-ink)}
+.thesis{font-size:21px;line-height:1.5;color:var(--t1);font-weight:500;margin:6px 0 0;text-wrap:pretty}
+.ol-mood{display:flex;flex-direction:column;gap:4px}
+.ol-mood .k{color:var(--t3)}
+.ol-mood .d{font-size:13px;color:var(--t2);margin-top:6px}
+.phase{background:var(--page);border-radius:16px;padding:16px 16px 8px}
+.flow-scroll.ph{background:none;padding:0}.flow-scroll.ph svg{min-width:720px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mini .panel{gap:10px}
+.mini .chart svg{width:100%;height:auto;display:block}
+@media (max-width:900px){.ol-top{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:minmax(0,1fr)}.thesis{font-size:18px}}
+.hero.ind .in{min-height:0;padding-block:72px 260px}
+@media (max-width:767px){.hero.ind .in{padding-block:48px 190px}}
+.cos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.co{background:var(--card);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 0 1.5px var(--peri)}
+.co.next{box-shadow:none;background:var(--raised)}
+.co.next h3,.co.next p{color:var(--t3)}
+.co-top{display:flex;gap:14px;align-items:flex-start}
+.co-n{font-family:var(--mono);font-size:22px;line-height:1.2;color:var(--peri-ink)}
+.co.next .co-n{color:var(--t3)}
+.co h3{font-size:19px}
+.co-m{font-size:12.5px;color:var(--t3)}
+.co p{margin:0;font-size:14px}
+.co-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+@media (max-width:900px){.cos{grid-template-columns:minmax(0,1fr)}}
+.co-mark{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:.26em;background:var(--scene);color:#fff;font-size:.78em;vertical-align:.1em;margin-right:.35em}
+.co.next .logo{opacity:.7}
+.blist .vl.sm{font-family:var(--f);font-size:12px;color:var(--t3)}
+.stk{display:flex;flex-direction:column;gap:20px}
+.stk-r{display:flex;flex-direction:column;gap:8px}
+.stk-t{font-size:14px;color:var(--t1)}
+.stk-b{display:flex;height:32px;border-radius:8px;overflow:hidden;gap:2px}
+.stk-b .sg{display:flex;align-items:center;padding-left:10px;min-width:0}
+.stk-b em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--t1)}
+.stk-b .sg-kr em{color:#fff}
+.stk-lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--t2)}
+.stk-lg span{display:inline-flex;align-items:center;gap:6px}
+.stk-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.iss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:none}
+.iss>li{background:var(--page);border-radius:16px;padding:24px;display:grid;grid-template-columns:48px minmax(0,1fr) 200px;gap:8px 24px;scroll-margin-top:72px}
+.iss>li.top{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.iss>li:target{background:var(--peri-soft)}
+.iss .rk{font-family:var(--mono);font-size:22px;color:var(--t3);line-height:1.2}
+.iss>li.top .rk{color:var(--peri-ink)}
+.iss .cat{font-size:12.5px;color:var(--t3)}
+.iss h3{font-size:18px;margin:2px 0 8px}
+.iss p{margin:0 0 8px;font-size:14.5px}
+.iss p.hit{margin:0;color:var(--t1);padding-left:12px;border-left:2px solid var(--bar)}
+.iss>li.top p.hit{border-left-color:var(--peri)}
+.iss .meta{display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--t2)}
+.iss .meta b{display:block;font-weight:400;font-size:12px;color:var(--t3)}
+.lk a{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:28px;margin:2px 6px 0 0;border-radius:8px;background:var(--raised);color:var(--peri-ink);font-family:var(--mono);font-size:12px;text-decoration:none}
+.sec.alt .lk a{background:var(--card)}
+.lk a:hover{background:var(--peri-soft)}
+#issuemap .edge{fill:none;stroke:var(--bar-2);stroke-width:1.4;marker-end:url(#ah);transition:opacity .16s var(--ease),stroke .16s var(--ease)}
+#issuemap .node rect{fill:var(--raised);stroke:var(--bar);stroke-width:1;transition:opacity .16s var(--ease)}
+#issuemap .node.top rect{stroke:var(--peri);stroke-width:2}
+#issuemap .node{cursor:pointer;transition:opacity .16s var(--ease)}
+#issuemap .node:focus{outline:none}
+#issuemap .node:focus-visible rect{stroke:var(--peri-ink);stroke-width:2.5}
+.map.dim .edge:not(.hl){opacity:.1}
+.map.dim .node:not(.hl){opacity:.3}
+.map .edge.hl{stroke:var(--peri);stroke-width:2.2;marker-end:url(#ahh)}
+.map .node.hl rect{fill:var(--peri-soft)}
+.edges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;font-size:13.5px}
+.edges li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;padding:6px 8px;border-radius:8px}
+.edges li.hl{background:var(--peri-soft)}
+.edges .pr{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+.edges .pr a{color:var(--peri-ink);text-decoration:none}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:144px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.tl li:last-child{border-bottom:0}
+.tl .dt{font-family:var(--mono);font-size:13px;color:var(--t3);font-variant-numeric:tabular-nums}
+.tl li.lead .dt{color:var(--peri-ink)}
+.tl b{display:block;font-weight:500;color:var(--t1)}
+.tl small{font-size:13px;color:var(--t2)}
+@media (max-width:900px){.iss>li{grid-template-columns:36px minmax(0,1fr)}.iss .meta{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:8px 20px}.edges{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.blist.lg li{grid-template-columns:84px minmax(0,1fr) 44px 68px;gap:8px}.iss>li{padding:20px 16px;grid-template-columns:minmax(0,1fr)}.iss .meta{grid-column:1}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.flow-scroll.map svg{min-width:900px}
+.stk-n{font-size:12.5px;color:var(--t3)}
+.co h3 .logo{display:none}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">게임 산업 기초</div>
+    <div class="links">
+      <a href="#cos">기업</a><a href="#tldr">전망</a><a href="#market">시장 구조</a><a href="#issues">쟁점</a><a href="#map">연결 지도</a><a href="#players">국가별</a><a href="#calendar">일정</a><a href="#ipe">정치·제도</a><a href="#apply">점검표</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero ind">
+  <div class="in">
+    <div class="txt">
+      <span class="kick">산업 기초 · 게임 · 글로벌</span>
+    <h1><span class="wip">[수정중]</span> 세계 게임 산업의 시장과 제도 쟁점</h1>
+    <p class="sub">세계 게임 시장은 2026년에도 7%대 성장했지만 이용자는 거의 늘지 않았다. 같은 이용자의 시간과 지갑을 누가 가져가는지는 히트작만큼이나 판호, 수수료, 소비자 보호 규칙이 정한다.</p>
+    <div class="meta-row"><span>2026-12-17 작성</span><span>게임 산업 현황과 쟁점 정리</span><span>개인 견해, 투자 권유 아님</span></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="휴대용 게임기, 게임 컨트롤러, 스마트폰, PC 모니터 실루엣">
+    <rect x="0" y="0" width="1600" height="320" style="fill:var(--scene)"/>
+    <path d="M0 232 L180 220 L360 228 L540 214 L720 224 L900 212 L1080 226 L1260 210 L1440 222 L1600 214 L1600 252 L0 252Z" style="fill:var(--scene-far)" fill-opacity=".6"/>
+    <rect x="0" y="248" width="1600" height="72" style="fill:var(--sea)"/>
+    <!-- PC monitor with loading bar (signature) -->
+    <g transform="translate(200,64)">
+      <rect x="0" y="0" width="300" height="176" rx="10" style="fill:var(--hull)"/>
+      <rect x="12" y="12" width="276" height="146" rx="4" style="fill:var(--deck)"/>
+      <rect x="128" y="176" width="44" height="22" style="fill:var(--hull)"/>
+      <rect x="92" y="196" width="116" height="10" rx="4" style="fill:var(--hull)"/>
+      <rect x="36" y="112" width="228" height="10" rx="5" style="fill:var(--scene)"/>
+      <rect x="36" y="112" width="166" height="10" rx="5" style="fill:var(--peri-soft)" fill-opacity=".9"/>
+      <g style="fill:var(--peri-soft)" fill-opacity=".85" font-family="IBM Plex Mono, monospace" font-size="10">
+        <rect x="36" y="128" width="1.5" height="6"/><rect x="93" y="128" width="1.5" height="6"/><rect x="150" y="128" width="1.5" height="6"/><rect x="207" y="128" width="1.5" height="6"/><rect x="263" y="128" width="1.5" height="6"/>
+        <text x="36" y="146">0</text><text x="141" y="146">50</text><text x="250" y="146">100</text>
+      </g>
+      <rect x="310" y="36" width="64" height="170" rx="6" style="fill:var(--hull)"/>
+      <rect x="322" y="52" width="40" height="4" rx="2" style="fill:var(--scene-far)"/>
+      <circle cx="342" cy="184" r="5" style="fill:var(--peri-soft)" fill-opacity=".7"/>
+    </g>
+    <!-- smartphone, landscape -->
+    <g transform="translate(640,130)">
+      <rect x="0" y="0" width="210" height="104" rx="16" style="fill:var(--hull)"/>
+      <rect x="14" y="10" width="182" height="84" rx="6" style="fill:var(--deck)"/>
+      <circle cx="44" cy="68" r="12" style="fill:var(--scene)" fill-opacity=".6"/>
+      <circle cx="166" cy="62" r="8" style="fill:var(--scene)" fill-opacity=".6"/>
+      <circle cx="148" cy="76" r="8" style="fill:var(--scene)" fill-opacity=".6"/>
+    </g>
+    <!-- handheld console -->
+    <g transform="translate(940,120)">
+      <rect x="0" y="12" width="64" height="110" rx="26" style="fill:var(--hull)"/>
+      <rect x="256" y="12" width="64" height="110" rx="26" style="fill:var(--hull)"/>
+      <rect x="48" y="8" width="224" height="118" rx="8" style="fill:var(--hull)"/>
+      <rect x="60" y="18" width="200" height="98" rx="4" style="fill:var(--deck)"/>
+      <g style="fill:var(--scene)"><rect x="18" y="52" width="24" height="8" rx="2"/><rect x="26" y="44" width="8" height="24" rx="2"/><circle cx="288" cy="48" r="6"/><circle cx="300" cy="60" r="6"/><circle cx="276" cy="60" r="6"/><circle cx="288" cy="72" r="6"/></g>
+    </g>
+    <!-- gamepad -->
+    <g transform="translate(1330,150)">
+      <path d="M40 0 L180 0 Q214 0 224 34 L240 92 Q246 116 222 116 Q204 116 190 92 L176 70 L44 70 L30 92 Q16 116 -2 116 Q-26 116 -20 92 L-4 34 Q6 0 40 0Z" style="fill:var(--hull)"/>
+      <g style="fill:var(--scene)"><rect x="28" y="28" width="30" height="9" rx="2"/><rect x="38" y="18" width="10" height="30" rx="2"/><circle cx="168" cy="24" r="7"/><circle cx="184" cy="38" r="7"/><circle cx="152" cy="38" r="7"/><circle cx="168" cy="52" r="7"/></g>
+      <circle cx="84" cy="56" r="12" style="fill:var(--deck)"/><circle cx="136" cy="56" r="12" style="fill:var(--deck)"/>
+    </g>
+  </svg>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">세계 시장 · 2026년 기준</span></div>
+  <div class="in row perf">
+    <div class="fig"><span class="k">세계 게임 시장, 2026년 전망</span><span class="v">2,169<small>억 달러</small></span><span class="d">전년 대비 +7.6%, 고정 환율 +6.9% (<a class="cite" href="#src-newzoo">Newzoo</a>)</span></div>
+    <div class="fig"><span class="k">중국 게임의 해외 매출, 2026년 상반기</span><span class="v">124<small>억 달러</small></span><span class="d">전년 동기 대비 +30.2% (<a class="cite" href="#src-cadpa">CADPA</a>)</span></div>
+    <div class="fig"><span class="k">세계 매출 상위 100 모바일 게임 중 중국 매출 비중</span><span class="v">40<small>%</small></span><span class="d">2026년 중반, 미국은 16.5% (<a class="cite" href="#src-pgbiz">PocketGamer.biz</a>)</span></div>
+    <div class="fig"><span class="k">2026년 콘솔 출하 전망</span><span class="v">−4.4<small>%</small></span><span class="d">메모리 가격 급등으로 하향 조정 (<a class="cite" href="#src-trendforce">TrendForce</a>)</span></div>
+  </div>
+  <div class="in"><div class="note">세계 시장 규모는 조사 기관마다 범위가 다르다. Newzoo는 소비자 지출 기준이고, 한국 게임백서는 2024년 세계 시장을 2,200억 달러로 집계했다(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>). 이 페이지는 연도 간 비교에 Newzoo를, 국가 순위에 게임백서를 쓴다.</div></div>
+</section>
+
+<section class="sec" id="cos">
+  <div class="in">
+    <div class="head"><span class="no">—</span><h2>분석한 기업</h2><p>이 페이지를 바탕으로 작성할 게임 기업 분석이다. 글이 게시되면 카드가 채워진다.</p></div>
+    <div class="cos">
+      <div class="co"><div class="co-top"><span class="co-n">01</span><div><h3><span class="logo" aria-hidden="true"><img src="data:image/png;base64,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" style="height:.46em" alt=""></span>크래프톤</h3><span class="co-m">KRX 259960 · 2026-12-19 작성</span></div></div>
+        <p>PUBG 한 IP가 이익의 대부분을 내고 아시아 매출 비중이 80%를 넘는 구조이며, 현재가는 2027년 추정 이익의 약 8.9배에 머문다. 12개월 목표 주가(2027년 실적 기반) 260,468원, 시장 기대 반영 주가 287,773원, 시장 분위기 약세(필자 판단).</p><div class="co-btn"><a class="btn dark" href="krafton/" target="_top">기본 분석</a><a class="btn line" href="krafton/deep.html" target="_top">심화 분석</a></div></div>
+      <div class="co"><div class="co-top"><span class="co-n">02</span><div><h3><span class="logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTIgMjQiPjxwYXRoIGZpbGw9IiMxMTEiIGQ9Ik0xMC43MTQgMTUuMzU4VjBMMCA1LjY5N3YxNS4zNThMMTMuMjkgMjQgMjQgMTguMzAzem0tOS40OTUtMS4yMTkgNy4yOTEgMS41NjgtNy4yOTEgMy44MzJ6bTExLjg5NSA4LjU3OEwyLjM1IDIwLjMyN2w3LjQ1NC0zLjkyNiAxMC44NDYgMi40MDZ6Ii8+PHRleHQgeD0iMzAiIHk9IjE5LjUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMCIgbGV0dGVyLXNwYWNpbmc9IjAuNSIgZmlsbD0iIzExMSI+TkVYT048L3RleHQ+PC9zdmc+" style="height:.46em" alt=""></span>넥슨</h3><span class="co-m">TSE 3659 · 2026-12-19 작성</span></div></div>
+        <p>메이플스토리·던전앤파이터·FC 세 IP가 매출의 약 78%를 내고 한국 매출 비중이 절반을 넘는 구조이며, 현재가 3,316엔은 2027년 추정 이익의 약 23배다(필자 계산). 12개월 목표 주가(2027년 실적 기반) 2,929엔, 시장 기대 반영 주가 3,208엔, 시장 분위기 강세(필자 판단).</p><div class="co-btn"><a class="btn dark" href="nexon/" target="_top">기본 분석</a><a class="btn line" href="nexon/deep.html" target="_top">심화 분석</a></div></div>
+      <div class="co next"><div class="co-top"><span class="co-n">03</span><div><h3>펄어비스</h3><span class="co-m">KOSDAQ 263750 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">04</span><div><h3>Capcom</h3><span class="co-m">TSE 9697 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">05</span><div><h3>Nintendo</h3><span class="co-m">TSE 7974 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">06</span><div><h3>Sony</h3><span class="co-m">TSE 6758 · NYSE SONY · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">07</span><div><h3>HoYoverse</h3><span class="co-m">비상장 · 목표 주가 없음 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">08</span><div><h3>Tencent</h3><span class="co-m">HKEX 0700 · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">09</span><div><h3>Roblox</h3><span class="co-m">NYSE RBLX · 예정</span></div></div>
+        <p>분석 예정</p></div>
+      <div class="co next"><div class="co-top"><span class="co-n">10</span><div><h3>Take-Two</h3><span class="co-m">NASDAQ TTWO · 예정</span></div></div>
+        <p>분석 예정</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="tldr">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>전망과 요약</h2></div>
+    <div class="outlook">
+      <div class="ol-top">
+        <div class="ol-thesis"><span class="k">필자의 전망 · 2029년까지</span>
+          <p class="thesis">이용자가 거의 늘지 않는 시장에서 성장은 대작, 중국 게임, 플랫폼이 같은 지갑을 나눠 갖는 싸움이 된다 [추정]. 그 몫의 경계는 히트작보다 판호, 앱마켓 수수료, 확률형 아이템과 아동 보호 규칙이 다시 긋는다.</p></div>
+        <div class="ol-mood"><span class="k">산업 분위기, 필자 판단</span><div class="senti" role="img" aria-label="중립"><span class="bull">강세</span><span class="on neu">중립</span><span class="bear">약세</span></div><span class="d">매출은 강세, 하드웨어 원가와 규제는 약세. 2027년 이후 대작 효과가 빠진 자리를 무엇이 채우는지가 관건 [추정]</span></div>
+      </div>
+      <div class="phase" id="phase"></div>
+      <div class="mini">
+        <div class="panel"><div class="ptop"><h3>매출: 세계 게임 시장</h3><span class="dm">억 달러 · Newzoo</span></div><div class="chart" id="m-mkt"></div>
+          <p class="cap">세계 게임 시장은 2025년 2,016억 달러에서 2026년 2,169억 달러로 7.6% 커질 전망이다(<a class="cite" href="#src-newzoo">Newzoo</a>). PC가 474억 달러로 2016년 이후 처음 콘솔(473억 달러)을 앞섰다(<a class="cite" href="#src-newzoo">Newzoo</a>). 다만 이용자 증가율은 연 4% 안팎으로 2010년대 후반의 절반 수준이다(<a class="cite" href="#src-newzoo">Newzoo</a>). 필자는 2026년 성장의 상당 부분이 GTA VI 한 편과 중국 시장의 반등에서 나온 일회성에 가깝다고 본다 [추정].</p></div>
+        <div class="panel"><div class="ptop"><h3>규제: 중국 판호 발급 수</h3><span class="dm">건, 국산+수입 · Outlook Respawn, Niko Partners</span></div><div class="chart" id="m-lic"></div>
+          <p class="cap">중국의 연간 판호 발급은 2024년 1,400건, 2025년 1,771건으로 2018년(2,095건) 이후 가장 많았다(<a class="cite" href="#src-respawn">Outlook Respawn</a>). 2026년은 7월까지 1,147건이 나왔고 연간 2,000건을 넘을 전망이다(<a class="cite" href="#src-niko">Niko Partners</a>). 2021~22년 규제기와 반대로 지금은 판호가 공급을 늘리는 쪽으로 쓰이고 있고, 그 신작이 해외로 나온다.</p></div>
+        <div class="panel"><div class="ptop"><h3>원가: 콘솔 가격, 출시가 대비</h3><span class="dm">미국 소비자가 인상률 % · 필자 계산</span></div><div class="chart" id="m-hw"></div>
+          <p class="cap">세대 후반에 값이 내려가던 콘솔이 거꾸로 오르고 있다. PS5는 2026년 4월 미국 가격을 649.99달러로 올렸고(<a class="cite" href="#src-bnn">BNN Bloomberg</a>), 스위치 2는 5월에 500달러가 됐다(<a class="cite" href="#src-engadget">Engadget</a>). 원인은 AI 데이터센터로 쏠린 메모리 공급이다. 소니와 마이크로소프트는 2026년 메모리가 콘솔 원가의 35%를 넘을 것으로 본다(<a class="cite" href="#src-trendforce">TrendForce</a>).</p></div>
+      </div>
+    </div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">국면</span><span class="g">숫자는 좋지만 내용은 얇다. 2026년 시장은 7.6% 자랄 전망이지만(<a class="cite" href="#src-newzoo">Newzoo</a>) GTA VI 한 편이 출시 첫날 37억9천만 달러를 팔았다(<a class="cite" href="#src-forbes">Forbes</a>). 한국(−0.3%)과 일본(−1.9%)은 역성장이 예상된다(<a class="cite" href="#src-newzoo">Newzoo</a>). 필자는 2027년부터 대작 효과가 빠지면서 성장률이 4~5%대로 돌아간다고 본다 [추정].</span></li>
+      <li><span class="n">2</span><span class="t">가장 큰 변수</span><span class="g">중국이 공급자로 돌아왔다. 판호 발급이 2018년 이후 최대로 늘었고(<a class="cite" href="#src-respawn">Outlook Respawn</a>), 중국 게임의 해외 매출은 상반기 30% 늘었다(<a class="cite" href="#src-cadpa">CADPA</a>). 세계 매출 상위 100 모바일 게임에서 중국의 매출 비중은 40%다(<a class="cite" href="#src-pgbiz">PocketGamer.biz</a>). 한국 구글플레이 매출 상위 20개 중 8개가 중국계다(<a class="cite" href="#src-tomato">뉴스토마토</a>).</span></li>
+      <li><span class="n">3</span><span class="t">한국의 위치</span><span class="g">한국은 세계 4위 시장(7.2%)이지만 점유율이 줄고 있고(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>), 매출의 59%가 모바일에 몰려 있다(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>). 확률형 아이템 3배 배상(<a class="cite" href="#src-ddaily">디지털데일리</a>)과 EU의 유료 확률형 아이템 미성년자 금지안(<a class="cite" href="#src-liaise">Liaise</a>)은 이 수익 모델을 직접 겨냥한다. 반면 한중 FTA 후속 협상의 게임 최혜국 대우는 첫 번째 제도적 기회다(<a class="cite" href="#src-inven">인벤글로벌</a>).</span></li>
+    </ol>
+    <div class="prose">
+      <p>필자가 이 산업을 보는 기준은 '이용자 수'와 '지갑의 분배'의 차이다. 시장 규모는 계속 사상 최대를 경신한다. 2026년 2,169억 달러로 7.6% 늘고, PC는 8.8%, 모바일은 7.7% 자랄 전망이다(<a class="cite" href="#src-newzoo">Newzoo</a>). 그러나 이용자 증가율은 연 4% 안팎으로 내려왔고, 새로 돈을 쓰는 모바일 이용자의 81%가 신흥 지역에서 나온다(<a class="cite" href="#src-newzoo">Newzoo</a>). 선진 시장의 성장은 새 이용자가 아니라 기존 이용자 1인당 지출에서 나온다는 뜻이고, 이는 곧 같은 지갑을 놓고 대작, 중국 게임, 플랫폼 사업자가 경쟁하는 구조다. 업계 전반의 고용 축소도 같은 방향을 가리킨다. GDC 조사에서 미국 응답자의 33%가 최근 2년 사이 해고를 겪었다고 답했다(<a class="cite" href="#src-gdc">GDC</a>).</p>
+      <p>이 분배를 정하는 규칙이 바뀌고 있다. 중국은 판호를 다시 늘려 자국 게임의 해외 진출을 밀고 있고(<a class="cite" href="#src-niko">Niko Partners</a>, <a class="cite" href="#src-cadpa">CADPA</a>), 미국 법원과 일본 법은 앱마켓 결제 독점을 열었다(<a class="cite" href="#src-wiki">Wikipedia</a>, <a class="cite" href="#src-abe">Abe Legal</a>). 한국은 확률형 아이템 정보 위반에 3배 배상을 도입했고(<a class="cite" href="#src-ddaily">디지털데일리</a>), EU 집행위원회는 2026년 11월 유료 확률형 아이템의 미성년자 판매 금지를 담은 디지털공정법안을 냈다(<a class="cite" href="#src-liaise">Liaise</a>). 하드웨어 쪽에서는 메모리 가격 급등이 콘솔 가격을 끌어올렸다(<a class="cite" href="#src-trendforce">TrendForce</a>). 따라서 같은 업종 안에서도 기업 간 차이는 신작 흥행만큼이나 매출의 지역 구성, 결제 경로, 확률형 아이템 의존도, 하드웨어 노출에서 갈린다. 아래에서는 이 판단의 근거가 되는 쟁점을 중요도 순으로 정리하고 연결 고리를 지도로 보인다. 정치·제도적 기회와 리스크는 06번 섹션에 정리했다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="market">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>세계 시장 구조</h2><p>어느 기기에서, 어느 나라에서 돈이 나오고, 누가 국경 너머로 파는지를 본다.</p></div>
+    <div class="prose">
+      <p>기기별로는 모바일이 2026년 1,221억 달러로 시장의 56%를 차지하고, PC(474억 달러)와 콘솔(473억 달러)이 나머지를 거의 똑같이 나눈다(<a class="cite" href="#src-newzoo">Newzoo</a>). PC의 역전은 중국 PC 게임의 성장과 스팀의 확장이 함께 만든 결과다. 중국의 2026년 상반기 PC 게임 매출은 452억9천만 위안으로 27.9% 늘었고(<a class="cite" href="#src-cadpa">CADPA</a>), 스팀의 동시 접속자는 2026년 1월 4,204만 명으로 최고치를 다시 썼다(<a class="cite" href="#src-pcgamer">PC Gamer</a>). 지역별로는 중국이 12.6% 늘어 단일 시장 중 가장 큰 증가액(38억 달러)을 보탤 전망이고, 유럽 +7.5%, 북미 +5.8%가 뒤를 잇는다(<a class="cite" href="#src-newzoo">Newzoo</a>). 일본과 한국은 줄어드는 시장이다(<a class="cite" href="#src-newzoo">Newzoo</a>).</p>
+      <p>국경을 넘는 거래에서는 중국의 존재감이 빠르게 커졌다. 2024년 중국은 세계 게임 시장의 24.2%로 미국(20.9%)을 앞섰고, 한국은 7.8%에서 7.2%로 내려와 4위다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 중국 게임의 해외 매출은 2026년 상반기 123억7천만 달러로 30.2% 늘었는데, 그중 모바일 매출의 32.3%가 미국, 14.1%가 일본, 7.5%가 한국에서 나왔다(<a class="cite" href="#src-cadpa">CADPA</a>). 미국 매출 상위 100 모바일 게임에서 중국 게임의 비중은 10년 초 8%에서 18%를 넘었다(<a class="cite" href="#src-pgbiz">PocketGamer.biz</a>). 반대로 한국의 2024년 게임 수출은 85억 달러로 1.3% 느는 데 그쳤고, 수출의 29.7%가 여전히 중국으로 간다(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>). 정리하면 한국은 중국에 팔면서 동시에 안방에서 중국 게임과 경쟁하는 비대칭 구조다 [추정].</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>어디서 돈이 나오나</h3><span class="dm">% · Newzoo, CADPA, 콘텐츠진흥원</span></div>
+        <div id="shares"></div>
+        <p class="cap">위는 2026년 세계 시장의 기기별 비중(<a class="cite" href="#src-newzoo">Newzoo</a>), 가운데는 중국 게임의 2026년 상반기 해외 모바일 매출 국가별 비중(<a class="cite" href="#src-cadpa">CADPA</a>), 아래는 한국 게임의 2024년 수출 지역 비중이다(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>). 기타는 필자 계산이다.</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>지역별 시장 증가율, 2026 전망</h3><span class="dm">전년 대비 %, 명목 · Newzoo</span></div>
+        <div class="chart" id="growth"></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>한국 게임시장, 기기별 2024</h3><span class="dm">조 원 · 오른쪽은 비중</span></div>
+        <ul class="blist lg" id="kr"></ul>
+        <p class="cap">2024년 국내 게임시장은 23조8,515억 원으로 3.9% 늘었다. 나머지 약 10%는 PC방 등 유통 매출이다(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>중국 국내 게임 매출, 기기별 2026 상반기</h3><span class="dm">억 위안 · 오른쪽은 전년 동기 대비</span></div>
+        <ul class="blist lg" id="cn"></ul>
+        <p class="cap">상반기 중국 국내 매출은 1,884억5천만 위안으로 12.2% 늘었고, 이용자는 6억8,400만 명이다(<a class="cite" href="#src-cadpa">CADPA</a>). 모바일 정체와 PC 급성장이 함께 나타난다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="issues">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>쟁점 목록, 중요도 순</h2><p>게임 업종 전반의 실적과 밸류에이션에 미치는 크기와 시점의 확실성을 기준으로 필자가 순위를 매겼다. 연결 번호를 누르면 해당 쟁점으로 이동한다.</p></div>
+    <ol class="iss">
+      <li id="i1" class="top"><span class="rk">01</span><div><span class="cat">시장</span><h3>이용자 정체와 대작·IP 집중</h3>
+        <p>2026년 시장 성장률은 7.6%지만 이용자 증가율은 연 4% 안팎이다(<a class="cite" href="#src-newzoo">Newzoo</a>). Newzoo는 GTA VI 덕에 패키지 판매가 시장의 17.5%로 올라 사업 모델 중 가장 빠르게 자란다고 봤다(<a class="cite" href="#src-newzoo">Newzoo</a>). 실제로 GTA VI는 11월 19일 출시 첫날 37억9천만 달러어치가 팔렸고, 출시 전 판매만 3,250만 장이었다(<a class="cite" href="#src-forbes">Forbes</a>). 반면 PS5는 2025년 10~12월 판매가 16% 줄었고, 에픽게임즈는 2026년 3월 1천 명을 감원했다(<a class="cite" href="#src-bnn">BNN Bloomberg</a>).</p>
+        <p class="hit">한국에 닿는 경로: 한국과 일본 시장은 2026년에도 역성장이 예상된다(<a class="cite" href="#src-newzoo">Newzoo</a>). 국내 상장 게임사 11곳의 영업이익은 2023년 약 1조 원에서 2025년 약 1조8천억 원으로 늘었지만 주가 회복은 제한적이었다(<a class="cite" href="#src-etoday">이투데이</a>). 흥행작이 있는 소수에 이익이 몰리고, 나머지는 비용을 줄여 버티는 구도가 이어진다고 본다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i2">02</a><a href="#i3">03</a><a href="#i4">04</a><a href="#i7">07</a><a href="#i8">08</a></span></div></li>
+      <li id="i2" class="top"><span class="rk">02</span><div><span class="cat">산업정책·경쟁</span><h3>중국의 판호 확대와 해외 공세</h3>
+        <p>중국 국가신문출판서(NPPA)는 2025년 1,771건(국산 1,676건, 수입 95건)의 판호를 내줬고(<a class="cite" href="#src-respawn">Outlook Respawn</a>), 2026년은 2,000건을 넘길 전망이다(<a class="cite" href="#src-niko">Niko Partners</a>). 중국 국내 시장은 2025년 518억 달러로 처음 500억 달러를 넘었다(<a class="cite" href="#src-niko">Niko Partners</a>). 해외에서는 상반기 매출이 30.2% 늘었고(<a class="cite" href="#src-cadpa">CADPA</a>), 세계 매출 상위 100 모바일 게임 중 40개가 중국 퍼블리셔 게임이다(<a class="cite" href="#src-pgbiz">PocketGamer.biz</a>). 수입 판호는 여전히 적다. 2026년 1~7월 국산 1,110건에 수입은 37건이었다(<a class="cite" href="#src-niko">Niko Partners</a>).</p>
+        <p class="hit">한국에 닿는 경로: 한국 구글플레이 매출 상위 20개 중 8개가 중국계이고, 2026년 1월 중국산이 주도하는 4X 전략 장르의 매출이 처음 MMORPG를 앞섰다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 중국 시장 진출 기회와 안방 경쟁이 동시에 커진다.</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>양면</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i9">09</a><a href="#i11">11</a></span></div></li>
+      <li id="i3" class="top"><span class="rk">03</span><div><span class="cat">공급망·원가</span><h3>메모리 가격과 하드웨어 가격 인상</h3>
+        <p>AI 데이터센터 수요로 메모리 제조사가 고부가 제품에 생산을 몰면서 소비자 기기용 메모리가 부족해졌다(<a class="cite" href="#src-bnn">BNN Bloomberg</a>). TrendForce는 메모리가 소니·마이크로소프트 콘솔 원가의 35%를 넘을 것으로 보고 2026년 콘솔 출하 전망을 −4.4%로 낮췄다(<a class="cite" href="#src-trendforce">TrendForce</a>). 소니는 4월 PS5 미국 가격을 649.99달러로 100달러 올렸고(<a class="cite" href="#src-bnn">BNN Bloomberg</a>), 닌텐도는 스위치 2를 500달러로 올리며 메모리와 관세로 약 1천억 엔의 추가 비용을 반영했다(<a class="cite" href="#src-engadget">Engadget</a>).</p>
+        <p class="hit">한국에 닿는 경로: 메모리 가격 상승은 한국 메모리 업체에는 이익이고, 콘솔 보급을 늦춰 콘솔 게임을 내는 개발사에는 비용이다. 반도체와 게임이 같은 원인으로 반대 방향의 영향을 받는 2차 파급이다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>2026~2027</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i10">10</a></span></div></li>
+      <li id="i4"><span class="rk">04</span><div><span class="cat">플랫폼·경쟁법</span><h3>앱마켓 수수료와 결제 개방</h3>
+        <p>미국 법원은 2025년 4월 애플이 외부 결제 링크에 수수료를 받지 못하게 했고, 연방대법원은 2026년 애플의 집행정지 요청을 기각한 뒤 법정모욕 쟁점만 심리하기로 했다(<a class="cite" href="#src-wiki">Wikipedia</a>). 일본 스마트폰 경쟁촉진법은 2025년 12월 18일 전면 시행됐지만, 애플은 외부 결제에도 최대 21%, 구글은 10~20%의 수수료를 받는다(<a class="cite" href="#src-abe">Abe Legal</a>). Newzoo 조사에서 스튜디오의 96%가 웹 상점을 운영하거나 계획하고 있다(<a class="cite" href="#src-newzoo">Newzoo</a>).</p>
+        <p class="hit">한국에 닿는 경로: 모바일 매출이 59%인 한국 게임사에 수수료는 가장 큰 단일 비용 항목 중 하나다(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>). 다만 법이 결제를 열어도 플랫폼이 새 수수료로 되찾는 사례가 많아, 실제 마진 개선 폭은 회사별 웹 결제 전환율에 달렸다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>2026~2027</span><span><b>방향</b>기회</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i11">11</a></span></div></li>
+      <li id="i5"><span class="rk">05</span><div><span class="cat">규제·소비자 보호</span><h3>확률형 아이템과 가상화폐 규제</h3>
+        <p>한국은 2025년 8월부터 확률형 아이템 정보를 고의로 틀리게 표시하면 피해액의 최대 3배를 배상하고, 고의가 없었다는 입증 책임을 사업자가 지게 했다(<a class="cite" href="#src-ddaily">디지털데일리</a>). 2026년 10월 국회를 통과한 개정법은 해외 사업자의 국내대리인 책임을 늘리고, 확률 표시 시정명령을 어기면 게임을 내릴 수 있게 했다(<a class="cite" href="#src-lawtimes">법률신문</a>). EU 집행위원회가 11월 11일 낸 디지털공정법안은 유료 확률형 아이템의 확률 공개, 미성년자 대상 판매 금지, 가상화폐 아이템의 실제 가격 표시를 요구하고, 위반 시 세계 매출의 최대 6%까지 과징금을 매길 수 있다(<a class="cite" href="#src-liaise">Liaise</a>).</p>
+        <p class="hit">한국에 닿는 경로: EU 법안은 PEGI 12·16처럼 18세 미만 등급 게임을 미성년자 대상으로 본다(<a class="cite" href="#src-liaise">Liaise</a>). 확률형 아이템 비중이 큰 한국식 수익 모델은 유럽 진출 때 설계를 바꿔야 할 가능성이 높다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>2027~2028</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i6">06</a><a href="#i11">11</a></span></div></li>
+      <li id="i6"><span class="rk">06</span><div><span class="cat">규제·아동 보호</span><h3>아동 보호와 연령 확인</h3>
+        <p>로블록스는 2026년 1월부터 전 세계 이용자에게 채팅 사용 전 연령 확인을 요구했다(<a class="cite" href="#src-aa">Anadolu</a>). 튀르키예(2024년), 카타르·이라크(2025년), 러시아(2025년 12월), 이집트(2026년 2월) 등이 로블록스를 차단했고, 미국에서는 텍사스 주 법무장관이 소송을 냈으며 수십 건의 소송이 병합됐다(<a class="cite" href="#src-aa">Anadolu</a>). EU 법안도 미성년자에게 유료 재화 구매를 기본으로 꺼 두도록 요구한다(<a class="cite" href="#src-liaise">Liaise</a>).</p>
+        <p class="hit">한국에 닿는 경로: 아동 보호는 플랫폼형 게임의 성장 속도를 직접 늦추는 규제다. 이용자 연령층이 낮은 게임일수록 연령 확인 비용과 이용자 이탈을 함께 떠안는다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i5">05</a></span></div></li>
+      <li id="i7"><span class="rk">07</span><div><span class="cat">기술</span><h3>생성형 AI: 개발비 절감과 대체 우려</h3>
+        <p>2026년 1월 30일 구글이 문장 입력만으로 실시간 3D 세계를 만드는 '프로젝트 지니'를 공개하자 테이크투는 약 10%, 로블록스는 12% 이상, 유니티는 21% 떨어졌다(<a class="cite" href="#src-reuters">Reuters</a>). 업계 내부의 시각은 엇갈린다. 개발자의 36%가 업무에 생성형 AI를 쓰지만, 52%는 AI가 업계에 부정적이라고 답해 전년(30%)보다 크게 늘었다(<a class="cite" href="#src-gdc">GDC</a>).</p>
+        <p class="hit">한국에 닿는 경로: 대규모 인력을 쓰는 MMORPG 개발은 AI로 비용을 줄일 여지가 크다. 반대로 AI로 콘텐츠 생산비가 낮아지면 소규모 경쟁작이 늘어 IP가 없는 회사의 차별성이 약해진다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>양면</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i11">11</a></span></div></li>
+      <li id="i8"><span class="rk">08</span><div><span class="cat">자본·M&amp;A</span><h3>국부펀드와 대형 거래의 재편</h3>
+        <p>EA는 사우디 국부펀드(PIF), 실버레이크, 어피니티 파트너스에 550억 달러, 주당 210달러에 팔려 2026년 8월 비상장 회사가 됐다. 사모펀드 인수로는 사상 최대이고 약 200억 달러를 차입했다(<a class="cite" href="#src-ap">AP</a>). 텐센트는 2025년 11월 유비소프트의 핵심 IP를 묶은 자회사 '반티지 스튜디오'에 11억6천만 유로를 투자했다(<a class="cite" href="#src-logic">The Logic</a>).</p>
+        <p class="hit">한국에 닿는 경로: 대형 IP는 국가 자본과 중국 빅테크 쪽으로 모이고 있다. 한국 게임사 지분을 가진 해외 전략적 투자자의 행보가 지배구조와 해외 유통에 직접 영향을 준다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>양면</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i2">02</a></span></div></li>
+      <li id="i9"><span class="rk">09</span><div><span class="cat">통상</span><h3>한중 FTA 후속 협상과 판호의 비차별</h3>
+        <p>한중 정상은 2026년 11월 18일 FTA 서비스·투자 분야 후속 협상의 실질 타결을 발표했다. 산업통상자원부에 따르면 중국은 게임과 영화에 최혜국 대우를 약속했고, 온라인 게임 사전 심의에 비차별 원칙을 적용하기로 했다. 중국 통상협정에 이런 조항이 들어간 것은 처음이다(<a class="cite" href="#src-inven">인벤글로벌</a>). 11월 30일 수입 판호 7건에는 한국 IP 게임이 포함됐다(<a class="cite" href="#src-inven">인벤글로벌</a>).</p>
+        <p class="hit">한국에 닿는 경로: 비차별 원칙이 실제 발급 건수로 이어지는지가 관건이다. 2017년 이후 한국 게임의 판호는 정치 관계에 따라 끊기고 재개되기를 반복했다 [확인 필요]. 조약 문구가 이 패턴을 바꿀 수 있는지는 06번 섹션의 질문이다.</p></div>
+        <div class="meta"><span><b>시점</b>2027</span><span><b>방향</b>기회</span><span class="lk"><b>연결</b><a href="#i2">02</a><a href="#i11">11</a></span></div></li>
+      <li id="i10"><span class="rk">10</span><div><span class="cat">통상·관세</span><h3>미국 관세와 하드웨어 공급망</h3>
+        <p>미국은 2026년 1월 AI 칩에 25% 관세를 매겼고, 8월에는 콘솔을 포함한 완제품 전자기기로 반도체 관세를 넓히는 방안이 검토됐다(<a class="cite" href="#src-cb">Crypto Briefing</a>). 2월에는 연방대법원이 일부 관세에 위법 판결을 내렸다(<a class="cite" href="#src-cb">Crypto Briefing</a>). 업계 경영진의 38%가 미국 관세가 비용이나 매출에 영향을 준다고 답했다(<a class="cite" href="#src-gdc">GDC</a>).</p>
+        <p class="hit">한국에 닿는 경로: 관세는 메모리 가격과 겹쳐 하드웨어 가격을 더 올린다. 콘솔·PC 게임 비중을 늘리려는 한국 게임사에는 보급 기기 수가 줄어드는 리스크다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>2026~2027</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i1">01</a><a href="#i3">03</a></span></div></li>
+      <li id="i11"><span class="rk">11</span><div><span class="cat">수익 구조</span><h3>한국식 모바일 수익 모델의 압박</h3>
+        <p>2024년 한국 게임시장의 59.0%가 모바일이고 콘솔은 5.0%에 그친다(<a class="cite" href="#src-kocca">콘텐츠진흥원</a>). 국내 모바일 게임 다운로드는 2025년 하반기 약 2억1천만 건으로 21% 줄었다(<a class="cite" href="#src-tomato">뉴스토마토</a>). 2026년 국내 상장 게임주는 7월까지 크래프톤 −1.4%, 펄어비스 −12.0%, 넷마블 −23.5%로 흐름이 엇갈렸다(<a class="cite" href="#src-etoday">이투데이</a>).</p>
+        <p class="hit">한국에 닿는 경로: 확률형 아이템 규제(05), 중국 4X 게임의 공세(02), 수수료(04)가 모두 모바일 RPG 수익 모델에 모인다. PC·콘솔과 해외로 매출을 옮기는 속도가 기업 간 차이를 만든다 [추정].</p></div>
+        <div class="meta"><span><b>시점</b>진행 중</span><span><b>방향</b>리스크</span><span class="lk"><b>연결</b><a href="#i2">02</a><a href="#i4">04</a><a href="#i5">05</a><a href="#i7">07</a><a href="#i9">09</a></span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="map">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>쟁점 연결 지도</h2><p>왼쪽은 외부 동인, 가운데는 국가 정책과 규제, 오른쪽은 시장과 기업에 나타나는 결과다. 쟁점을 가리키거나 누르면 연결된 고리만 남는다.</p></div>
+    <div class="prose">
+      <p>지도의 끝점은 두 개다. 하나는 01번 '이용자 정체와 대작·IP 집중'이다. 메모리 가격(03)과 관세(10)가 하드웨어 보급을 늦추고, AI(07)와 대형 자본 거래(08)가 제작비와 IP 소유 구조를 바꾸면서 몫이 큰 IP에 더 몰린다. 다른 하나는 11번 '한국식 모바일 수익 모델의 압박'이다. 중국의 판호 확대와 해외 공세(02), 확률형 아이템 규제(05)가 이 구조를 직접 누르고, 앱마켓 결제 개방(04)과 한중 FTA의 비차별 조항(09)은 반대 방향에서 숨통을 틔운다.</p>
+      <p>가운데 열의 다섯 쟁점이 모두 국가의 결정이라는 점이 이 산업의 특징이다. 판호는 중국 정부가, 수수료는 미국 법원과 일본·EU 입법자가, 확률형 아이템과 아동 보호는 각국 소비자 보호 당국이 정한다. 결국 2027년 이후 게임사의 실적은 신작 흥행만큼이나 '어느 나라 규칙 안에서 돈을 버는가'로 갈린다고 본다 [추정].</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>연결 고리 지도</h3><span class="dm">화살표 방향은 영향의 방향 · 굵은 테두리는 상위 3개 쟁점</span></div>
+      <div class="flow-scroll map" id="mapwrap"><svg id="issuemap" viewBox="0 0 1100 500" role="img" aria-label="게임 산업 쟁점 연결 지도"></svg></div>
+      <ul class="edges" id="edges"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="players">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>국가별 위치와 정책 수단</h2><p>게임에서 각국이 어떤 위치에 있고 어떤 정책 수단을 쓰는지 정리했다. 기업 분석 대상이 아닌 주요 기업도 이 표에 넣었다.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>국가·지역</th><th>시장 위치</th><th>주요 기업 (상장 여부)</th><th>정책 수단</th><th>한국과의 관계</th></tr></thead>
+      <tbody>
+        <tr><td>중국</td><td class="ph-cell">2024년 세계 1위(24.2%), 2026년 +12.6% 전망 (<a class="cite" href="#src-tomato">뉴스토마토</a>, <a class="cite" href="#src-newzoo">Newzoo</a>)</td><td class="ph-cell">Tencent, NetEase (상장), HoYoverse(miHoYo), Lilith (비상장)</td><td class="ph-cell">판호 발급, 미성년자 이용 제한, 해외 진출 장려 (<a class="cite" href="#src-niko">Niko Partners</a>, <a class="cite" href="#src-cadpa">CADPA</a>)</td><td class="ph-cell">한국 수출의 29.7%가 향하는 시장이자 국내 시장의 최대 경쟁자 (<a class="cite" href="#src-kocca">콘텐츠진흥원</a>)</td></tr>
+        <tr><td>미국</td><td class="ph-cell">2024년 세계 2위(20.9%), 북미 2026년 +5.8% (<a class="cite" href="#src-tomato">뉴스토마토</a>, <a class="cite" href="#src-newzoo">Newzoo</a>)</td><td class="ph-cell">Microsoft, Take-Two, Roblox (상장), EA, Epic, Valve (비상장)</td><td class="ph-cell">법원 판결로 앱마켓 결제 개방, 관세, 주별 아동 보호 소송 (<a class="cite" href="#src-wiki">Wikipedia</a>, <a class="cite" href="#src-cb">Crypto Briefing</a>, <a class="cite" href="#src-aa">Anadolu</a>)</td><td class="ph-cell">한국 수출의 19.5%(북미), 콘솔·PC 진출의 핵심 시장 (<a class="cite" href="#src-kocca">콘텐츠진흥원</a>)</td></tr>
+        <tr><td>일본</td><td class="ph-cell">2026년 −1.9% 전망, 한국 수출의 8.3% (<a class="cite" href="#src-newzoo">Newzoo</a>, <a class="cite" href="#src-kocca">콘텐츠진흥원</a>)</td><td class="ph-cell">Sony, Nintendo, Capcom, Bandai Namco, Nexon (상장)</td><td class="ph-cell">스마트폰 경쟁촉진법 2025년 12월 시행 (<a class="cite" href="#src-abe">Abe Legal</a>)</td><td class="ph-cell">콘솔 플랫폼 보유국, 중국 게임의 2위 해외 시장 (<a class="cite" href="#src-cadpa">CADPA</a>)</td></tr>
+        <tr><td>한국</td><td class="ph-cell">2024년 세계 4위(7.2%), 국내 23조8,515억 원 (<a class="cite" href="#src-kocca">콘텐츠진흥원</a>)</td><td class="ph-cell">크래프톤, 펄어비스, 엔씨소프트, 넷마블 (상장), 넥슨 (도쿄 상장)</td><td class="ph-cell">확률형 아이템 3배 배상, 국내대리인 강화, 한중 FTA 후속 협상 (<a class="cite" href="#src-ddaily">디지털데일리</a>, <a class="cite" href="#src-lawtimes">법률신문</a>, <a class="cite" href="#src-inven">인벤글로벌</a>)</td><td class="ph-cell">—</td></tr>
+        <tr><td>EU</td><td class="ph-cell">유럽 2026년 +7.5% 전망 (<a class="cite" href="#src-newzoo">Newzoo</a>)</td><td class="ph-cell">Ubisoft, CD Projekt (상장), Vantage Studios (텐센트 지분)</td><td class="ph-cell">디지털공정법안: 확률형 아이템·가상화폐·미성년자 규제, 최대 6% 과징금 (<a class="cite" href="#src-liaise">Liaise</a>)</td><td class="ph-cell">확률형 아이템 수익 모델의 진출 장벽</td></tr>
+        <tr><td>사우디·걸프</td><td class="ph-cell">국부펀드가 대형 게임사 인수 (<a class="cite" href="#src-ap">AP</a>)</td><td class="ph-cell">EA, Savvy Games (PIF 소유)</td><td class="ph-cell">국가 자본 투자, 로블록스 등 채팅 제한·차단 (<a class="cite" href="#src-ap">AP</a>, <a class="cite" href="#src-aa">Anadolu</a>)</td><td class="ph-cell">한국 게임사의 잠재 투자자이자 신흥 시장</td></tr>
+        <tr><td>인도</td><td class="ph-cell">신흥 모바일 이용자 공급지 (<a class="cite" href="#src-newzoo">Newzoo</a>)</td><td class="ph-cell">현지 상장 게임사는 소수</td><td class="ph-cell">2025년 8월 현금 걸린 게임 금지, e스포츠는 육성 (<a class="cite" href="#src-campaign">Campaign Asia</a>, <a class="cite" href="#src-pgbiz">PocketGamer.biz</a>)</td><td class="ph-cell">한국 게임의 성장 시장, 국가 안보 이유의 차단 이력 [확인 필요]</td></tr>
+        <tr><td>튀르키예·러시아·중동 일부</td><td class="ph-cell">아동 보호·검열 이유의 플랫폼 차단 (<a class="cite" href="#src-aa">Anadolu</a>)</td><td class="ph-cell">—</td><td class="ph-cell">국가 단위 접속 차단 (<a class="cite" href="#src-aa">Anadolu</a>)</td><td class="ph-cell">플랫폼형 게임의 국가별 접근권 리스크</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="calendar">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>앞으로의 일정</h2><p>날짜가 정해진 사건부터 장기 목표까지 순서대로 나열했다.</p></div>
+    <ul class="tl">
+      <li class="lead"><span class="dt">매월 말</span><div><b>중국 국가신문출판서 판호 발급 목록</b><small>2026년 연간 2,000건 돌파 여부, 수입 판호 중 한국 게임 수 (<a class="cite" href="#src-niko">Niko Partners</a>)</small></div></li>
+      <li><span class="dt">2026~27년 회기</span><div><b>미국 연방대법원, 애플 대 에픽 심리</b><small>법정모욕 쟁점, 하급심은 적정 수수료 산정 중 (<a class="cite" href="#src-wiki">Wikipedia</a>)</small></div></li>
+      <li class="lead"><span class="dt">2027년 상반기</span><div><b>한국 개정 게임산업법 시행</b><small>2026-10-01 국회 통과, 공포 후 6개월. 국내대리인 재지정, 확률 표시 위반 게임 차단 (<a class="cite" href="#src-lawtimes">법률신문</a>)</small></div></li>
+      <li><span class="dt">2027년</span><div><b>한중 FTA 후속 협상 서명·발효 절차</b><small>게임 최혜국 대우, 온라인 게임 심의 비차별 (<a class="cite" href="#src-inven">인벤글로벌</a>) [일정 추정]</small></div></li>
+      <li><span class="dt">2027~2028년</span><div><b>EU 디지털공정법안 의회·이사회 논의</b><small>발효 12개월 뒤 적용 (<a class="cite" href="#src-liaise">Liaise</a>)</small></div></li>
+      <li><span class="dt">2027년 3월경</span><div><b>닌텐도 회계연도 마감, 스위치 2 판매 목표 1,650만 대</b><small>전년 1,986만 대 (<a class="cite" href="#src-engadget">Engadget</a>)</small></div></li>
+      <li><span class="dt">2030년</span><div><b>중국 게임시장 598억 달러 전망</b><small>2025~30년 연평균 2.9% (<a class="cite" href="#src-niko">Niko Partners</a>)</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec alt" id="ipe">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>정치·제도적 기회와 리스크</h2><p>국제정치경제 관점의 질문을 하나씩 논의하고, 결론을 산업 단위의 예측으로 정리한다. 결론이 난 질문은 위에 예측과 요인 연결도로 쌓고, 아직 논의 전인 질문은 아래 카드로 둔다.</p></div>
+    <h3 class="pol-sub">논의할 질문</h3>
+    <div class="cards">
+      <div class="rcard"><span class="chip risk">02 · 09</span><h3>판호는 통상 수단인가</h3><p>중국의 판호는 문화 검열인가, 국가 간 관계를 조절하는 무역 장벽인가. 한중 FTA의 비차별 조항은 판호를 조약의 틀 안에 넣는 첫 시도다. 조약 문구가 정치적 신호에 따라 발급을 끊고 잇는 관행을 실제로 바꿀 수 있는가.</p><span class="src">추가 조사: 2017년 이후 한국 게임 판호 발급 연표, FTA 후속 협상 조문, 중국의 다른 통상협정 문화 조항</span></div>
+      <div class="rcard"><span class="chip opp">04</span><h3>플랫폼 권력과 국가의 규칙 경쟁</h3><p>미국은 법원이, EU와 일본은 입법이, 한국은 2021년 인앱결제 강제 금지법이 앱마켓 결제를 열었다. 그런데 플랫폼은 새 수수료로 몫을 되찾고 있다. 각국 규칙의 차이는 게임사의 결제 전략을 국가별로 쪼개는가.</p><span class="src">추가 조사: 국가별 외부 결제 수수료 표, 한국 인앱결제법 이후 실제 수수료 변화</span></div>
+      <div class="rcard"><span class="chip risk">05 · 06</span><h3>디지털 소비자 보호의 브뤼셀 효과</h3><p>EU의 확률형 아이템·미성년자 규칙이 GDPR처럼 사실상의 세계 표준이 되는가. 그렇다면 한국의 3배 배상 제도보다 EU의 설계 기준이 한국 게임의 수익 모델을 더 크게 바꿀 수 있다.</p><span class="src">추가 조사: 벨기에·네덜란드 확률형 아이템 금지 이후 매출 변화, 글로벌 게임사의 EU 대응 공시</span></div>
+      <div class="rcard"><span class="chip mit">08</span><h3>국가 자본과 문화 산업</h3><p>사우디 PIF의 EA 인수와 텐센트의 해외 지분 확대는 투자인가, 소프트파워 전략인가. 국가 자본이 IP를 소유할 때 콘텐츠, 데이터, 고용에는 어떤 조건이 붙는가.</p><span class="src">추가 조사: 미국 외국인투자심의(CFIUS) 게임 사례, Savvy Games 투자 목록, 텐센트 해외 지분 현황</span></div>
+      <div class="rcard"><span class="chip risk">03 · 10</span><h3>하드웨어 공급망의 지정학</h3><p>AI 투자로 생긴 메모리 부족과 미국의 반도체 관세는 게임 기기 가격을 함께 올린다. 메모리를 파는 한국과 기기를 파는 일본·미국 사이에서 이익과 비용이 어떻게 나뉘는가. 반도체 업종 분석과 이어지는 질문이다.</p><span class="src">추가 조사: 메모리 계약 가격 추이, 콘솔 원가 구성, 관세 적용 품목 고시</span></div>
+      <div class="rcard"><span class="chip mit">07</span><h3>AI, 노동, 저작권</h3><p>생성형 AI가 게임 제작 노동을 대체할 때 각국의 저작권·노동 규칙은 누구 편인가. 학습 데이터와 성우·아티스트 권리 분쟁이 개발비 절감 효과를 얼마나 상쇄하는가.</p><span class="src">추가 조사: 미국 성우 노조 AI 합의, 한국·EU AI 저작권 지침, 게임사의 AI 활용 공시</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="apply">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>기업 분석 점검표</h2><p>앞의 쟁점이 개별 게임 기업의 숫자에서 어디에 나타나는지 정리했다. 산업 단위의 분석이지만, 개별 기업을 분석할 때 어떤 항목과 자료를 보면 되는지 참고할 수 있도록 쟁점별로 묶었다.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>쟁점</th><th>기업 분석에서 확인할 것</th><th>확인할 숫자·자료</th></tr></thead>
+      <tbody>
+        <tr><td>01 이용자 정체·대작 집중</td><td class="ph-cell">매출 상위 1~3개 게임의 비중, 신작 일정과 흥행 의존도, 인력 구조조정</td><td class="ph-cell">게임별 매출, 출시 일정, 인건비·인원 추이</td></tr>
+        <tr><td>02 중국</td><td class="ph-cell">중국 매출 비중(로열티 포함), 판호 보유 게임, 국내 시장에서 중국 경쟁작과의 겹침</td><td class="ph-cell">지역별 매출, 판호 목록, 앱 매출 순위</td></tr>
+        <tr><td>03 메모리·하드웨어</td><td class="ph-cell">하드웨어 매출 비중과 원가율, 콘솔 판매에 연동된 소프트웨어 매출</td><td class="ph-cell">부문별 원가율, 기기 판매 대수와 가이던스</td></tr>
+        <tr><td>04 앱마켓 수수료</td><td class="ph-cell">지급수수료 비중, 웹 상점·외부 결제 전환율</td><td class="ph-cell">지급수수료/매출, 결제 경로별 매출</td></tr>
+        <tr><td>05 확률형 아이템</td><td class="ph-cell">확률형 아이템 매출 의존도, EU 매출과 이용 등급, 관련 소송·제재</td><td class="ph-cell">사업 모델별 매출, 지역별 매출, 소송 공시</td></tr>
+        <tr><td>06 아동 보호</td><td class="ph-cell">미성년 이용자 비중, 연령 확인 도입 후 이용 지표 변화, 국가별 차단</td><td class="ph-cell">일간 이용자, 연령대 구성, 규제 공시</td></tr>
+        <tr><td>07 AI</td><td class="ph-cell">AI 활용 개발 사례와 비용 효과, 엔진·도구 의존</td><td class="ph-cell">연구개발비, 개발 인원 대비 출시 속도</td></tr>
+        <tr><td>08 자본 재편</td><td class="ph-cell">해외 전략적 투자자 지분, 인수·피인수 가능성, 보유 지분 이익 의존</td><td class="ph-cell">주주 구성, 지분법 손익, 투자 자산</td></tr>
+        <tr><td>09·10 통상</td><td class="ph-cell">한중 판호 비차별 수혜 게임, 미국 관세에 노출된 하드웨어·패키지 매출</td><td class="ph-cell">중국 출시 예정작, 미국 매출과 실물 유통 비중</td></tr>
+        <tr><td>11 한국식 수익 모델</td><td class="ph-cell">모바일·PC·콘솔 매출 구성, 해외 매출 비중의 변화</td><td class="ph-cell">플랫폼별 매출, 해외 매출 비중 추이</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="src">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>출처</h2></div>
+    <div class="ph"><span class="lab">주요 출처 · 필자 계산은 따로 표기</span><ul class="srcs">
+      <li id="src-newzoo"><b>Newzoo</b>: <a href="https://www.archyde.com/newzoo-forecasts-216-9b-global-games-revenue-for-2026/">2026년 11월 전망 2,169억 달러, Archyde 보도 (2026-12-08)</a>, <a href="https://gamedev.net/news/5273-newzoo-global-games-market-to-generate-2139bn-in-2026-up-61-yoy/">2026년 8월 전망과 사업 모델·웹 상점 조사, GameDev.net 보도</a></li>
+      <li id="src-cadpa"><b>CADPA</b>: <a href="https://www.invenglobal.com/articles/24349/chinas-gaming-market-h1-2026-revenue-exceeds-39-trillion-user-base-surpasses-600-million">2026년 상반기 중국 게임산업 보고서, 인벤글로벌 보도 (2026-07-30)</a></li>
+      <li id="src-pgbiz"><b>PocketGamer.biz</b>: <a href="https://www.pocketgamer.biz/china-takes-40-of-global-mobile-games-revenue-as-us-share-falls-to-165/">중국, 세계 상위 100 모바일 게임 매출의 40% (Sensor Tower·Bloomberg 인용, 2026-11-11)</a>, <a href="https://www.pocketgamer.biz/india-bans-real-money-games-but-looks-to-legitimise-esports-as-competitive-sport">인도, 현금 걸린 게임 금지와 e스포츠 육성 (2025-08-21)</a></li>
+      <li id="src-trendforce"><b>TrendForce</b>: <a href="https://www.trendforce.com/presscenter/news/20251202-12811.html">메모리 가격 급등, 2026년 콘솔 출하 전망 하향 (2025-12-02)</a></li>
+      <li id="src-kocca"><b>콘텐츠진흥원</b>: <a href="https://sports.khan.co.kr/article/202603251522003">2025 대한민국 게임백서, 스포츠경향 보도 (2026-03-25)</a></li>
+      <li id="src-respawn"><b>Outlook Respawn</b>: <a href="https://respawn.outlookindia.com/gaming/gaming-news/china-approves-1771-games-in-2025-highest-since-2018">중국 2025년 판호 1,771건, 2018년 이후 최다</a></li>
+      <li id="src-niko"><b>Niko Partners</b>: <a href="https://substack.nikopartners.com/p/china-approves-197-video-games-in">2026년 7월 판호 197건과 연간 전망</a>, <a href="https://gamesbeat.com/exclusive-chinas-game-market-expected-to-grow-4-in-2026-and-hit-59-8b-by-2030-niko-partners/">중국 게임시장 2025년 518억 달러, 2030년 598억 달러 전망, GamesBeat 보도 (2026-09-14)</a></li>
+      <li id="src-bnn"><b>BNN Bloomberg</b>: <a href="https://www.bnnbloomberg.ca/business/2026/03/27/sony-to-hike-playstation-5-prices-again-as-memory-chip-costs-surge/">소니, 메모리 비용으로 PS5 가격 재인상 (2026-03-27)</a></li>
+      <li id="src-engadget"><b>Engadget</b>: <a href="https://engadget.com/2167631/nintendo-raises-switch-2-prices">닌텐도, 스위치 2 가격 인상과 판매 목표 (2026-05-08)</a></li>
+      <li id="src-forbes"><b>Forbes</b>: <a href="https://www.forbes.com/sites/antoniopequenoiv/2026/11/20/gta-6-raked-in-38-billion-sales-on-first-day-the-largest-entertainment-launch-ever/">GTA VI 첫날 매출 37억9천만 달러, Take-Two 집계 (2026-11-20)</a></li>
+      <li id="src-tomato"><b>뉴스토마토</b>: <a href="https://newstomato.com/ReadNews.aspx?no=1318643">C공습 직면 K게임, 국내 모바일 매출 상위 중국계 8개 (2026-10-30)</a></li>
+      <li id="src-ddaily"><b>디지털데일리</b>: <a href="https://www.ddaily.co.kr/page/view/2025012113181377521">확률 표시 위반 시 3배 배상, 2025년 8월 1일 시행</a></li>
+      <li id="src-liaise"><b>Liaise</b>: <a href="https://www.liaiseadvocaten.nl/en/digital-fairness-act-video-games/">EU 디지털공정법안과 게임: 확률형 아이템·가상화폐 (2026-11)</a></li>
+      <li id="src-inven"><b>인벤글로벌</b>: <a href="https://www.invenglobal.com/articles/29276/china-grants-7-import-game-licenses-including-titles-based-on-mgames-ghost-online-and-actoz-softs-la-tale-ips">중국 수입 판호 7건과 한중 FTA 후속 협상 게임 조항 (2026-11-30)</a></li>
+      <li id="src-gdc"><b>GDC</b>: <a href="https://www.businesswire.com/news/home/20260129438528/en/2026-State-of-the-Game-Industry-Report-Reveals-Widening-Effect-of-Layoffs-Broader-Perspectives-on-Generative-AI-Unionization-Tariffs-and-More">2026 게임산업 현황 조사 (2026-01-29)</a></li>
+      <li id="src-wiki"><b>Wikipedia</b>: <a href="https://en.wikipedia.org/wiki/Epic_Games_v._Apple">Epic Games v. Apple 소송 경과</a></li>
+      <li id="src-abe"><b>Abe Legal</b>: <a href="https://abe-legal.jp/en/news/smartphone-act-implementation-2026">일본 스마트폰 경쟁촉진법 시행과 애플·구글 수수료</a></li>
+      <li id="src-pcgamer"><b>PC Gamer</b>: <a href="https://www.pcgamer.com/software/platforms/steam-defies-ram-ageddon-and-the-ai-pocalypse-to-smash-through-a-new-concurrent-user-record-and-ill-see-you-back-here-in-like-4-months-when-it-somehow-does-it-again">스팀 동시 접속자 4,204만 명 기록 (2026-01-12)</a></li>
+      <li id="src-etoday"><b>이투데이</b>: <a href="https://www.etoday.co.kr/news/view/2607209">실적은 뛰는데 주가는 바닥인 게임주 (2026-07-24)</a></li>
+      <li id="src-lawtimes"><b>법률신문</b>: <a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=228326">국내외 게임사업자 이용자 보호 의무 강화 게임산업법 개정안 통과 (2026-10)</a></li>
+      <li id="src-aa"><b>Anadolu</b>: <a href="https://www.aa.com.tr/en/science-technology/explainer-global-backlash-grows-against-roblox-over-risks-to-children/3827266">로블록스에 대한 세계적 반발과 국가별 차단 (2026-02-11)</a></li>
+      <li id="src-reuters"><b>Reuters</b>: <a href="https://www.thestar.com.my/tech/tech-news/2026/01/31/videogame-stocks-slide-on-google039s-ai-model-that-turns-prompts-into-playable-worlds">구글 지니 공개 후 게임주 하락, The Star 게재 (2026-01-31)</a></li>
+      <li id="src-ap"><b>AP</b>: <a href="https://abc7.com/post/video-game-giant-electronic-arts-closes-55-billion-go-private-sale-business/19631707/">EA, 550억 달러 비상장화 완료, ABC7 게재 (2026-08)</a></li>
+      <li id="src-logic"><b>The Logic</b>: <a href="https://thelogic.co/briefing/ubisoft-closes-e1-16b-tencent-deal-in-wake-of-belated-earnings-report/">유비소프트, 텐센트 11억6천만 유로 거래 완료 (2025-11-21)</a></li>
+      <li id="src-cb"><b>Crypto Briefing</b>: <a href="https://cryptobriefing.com/trump-video-game-hardware-tariffs-2026/">콘솔 하드웨어 관세 검토, Politico 인용 (2026-08-27)</a></li>
+      <li id="src-campaign"><b>Campaign Asia</b>: <a href="https://www.campaignasia.com/article/india-clears-online-gaming-bill-that-bans-real-money-gaming/504370">인도, 현금 걸린 게임 금지 법안 통과 (2025-08)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 산업 기초 · 게임 · 2026-12-17 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* where the money comes from: stacked bars */
+const rows=[['세계 시장 기기별 비중, 2026 전망',[['모바일',56.3,'var(--bar-2)'],['PC',21.9,'var(--peri)'],['콘솔',21.8,'var(--bar)']],'모바일 1,221억, PC 474억, 콘솔 473억 달러.'],
+ ['중국 게임 해외 모바일 매출, 2026 상반기',[['미국',32.3,'var(--bar-2)'],['일본',14.1,'var(--bar)'],['한국',7.5,'var(--peri)'],['독·영·프',10.1,'var(--bar-3)'],['기타',36.0,'var(--raised)']],'한국은 중국 게임의 세 번째 해외 시장이다. 독일·영국·프랑스 합계 10.1%.'],
+ ['한국 게임 수출 지역, 2024',[['중국',29.7,'var(--peri)'],['동남아',20.6,'var(--bar)'],['북미',19.5,'var(--bar-2)'],['일본',8.3,'var(--bar-3)'],['기타',21.9,'var(--raised)']],'일본 8.3%, 기타(대만·유럽 등) 21.9%.']];
+$('shares').innerHTML=`<div class="stk">${rows.map(([t,segs,note])=>`<div class="stk-r"><span class="stk-t">${t}</span><div class="stk-b">${segs.map(([k,v,c])=>`<span class="sg" style="width:${v}%;background:${c}" title="${k} ${v}%">${v>=12?`<em${c==='var(--peri)'?' style="color:#fff"':''}>${k} ${v}%</em>`:v>=7?`<em${c==='var(--peri)'?' style="color:#fff"':''}>${v}</em>`:''}</span>`).join('')}</div><span class="stk-n">${note}</span></div>`).join('')}
+<div class="stk-lg"><span><i style="background:var(--peri)"></i>PC·한국 관련 강조</span><span><i style="background:var(--bar-2)"></i>최대 항목</span><span><i style="background:var(--bar)"></i>그 밖의 주요 항목</span><span><i style="background:var(--raised)"></i>기타</span></div></div>`;
+
+/* growth by region, 2026 */
+(function(){const d=[['중국',12.6],['유럽',7.5],['북미',5.8],['세계',7.6],['한국',-0.3],['일본',-1.9]];
+ const w=640,h=260,P={l:36,r:16,t:24,b:32},iw=w-P.l-P.r,ih=h-P.t-P.b,lo=-4,hi=14,y=x=>P.t+(1-(x-lo)/(hi-lo))*ih,bw=iw/d.length;let s='';
+ [-4,0,5,10].forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:${t===0?'var(--t3)':'var(--hair)'}"/>`+T(P.l-8,y(t)+4,t,{a:'end'});});
+ d.forEach(([n,v],i)=>{const x=P.l+bw*i+bw*.24,b=bw*.52,kr=n==='한국',all=n==='세계',top=Math.min(y(v),y(0)),ht=Math.abs(y(v)-y(0));
+  const f=kr?'var(--peri)':all?'var(--bar-2)':v<0?'var(--risk)':'var(--bar)';
+  s+=`<rect x="${x}" y="${top}" width="${b}" height="${Math.max(ht,2)}" rx="4" style="fill:${f}"><title>${n} ${v>0?'+':''}${v}%</title></rect>`;
+  s+=T(x+b/2,v>=0?y(v)-8:y(v)+16,(v>0?'+':'')+v,{c:kr?'var(--peri-ink)':'var(--t2)',w:kr?500:400})+T(P.l+bw*i+bw/2,h-P.b+20,n,{f:'var(--f)'});});
+ $('growth').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="2026년 지역별 게임 시장 증가율 전망">${s}</svg><p class="cap">중국은 고정 환율 기준으로 +6.9%다. 미국은 북미에 포함되며 따로 공개되지 않았다(<a class="cite" href="#src-newzoo">Newzoo</a>).</p>`;})();
+
+/* korea and china platform lists */
+const kr=[['모바일',14.07,'59.0%',1],['PC',6.01,'25.2%'],['콘솔',1.18,'5.0%'],['아케이드',0.28,'1.2%']];
+$('kr').innerHTML=kr.map(([n,v,m,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v/14.07*100}%"></span></span><span class="vl">${fmt(v,2)}</span><span class="vl sm">${m}</span></li>`).join('');
+const cn=[['모바일',1352.1,'+7.9%'],['PC',452.9,'+27.9%',1],['웹',20.2,'−8.5%'],['콘솔',9.6,'−7.1%']];
+$('cn').innerHTML=cn.map(([n,v,m,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${Math.max(v/1352.1*100,1)}%"></span></span><span class="vl">${fmt(v,v<100?1:0)}</span><span class="vl sm">${m}</span></li>`).join('');
+
+/* outlook phases */
+(function(){const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+(s.slice(8,10)||1));
+ const a=D('2026-07-01'),b=D('2030-01-01'),w=1100,h=132,L=8,R=8,x=t=>L+(t-a)/(b-a)*(w-L-R);let g='';
+ const ph=[['2026-07-01','2027-07-01','대작 효과와 원가 압박','GTA VI가 성장을 끌고, 메모리가 기기 값을 올림','var(--risk-soft)','var(--t1)'],
+  ['2027-07-01','2029-01-01','규칙 집행기','한국 개정법·EU 디지털공정법·결제 개방이 실적에 반영','var(--peri-soft)','var(--peri-ink)'],
+  ['2029-01-01','2030-01-01','제작 구조 재편','AI 제작 도구 확산, IP 보유 여부로 격차 [추정]','var(--raised)','var(--t2)']];
+ ph.forEach(([s0,e0,t,d,bg,c])=>{const x0=x(D(s0)),x1=x(D(e0));g+=`<rect x="${x0+1}" y="26" width="${x1-x0-2}" height="58" rx="8" style="fill:${bg}"/>`+T(x0+14,50,t,{a:'start',f:'var(--f)',s:14,w:500,c})+T(x0+14,70,d,{a:'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+ ['2027','2028','2029'].forEach(y=>{g+=T(x(D(y+'-01-01')),16,y,{});});
+ [['2026-12-17','작성일','var(--t1)'],['2027-04-15','한국 개정 게임산업법 시행 무렵 [추정]','var(--risk)'],['2027-12-01','EU 디지털공정법 채택 목표 [추정]','var(--risk)']].forEach(([d0,l,c],i)=>{const xx=x(D(d0));
+  g+=`<line x1="${xx}" x2="${xx}" y1="86" y2="${92+i*13}" style="stroke:${c}" stroke-width="1.2" ${i?'':'stroke-dasharray="2 3"'}/>`+`<path d="M${xx-5},86 L${xx+5},86 L${xx},80 z" style="fill:${c}"/>`+T(xx+(i?4:-4),102+i*13,l,{a:i?'start':'end',f:'var(--f)',s:11.5,c:i?'var(--t1)':'var(--t2)'});});
+ $('phase').innerHTML=`<div class="flow-scroll ph"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="필자의 게임 산업 국면 전망, 2026년 하반기부터 2029년 말까지">${g}</svg></div>`;})();
+
+/* mini charts */
+const mini=(id,label,draw)=>{const w=360,h=200;$(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${draw(w,h)}</svg>`;};
+mini('m-mkt','세계 게임 시장 기기별 매출, 2025년과 2026년 전망',(w,h)=>{const P={l:36,r:84,t:20,b:26},d=[['2025',[113.3,43.6,44.7]],['2026E',[122.1,47.4,47.3]]],cols=['var(--bar-2)','var(--peri)','var(--bar)'],names=['모바일','PC','콘솔'],bw=(w-P.l-P.r)/d.length,y=v=>P.t+(1-v/240)*(h-P.t-P.b);let g='';
+ [0,80,160,240].forEach(v=>{g+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-6,y(v)+4,v*10,{a:'end',s:10});});
+ d.forEach(([l,vs],i)=>{const xx=P.l+bw*i+bw*.2,b=bw*.6;let acc=0;vs.forEach((v,k)=>{g+=`<rect x="${xx}" y="${y(acc+v)}" width="${b}" height="${y(acc)-y(acc+v)}" style="fill:${cols[k]}"><title>${l} ${names[k]} ${v*10}억 달러</title></rect>`;
+   if(i===1)g+=T(xx+b+8,(y(acc)+y(acc+v))/2+4,`${names[k]} ${fmt(v*10,0)}`,{a:'start',s:10,c:k===1?'var(--peri-ink)':'var(--t2)',f:'var(--f)'});acc+=v;});
+  const tot=vs.reduce((p,q)=>p+q,0);g+=T(xx+b/2,y(tot)-6,['2,016','2,169'][i],{s:10.5,c:i?'var(--t1)':'var(--t2)',w:i?500:400})+T(xx+b/2,h-P.b+16,l,{s:10});});return g;});
+mini('m-lic','중국 판호 연간 발급 수',(w,h)=>{const P={l:36,r:8,t:20,b:26},d=[['2018',2095,0],['2024',1400,0],['2025',1771,1],['2026.1~7',1147,2]],bw=(w-P.l-P.r)/d.length,y=v=>P.t+(1-v/2400)*(h-P.t-P.b);let g='';
+ [0,800,1600,2400].forEach(v=>{g+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-6,y(v)+4,fmt(v,0),{a:'end',s:10});});
+ d.forEach(([l,v,k],i)=>{const xx=P.l+bw*i+bw*.22,b=bw*.56;
+  if(k===2)g+=`<rect x="${xx}" y="${y(2000)}" width="${b}" height="${y(0)-y(2000)}" rx="3" style="fill:none;stroke:var(--peri);stroke-dasharray:3 3"/>`+T(xx+b/2,y(2000)-6,'2,000+ 전망',{s:9.5,c:'var(--peri-ink)'});
+  g+=`<rect x="${xx}" y="${y(v)}" width="${b}" height="${y(0)-y(v)}" rx="3" style="fill:${k?'var(--peri)':'var(--bar)'}"><title>${l} ${v}건</title></rect>`+(k===2?T(xx+b/2,y(v)+14,fmt(v,0),{s:10.5,c:'#fff',w:500}):T(xx+b/2,y(v)-6,fmt(v,0),{s:10.5,c:k?'var(--peri-ink)':'var(--t2)',w:k?500:400}))+T(xx+b/2,h-P.b+16,l,{s:10});});return g;});
+mini('m-hw','콘솔 미국 가격, 출시가 대비 인상률',(w,h)=>{const P={l:112,r:44,t:22,b:12},d=[['Xbox Series X',60,'$499 → +$300'],['PS5 디지털',50,'$399 → $599.99'],['PS5 디스크',30,'$499 → $649.99'],['스위치 2',11,'$449.99 → $499.99']],bh=(h-P.t-P.b)/d.length,x=v=>P.l+v/70*(w-P.l-P.r);let g='';
+ [0,30,60].forEach(v=>{g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${P.t-8}" y2="${h-P.b}" style="stroke:var(--hair)"/>`+T(x(v),P.t-10,v?'+'+v:'0',{s:10});});
+ d.forEach(([n,v,m],i)=>{const yy=P.t+bh*i+bh*.2,b=bh*.42;
+  g+=`<rect x="${x(0)}" y="${yy}" width="${x(v)-x(0)}" height="${b}" rx="3" style="fill:${i<3?'var(--risk)':'var(--bar-2)'}"><title>${n} +${v}%</title></rect>`+T(P.l-8,yy+b/2+1,n,{a:'end',f:'var(--f)',s:11.5,c:'var(--t1)'})+T(P.l-8,yy+b/2+14,m,{a:'end',s:9,c:'var(--t3)'})+T(x(v)+6,yy+b/2+4,'+'+v,{a:'start',s:10.5,c:i<3?'var(--risk-ink)':'var(--t2)',w:500});});return g;});
+
+/* issue map */
+const N={3:['메모리·하드웨어 가격','공급망·원가',60,50],7:['생성형 AI','기술',60,170],10:['미국 관세','통상·관세',60,290],8:['국부펀드·대형 거래','자본·M&A',60,410],
+ 2:['중국 판호·해외 공세','산업정책·경쟁',450,40],9:['한중 FTA 비차별','통상',450,135],4:['앱마켓 결제 개방','플랫폼·경쟁법',450,230],5:['확률형 아이템 규제','소비자 보호',450,325],6:['아동 보호·연령 확인','아동 보호',450,420],
+ 1:['이용자 정체·대작 집중','시장',840,110],11:['한국식 모바일 수익 모델','수익 구조',840,330]};
+const W=200,H=52,top3=[1,2,3];
+const E=[[3,1,'기기 값 인상이 콘솔 보급을 늦춤'],[10,1,'관세가 기기 가격을 더 올림'],[7,1,'제작비 구조 변화와 IP 집중'],[7,11,'MMORPG 개발비 절감 여지'],[8,1,'대형 IP가 국가 자본·빅테크로 모임'],[8,2,'텐센트의 해외 지분 확대'],
+ [2,1,'중국 신작이 같은 지갑을 두고 경쟁'],[2,11,'4X 중국 게임이 국내 매출 상위 잠식'],[9,2,'심의 비차별이 판호 발급에 작용'],[9,11,'중국 진출 재개가 매출원 분산'],
+ [4,1,'웹 상점으로 퍼블리셔 몫 확대'],[4,11,'수수료 절감이 모바일 마진 개선'],[5,11,'확률형 수익 모델 직접 규제'],[6,1,'미성년 이용 제한이 플랫폼 성장 제약'],[5,6,'EU 법안이 두 규제를 묶음']];
+const lanes={'3-1':[113,-6],'10-1':[212,10],'7-1':[204,2],'7-11':[302,0],'8-1':[398,14]};
+const pad=n=>String(n).padStart(2,'0');
+const c=n=>({x:N[n][2],y:N[n][3],cx:N[n][2]+W/2,cy:N[n][3]+H/2});
+function path(a,b){const A=c(a),B=c(b);
+ if(A.x===B.x){const sx=A.x+W,sy=A.cy,ex=B.x+W,ey=B.cy;return `M${sx},${sy} C${sx+44},${sy} ${ex+44},${ey} ${ex},${ey}`;}
+ if(A.x<400&&B.x>700){const [gy,off]=lanes[a+'-'+b];const sx=A.x+W,sy=A.cy,tx=B.x,ty=B.cy+off;
+  return `M${sx},${sy} C${sx+100},${sy} 340,${gy} 440,${gy} L660,${gy} C760,${gy} ${tx-80},${ty} ${tx},${ty}`;}
+ const sx=A.x+W,ex=B.x,sy=A.cy,ey=B.cy,m=(sx+ex)/2;
+ return `M${sx},${sy} C${m},${sy} ${m},${ey} ${ex},${ey}`;}
+let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--bar-2)"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--peri)"/></marker></defs>`;
+[['외부 동인',60],['국가 정책과 규제',450],['시장과 기업의 결과',840]].forEach(([t,x])=>{s+=T(x,22,t,{a:'start',f:'var(--f)',s:13,c:'var(--t2)',w:500});});
+E.forEach(([a,b,l],i)=>{s+=`<path class="edge" data-a="${a}" data-b="${b}" data-i="${i}" d="${path(a,b)}"><title>${pad(a)} → ${pad(b)}: ${l}</title></path>`;});
+Object.entries(N).forEach(([k,[t,cat,x,y]])=>{const tp=top3.includes(+k);
+ s+=`<g class="node${tp?' top':''}" data-n="${k}" tabindex="0" role="button" aria-label="${pad(k)} ${t}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="10"/>`+T(x+14,y+22,pad(k),{a:'start',c:'var(--peri-ink)',w:500,s:12})+T(x+40,y+22,t,{a:'start',c:'var(--t1)',f:'var(--f)',s:13.5,w:500})+T(x+40,y+40,cat,{a:'start',f:'var(--f)',s:12})+`</g>`;});
+const svg=$('issuemap');svg.innerHTML=s;
+$('edges').innerHTML=E.map((e,i)=>[...e,i]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(([a,b,l,i])=>`<li data-i="${i}"><span class="pr"><a href="#i${a}">${pad(a)}</a><span>→</span><a href="#i${b}">${pad(b)}</a></span><span>${l}</span></li>`).join('');
+const wrap=$('mapwrap');let lock=null;
+function hl(n){wrap.classList.toggle('dim',n!=null);svg.querySelectorAll('.edge').forEach(e=>{const on=n!=null&&(+e.dataset.a===n||+e.dataset.b===n);e.classList.toggle('hl',on);});
+ const keep=new Set([n]);E.forEach(([a,b])=>{if(a===n)keep.add(b);if(b===n)keep.add(a);});
+ svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('hl',n!=null&&keep.has(+g.dataset.n)));
+ $('edges').querySelectorAll('li').forEach(li=>{const [a,b]=E[+li.dataset.i];li.classList.toggle('hl',n!=null&&(a===n||b===n));});}
+function hlEdge(i){wrap.classList.toggle('dim',i!=null);svg.querySelectorAll('.edge').forEach(e=>e.classList.toggle('hl',i!=null&&+e.dataset.i===i));
+ svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('hl',i!=null&&(E[i][0]===+g.dataset.n||E[i][1]===+g.dataset.n)));}
+svg.querySelectorAll('.node').forEach(g=>{const n=+g.dataset.n;
+ g.addEventListener('mouseenter',()=>{if(lock==null)hl(n);});g.addEventListener('mouseleave',()=>{if(lock==null)hl(null);});
+ const tog=()=>{lock=lock===n?null:n;hl(lock);};g.addEventListener('click',tog);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
+$('edges').querySelectorAll('li').forEach(li=>{li.addEventListener('mouseenter',()=>{if(lock==null)hlEdge(+li.dataset.i);});li.addEventListener('mouseleave',()=>{if(lock==null)hl(null);});});
+})();
+
+</script>
+</body>
+</html>
