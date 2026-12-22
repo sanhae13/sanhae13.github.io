@@ -42,7 +42,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   };
   const all = () => Object.keys(DRAW).forEach(run);
   document.addEventListener('DOMContentLoaded', all);
-  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1797945360').then((r) => { if (!r.ok) throw 0; return r.json(); })
+  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1797945636').then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((j) => { SRC[k] = j; ST[k] = 'ok'; all(); }).catch(() => { ST[k] = 'error'; all(); }));
   let w = 0; addEventListener('resize', () => { clearTimeout(w); w = setTimeout(() => dash.draw('chart'), 150); });
 })();
@@ -137,6 +137,8 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   .tk-xformula code { font-family: var(--tk-f); font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); color: var(--color-fg); }
   .tk-xformula em { font-style: normal; color: var(--tk-peri); font-weight: var(--cds-font-weight-medium); }
   .tk-xf { display: grid; grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr); align-items: stretch; }
+  .tk-xf[data-n="4"] { grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr); }
+  .tk-xf[data-n="6"] { grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr); }
   .tk-xop { display: flex; align-items: flex-start; justify-content: center; padding-top: 40px; color: var(--color-fg-muted); font-size: var(--cds-font-size-heading); }
   .tk-xs { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 12px; border-radius: 10px; background: var(--color-panel); }
   .tk-xs.is-result { background: var(--tk-peri-soft); }
@@ -151,7 +153,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   .tk-xs li.m::before { content: "−"; color: var(--tk-down); }
   .tk-xs li b { font-weight: var(--cds-font-weight-medium); }
   @media (max-width: 760px) {
-    .tk-xf { grid-template-columns: 1fr; gap: 0; }
+    .tk-xf, .tk-xf[data-n] { grid-template-columns: 1fr; gap: 0; }
     .tk-xop { padding: 4px 0; justify-content: flex-start; padding-left: 12px; }
   }
   .tk-caret { display: inline-block; width: 1em; color: var(--color-fg-muted); font-size: .8em; }
@@ -357,7 +359,9 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   window.tkState.ma = window.tkState.ma || {};
   const tkMaPer = (tf) => (tf === 'm' ? { s: 3, m: 6, l: 12 } : { s: 5, m: 20, l: 60 });
   const tkFmt = (n) => (n == null ? '—' : d3.format(',')(n));
-  const tkU = (code) => { const t = dash.data('targets'); const x = t.status === 'ok' ? t.data.find((r) => r.code === code) : null; return x && x.currency === 'CNY' ? '위안' : '원'; };
+  const TK_CUR = { KRW: '원', CNY: '위안', JPY: '엔', EUR: '유로' };
+  const tkCur = (c) => TK_CUR[c] || '원';
+  const tkU = (code) => { const t = dash.data('targets'); const x = t.status === 'ok' ? t.data.find((r) => r.code === code) : null; return tkCur(x && x.currency); };
   const tkPct = (n) => (n == null ? '—' : (n > 0 ? '+' : '') + n.toFixed(1) + '%');
   const tkCls = (n) => (n > 0 ? 'tk-up' : n < 0 ? 'tk-down' : '');
   window.tkMark = (el, field, code) => {
@@ -440,7 +444,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   });
 
   const tkExplain = (t, r, wrapW) => {
-    const u = t.currency === 'CNY' ? '위안' : '원';
+    const u = tkCur(t.currency);
     const f = (n) => tkFmt(n);
     const adj = Number(t.v_adj);
     const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -453,9 +457,10 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
     const top = el('div', 'tk-xtop');
     const kp = el('div', 'tk-xkpis');
     const kpi = (label, value, sub, src, field) => { const d = el('div', 'tk-xkpi'); const b = el('b', null, value); if (field) mk(b, src, field); d.append(el('span', null, label), b); if (sub) d.append(el('small', null, sub)); kp.append(d); };
-    kpi('목표 P/B', f(t.v_pb) + '배', '2027년 말 BPS 기준', 'targets', 'v_pb');
-    kpi('목표가 PER', r && r.per_target != null ? r.per_target.toFixed(1) + '배' : '—', t.v_eps_note + ' ' + f(t.v_eps27) + u, 'summary', 'per_target');
-    kpi('현재가 PER', r && r.per_now != null ? r.per_now.toFixed(1) + '배' : '—', '최신 종가 기준', 'summary', 'per_now');
+    if (t.v_pb != null) kpi('목표 P/B', f(t.v_pb) + '배', '2027년 말 BPS 기준', 'targets', 'v_pb');
+    (t.v_kpis || []).forEach(([a, b, c]) => kpi(a, b, c));
+    if (t.v_eps27) kpi('목표가 PER', r && r.per_target != null ? r.per_target.toFixed(1) + '배' : '—', t.v_eps_note + ' ' + f(t.v_eps27) + u, 'summary', 'per_target');
+    if (t.v_eps27) kpi('현재가 PER', r && r.per_now != null ? r.per_now.toFixed(1) + '배' : '—', '최신 종가 기준', 'summary', 'per_now');
     if (r && r.deg_pct != null) {
       const ex = Math.min(100, r.days / (12 * 30.44) * 100);
       const tag = r.raw_pct > 100 ? '목표 초과' : r.raw_pct < 0 ? '반대 방향' : r.raw_pct >= ex ? '예정보다 앞섬' : '예정보다 뒤처짐';
@@ -464,6 +469,26 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
     top.append(kp);
     if (/^(https:\/\/|\.\.\/)/.test(t.analysis_url || '')) { const a = el('a', 'tk-xlink', '분석 글 보기'); a.href = t.analysis_url; top.append(a); }
     wrap.append(top);
+
+    if (t.v_steps) {
+      const fm2 = el('div', 'tk-xformula');
+      fm2.append(el('span', null, '목표가 산출 공식'), el('b', null, t.v_formula || ''));
+      (t.v_lines || []).forEach(([label, val, expr]) => { const c = el('code'); c.append(label + ' '); c.append(el('em', null, f(val) + u)); c.append(' = ' + expr); fm2.append(c); });
+      wrap.append(fm2);
+      const fx2 = el('div', 'tk-xf'); fx2.setAttribute('data-n', String(t.v_steps.length));
+      const ul = (items) => { const x = el('ul'); items.forEach(([cls, txt, lead]) => { const li = el('li', cls || null); if (lead) li.append(el('b', null, lead), ' '); li.append(txt); x.append(li); }); return x; };
+      t.v_steps.forEach((st, i) => {
+        if (i) fx2.append(el('div', 'tk-xop', (t.v_ops || [])[i - 1] || '×'));
+        const d = el('div', 'tk-xs' + (st.result ? ' is-result' : ''));
+        const h = el('div', 'tk-xn'); h.append(el('i', null, String(i + 1)), st.label);
+        d.append(h, el('div', 'tk-xv', st.value));
+        (st.subs || []).forEach((x) => d.append(el('div', 'tk-xsub', x)));
+        if (st.items && st.items.length) d.append(ul(st.items));
+        fx2.append(d);
+      });
+      wrap.append(fx2);
+      return wrap;
+    }
 
     const rg0 = t.v_roe - t.v_g, cg0 = Math.round((t.v_coe - t.v_g) * 10) / 10;
     const fm = el('div', 'tk-xformula');
@@ -550,7 +575,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
         const xr = tb.insertRow(); xr.className = 'tk-xrow';
         const xc = xr.insertCell(); xc.colSpan = 9;
         const tw = tb.closest('.tk-tablewrap');
-        if (t && t.v_pb != null) xc.append(tkExplain(t, r, tw ? tw.clientWidth - 2 * parseFloat(getComputedStyle(tw).paddingLeft || 0) : 0));
+        if (t && (t.v_pb != null || t.v_steps)) xc.append(tkExplain(t, r, tw ? tw.clientWidth - 2 * parseFloat(getComputedStyle(tw).paddingLeft || 0) : 0));
         else xc.append(tkSpan('이 종목은 산정식 요약이 아직 없습니다.', 'tk-sub'));
       }
     });
