@@ -205,7 +205,8 @@ a.nextup:hover{background:color-mix(in srgb,var(--peri-soft) 80%,var(--peri) 20%
 .ind .r{text-align:right}
 .ind td.m{font-family:var(--mono);font-size:14px;color:var(--t2)}
 .ind td.k{color:var(--peri-ink);font-weight:500}
-.ind td.nm span{display:flex;align-items:center;gap:10px}
+.ind td.nm a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.ind td.nm a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--peri)}
 .ind table{table-layout:fixed}.ind col.c1{width:27%}.ind col.c2{width:10%}.ind col.c3{width:15%}.ind col.c4{width:18%}
 .ind td .u{font-family:var(--f);font-size:13px;color:var(--t3);margin-left:2px}
 .ind td.btn{white-space:nowrap}
@@ -297,7 +298,7 @@ a.fc:hover{border-color:var(--peri)}
 <header class="top">
   <div class="wrap">
     <a class="wm" href="index.html"><svg class="mk" viewBox="316 318 392 392" aria-hidden="true"><path d="M613.1 624.2C665.9 571.3 673.4 563.4 679.3 554.4C696.1 529.0 703.3 504.9 703.4 474.5C703.4 434.1 688.9 399.4 660.1 371.0C633.9 345.2 602.1 331.6 564.5 330.3C532.9 329.3 506.9 336.4 481.2 353.3C471.4 359.7 465.5 365.3 409.7 420.9L348.8 481.5L360.2 492.3C374.5 505.9 379.3 508.5 390.5 508.5C405.1 508.5 402.9 510.2 459.5 454.0C512.8 401.0 514.7 399.4 530.3 393.5C565.8 380.2 607.1 393.1 629.6 424.7C650.4 453.7 650.3 494.3 629.3 523.8C623.7 531.7 555.4 601.0 553.2 601.0C552.4 601.0 536.8 586.2 518.6 568.1C482.3 532.1 480.1 530.4 465.6 527.3C449.0 523.8 429.1 530.0 417.2 542.3L413.9 545.7L483.2 614.8C521.3 652.8 552.7 684.0 553.0 684.0C553.3 684.0 580.4 657.1 613.1 624.2Z"/><circle class="pk" cx="371.9" cy="641.4" r="52.3"/></svg>덤프 리서치</a>
-    <nav aria-label="주 메뉴"><a href="index.html">홈</a><a href="industries.html" aria-current="page">세컨드 오더</a><a href="features.html">특집</a><a class="opt" href="index.html#track">목표가 기록</a><a class="opt" href="index.html#recent">최근 글</a></nav>
+    <nav aria-label="주 메뉴"><a href="index.html">홈</a><a href="industries.html" aria-current="page">세컨드 오더</a><a href="features.html">특집</a><a class="opt" href="https://claude.ai/artifact/JvPmQtt7sdx9JThsjvB7iN">목표가 기록</a><a class="opt" href="index.html#recent">최근 글</a></nav>
   </div>
 </header>
 
@@ -317,25 +318,25 @@ a.fc:hover{border-color:var(--peri)}
   </div>
   <div class="ind-r scroll">
     <table class="stack"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c3"><col class="c3"><col class="c4"></colgroup><thead><tr><th>기업</th><th>분석일</th><th class="r">시작가</th><th class="r">12개월 목표</th><th class="r">시장 기대</th><th></th></tr></thead><tbody>
-<tr><td class="nm"><span><img src="assets/logos/hanwha.png" alt=""><b><span class="wip">[수정중]</span> 한화오션</b></span></td>
+<tr><td class="nm"><a href="shipbuilding/hanwha-ocean/"><img src="assets/logos/hanwha.png" alt=""><b><span class="wip">[수정중]</span> 한화오션</b></a></td>
 <td class="m">11.28</td>
 <td class="m r">39,950</td>
 <td class="m r k">47,357</td>
 <td class="m r">54,203<span class="u">원</span></td>
 <td class="btn"><a class="p" href="shipbuilding/hanwha-ocean/">기본</a><a href="shipbuilding/hanwha-ocean/deep.html">심화</a></td></tr>
-<tr><td class="nm"><span><img src="assets/logos/hdhyundai.png" alt=""><b><span class="wip">[수정중]</span> HD현대중공업</b></span></td>
+<tr><td class="nm"><a href="shipbuilding/hd-hyundai-heavy/"><img src="assets/logos/hdhyundai.png" alt=""><b><span class="wip">[수정중]</span> HD현대중공업</b></a></td>
 <td class="m">11.28</td>
 <td class="m r">250,000</td>
 <td class="m r k">349,877</td>
 <td class="m r">462,404<span class="u">원</span></td>
 <td class="btn"><a class="p" href="shipbuilding/hd-hyundai-heavy/">기본</a><a href="shipbuilding/hd-hyundai-heavy/deep.html">심화</a></td></tr>
-<tr><td class="nm"><span><img src="assets/logos/samsung.png" alt=""><b><span class="wip">[수정중]</span> 삼성중공업</b></span></td>
+<tr><td class="nm"><a href="shipbuilding/samsung-heavy/"><img src="assets/logos/samsung.png" alt=""><b><span class="wip">[수정중]</span> 삼성중공업</b></a></td>
 <td class="m">12.05</td>
 <td class="m r">15,440</td>
 <td class="m r k">21,330</td>
 <td class="m r">28,940<span class="u">원</span></td>
 <td class="btn"><a class="p" href="shipbuilding/samsung-heavy/">기본</a><a href="shipbuilding/samsung-heavy/deep.html">심화</a></td></tr>
-<tr><td class="nm"><span><img src="assets/logos/cssc.svg" alt=""><b><span class="wip">[수정중]</span> 중국선박</b></span></td>
+<tr><td class="nm"><a href="shipbuilding/cssc/"><img src="assets/logos/cssc.svg" alt=""><b><span class="wip">[수정중]</span> 중국선박</b></a></td>
 <td class="m">12.06</td>
 <td class="m r">35.45</td>
 <td class="m r k">38.73</td>
@@ -365,13 +366,13 @@ a.fc:hover{border-color:var(--peri)}
   </div>
   <div class="ind-r scroll">
     <table class="stack"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c3"><col class="c3"><col class="c4"></colgroup><thead><tr><th>기업</th><th>분석일</th><th class="r">시작가</th><th class="r">12개월 목표</th><th class="r">시장 기대</th><th></th></tr></thead><tbody>
-<tr><td class="nm"><span><img src="assets/logos/krafton.png" alt=""><b><span class="wip">[수정중]</span> 크래프톤</b></span></td>
+<tr><td class="nm"><a href="gaming/krafton/"><img src="assets/logos/krafton.png" alt=""><b><span class="wip">[수정중]</span> 크래프톤</b></a></td>
 <td class="m">12.19</td>
 <td class="m r">196,700</td>
 <td class="m r k">260,468</td>
 <td class="m r">287,773<span class="u">원</span></td>
 <td class="btn"><a class="p" href="gaming/krafton/">기본</a><a href="gaming/krafton/deep.html">심화</a></td></tr>
-<tr><td class="nm"><span><img src="assets/logos/nexon.svg" alt=""><b><span class="wip">[수정중]</span> 넥슨</b></span></td>
+<tr><td class="nm"><a href="gaming/nexon/"><img src="assets/logos/nexon.svg" alt=""><b><span class="wip">[수정중]</span> 넥슨</b></a></td>
 <td class="m">12.19</td>
 <td class="m r">3,316</td>
 <td class="m r k">2,929</td>
@@ -383,7 +384,7 @@ a.fc:hover{border-color:var(--peri)}
   <section class="sec" id="data">
     <div class="sh"><h2>모은 자료</h2></div>
     <div class="inv">
-      <div><b>1,649</b><span>일봉 주가</span><small>6종목, 날짜별 종가·고가</small></div>
+      <div><b>1,653</b><span>일봉 주가</span><small>6종목, 날짜별 종가·고가</small></div>
       <div><b>20</b><span>연도별 재무제표 정리</span><small>조선 4사, 2022–2026</small></div>
       <div><b>25</b><span>리서치 노트·자료</span><small>기업별 실자료, 분야별 노트</small></div>
       <div><b>22</b><span>검토·반박 문서</span><small>게시 전 사실·누락·반박 점검</small></div>
