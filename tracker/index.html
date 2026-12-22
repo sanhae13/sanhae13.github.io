@@ -42,7 +42,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   };
   const all = () => Object.keys(DRAW).forEach(run);
   document.addEventListener('DOMContentLoaded', all);
-  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1797959990').then((r) => { if (!r.ok) throw 0; return r.json(); })
+  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1797960130').then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((j) => { SRC[k] = j; ST[k] = 'ok'; all(); }).catch(() => { ST[k] = 'error'; all(); }));
   let w = 0; addEventListener('resize', () => { clearTimeout(w); w = setTimeout(() => dash.draw('chart'), 150); });
 })();
@@ -359,7 +359,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   window.tkState.ma = window.tkState.ma || {};
   const tkMaPer = (tf) => (tf === 'm' ? { s: 3, m: 6, l: 12 } : { s: 5, m: 20, l: 60 });
   const tkFmt = (n) => (n == null ? '—' : d3.format(',')(n));
-  const TK_CUR = { KRW: '원', CNY: '위안', JPY: '엔', EUR: '유로' };
+  const TK_CUR = { KRW: '원', CNY: '위안', JPY: '엔', EUR: '유로', USD: '달러' };
   const tkCur = (c) => TK_CUR[c] || '원';
   const tkU = (code) => { const t = dash.data('targets'); const x = t.status === 'ok' ? t.data.find((r) => r.code === code) : null; return tkCur(x && x.currency); };
   const tkPct = (n) => (n == null ? '—' : (n > 0 ? '+' : '') + n.toFixed(1) + '%');
