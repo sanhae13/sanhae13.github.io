@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[수정중] 한화에어로스페이스 기업 분석</title>
+<meta name="claude:search" content="한국 방산 1위 한화에어로스페이스(K9 자주포, 천무, 항공엔진, 한화오션·한화시스템 연결)의 개인 기업 분석 리포트. 주가와 12개월 목표 주가 추이, 지상방산 수주잔고와 폴란드 인도, 구매·판매 흐름 다이어그램, 유럽 역내 우선 조달과 미국·중동, KAI 지분, 사업부 합산(SOTP) 목표가 산정을 보라색 대시보드형 페이지로 정리했다. 지평선 위로 자주포와 다연장로켓 발사대가 서 있는 실루엣이 히어로에 있다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 조선 기업 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}
+.chip.bad::before{background:var(--risk)}
+#segments li{grid-template-columns:120px minmax(0,1fr) 64px 56px}
+#mix26 li{grid-template-columns:132px minmax(0,1fr) 40px}
+#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 150px;gap:8px}
+#costmix li{grid-template-columns:150px minmax(0,1fr) 64px 48px}
+@media (max-width:600px){#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 112px}#segments li,#costmix li{grid-template-columns:96px minmax(0,1fr) 56px 48px}#mix26 li{grid-template-columns:108px minmax(0,1fr) 32px}}
+
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+.sec.alt details.range{background:var(--card)}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+.logo.wide img{height:.46em}
+#ustats li{grid-template-columns:minmax(0,1fr) 0 130px;gap:8px}
+@media (max-width:600px){#ustats li{grid-template-columns:minmax(0,1fr) 0 104px}}
+#segments li{grid-template-columns:96px minmax(0,1fr) 56px 76px}
+
+@media (min-width:901px){#target .formula{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}}
+.chip.unk::before{background:var(--bar-2)}
+#costmix li{grid-template-columns:150px minmax(0,1fr) 56px 84px}
+@media (max-width:600px){#costmix li{grid-template-columns:96px minmax(0,1fr) 48px 80px}.eq{white-space:normal}}
+</style>
+<style></style>
+</head>
+<body><!--sitebar--><style>.sitebar{background:light-dark(#fff,#141415);border-bottom:1px solid light-dark(rgba(23,23,23,.08),rgba(237,237,237,.08));font:14px/1 "Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;position:relative;z-index:31}.sitebar .sb{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));height:44px;display:flex;align-items:center;gap:16px}.sitebar a{color:light-dark(#525252,#a1a1a6);text-decoration:none;border-radius:6px;padding:6px 8px;transition:background-color .15s,color .15s}.sitebar a:hover{background:light-dark(#f1f1f3,#222225);color:light-dark(#171717,#ededed)}.sitebar a:focus-visible{outline:2px solid #6667AB;outline-offset:1px}.sitebar .wm{display:flex;align-items:center;gap:8px;color:light-dark(#171717,#ededed);font-weight:600;margin-left:-8px}.sitebar .wm svg{width:22px;height:22px;fill:light-dark(#16213A,#ededed)}.sitebar .wm circle{fill:light-dark(#2563EB,#4C82F7)}.sitebar nav{margin-left:auto;display:flex;gap:2px;font-size:13px}@media(max-width:420px){.sitebar .wm span{display:none}}</style><div class="sitebar"><div class="sb"><a class="wm" href="../../index.html" target="_top"><svg viewBox="316 318 392 392" aria-hidden="true"><path d="M613.1 624.2C665.9 571.3 673.4 563.4 679.3 554.4C696.1 529.0 703.3 504.9 703.4 474.5C703.4 434.1 688.9 399.4 660.1 371.0C633.9 345.2 602.1 331.6 564.5 330.3C532.9 329.3 506.9 336.4 481.2 353.3C471.4 359.7 465.5 365.3 409.7 420.9L348.8 481.5L360.2 492.3C374.5 505.9 379.3 508.5 390.5 508.5C405.1 508.5 402.9 510.2 459.5 454.0C512.8 401.0 514.7 399.4 530.3 393.5C565.8 380.2 607.1 393.1 629.6 424.7C650.4 453.7 650.3 494.3 629.3 523.8C623.7 531.7 555.4 601.0 553.2 601.0C552.4 601.0 536.8 586.2 518.6 568.1C482.3 532.1 480.1 530.4 465.6 527.3C449.0 523.8 429.1 530.0 417.2 542.3L413.9 545.7L483.2 614.8C521.3 652.8 552.7 684.0 553.0 684.0C553.3 684.0 580.4 657.1 613.1 624.2Z"/><circle cx="371.9" cy="641.4" r="52.3"/></svg><span>덤프 리서치</span></a><nav aria-label="사이트"><a href="../../index.html" target="_top">홈</a><a href="../../industries.html" target="_top">세컨드 오더</a><a href="../../tracker/" target="_top">목표가 추적판</a></nav></div></div><!--/sitebar-->
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">한화에어로스페이스 분석</div>
+    <div class="links">
+      <a href="#company">개요</a><a href="#finance">재무</a><a href="#orders">수주</a><a href="#flow">구매·판매</a><a href="#geo">정세</a><a href="#ripple">파급</a><a href="#riskmap">리스크</a><a href="#target">목표가</a><a href="#take">결론</a><a href="deep.html">심화 분석</a><a href="../" target="_top">산업 기초</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <span class="kick">기업 분석 07 · 방산 · 국내</span>
+      <h1><span class="logo" aria-hidden="true"><img src="../../assets/logos/hanwha.png" alt=""></span><span class="wip">[수정중]</span> 한화에어로스페이스</h1>
+      <p class="sub">폴란드가 키운 이익이 분기마다 출렁이는 사이, 회사는 조선소와 KAI 지분에 돈을 쓰고 있다. 주가는 고점의 절반 아래로 내려왔다</p>
+      <div class="meta-row"><span>KRX 012450 · Hanwha Aerospace</span><span>2026-12-22 작성</span><span>개인 견해, 투자 권유 아님</span></div>
+      <div class="ctas"><a class="btn pri" href="#orders">수주잔고 보기</a><a class="btn alt" href="#tldr">요약 읽기</a><a class="btn alt" href="deep.html">심화 분석 보기</a><a class="btn alt" href="../" target="_top">방산 산업 기초</a></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="지평선 위로 궤도형 자주포와 다연장로켓 발사대가 서 있는 실루엣, 포신 옆에 고각 눈금">
+    <rect x="0" y="0" width="1600" height="320" style="fill:var(--scene)"/>
+    <path d="M0 226 Q180 196 360 218 T720 208 T1080 214 T1440 200 L1600 208 L1600 264 L0 264Z" style="fill:var(--scene-far)" fill-opacity=".7"/>
+    <rect x="0" y="258" width="1600" height="62" style="fill:var(--sea)"/>
+    <!-- self-propelled howitzer -->
+    <g style="fill:var(--hull)">
+      <path d="M600 258 a16 16 0 0 1 -16 -16 l10 -12 h250 l12 12 a16 16 0 0 1 -14 16Z"/>
+      <path d="M592 230 L606 206 L838 206 L852 230Z"/>
+      <path d="M612 206 L624 164 L748 160 L772 176 L778 206Z"/>
+      <rect x="650" y="150" width="40" height="12" rx="3"/>
+      <path d="M764 184 L1010 86 L1013 94 L769 197Z"/>
+      <path d="M1000 84 L1022 75 L1028 90 L1006 99Z"/>
+    </g>
+    <g style="fill:var(--deck)"><circle cx="612" cy="244" r="10"/><circle cx="646" cy="246" r="10"/><circle cx="680" cy="246" r="10"/><circle cx="714" cy="246" r="10"/><circle cx="748" cy="246" r="10"/><circle cx="782" cy="246" r="10"/><circle cx="820" cy="244" r="10"/></g>
+    <!-- elevation scale -->
+    <g style="stroke:var(--peri-soft)" stroke-width="2" fill="none"><path d="M914 190 A150 150 0 0 0 870 84" stroke-dasharray="none" stroke-opacity=".7"/><path d="M908 190 h12 M904 160 l12 -3 M894 128 l11 -6 M878 100 l9 -8 M864 90 l8 -9"/></g>
+    <g style="fill:var(--peri-soft);font-family:var(--mono);font-size:12px"><text x="928" y="194">0°</text><text x="912" y="124">30°</text><text x="882" y="80">60°</text></g>
+    <!-- rocket launcher truck -->
+    <g style="fill:var(--hull)">
+      <path d="M1180 240 L1180 206 L1206 186 L1240 186 L1240 222 L1470 222 L1470 240Z"/>
+      <path d="M1262 214 L1290 120 L1446 166 L1418 214Z"/>
+    </g>
+    <g style="stroke:var(--deck)" stroke-width="3"><path d="M1297 142 L1436 183 M1291 162 L1430 203 M1285 182 L1390 213"/></g>
+    <g style="fill:var(--deck)"><circle cx="1208" cy="244" r="14"/><circle cx="1300" cy="244" r="14"/><circle cx="1336" cy="244" r="14"/><circle cx="1410" cy="244" r="14"/><circle cx="1446" cy="244" r="14"/></g>
+    <rect x="1212" y="194" width="20" height="12" rx="2" style="fill:var(--peri-soft)" fill-opacity=".8"/>
+  </svg>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">주가와 판단 · 2026-12-22 종가 기준, 단위 원</span></div>
+  <div class="in row judge c3" id="judge"></div>
+  <div class="in fgroup"><span class="gl">주가와 목표 주가 추이 · 2025년 12월 ~ 12개월 목표 기간</span></div>
+  <div class="in"><div class="panel pxp">
+    <div class="flow-scroll px" id="pxchart"></div>
+    <div class="pxlg"><span><i class="ln"></i>주가, 일별 종가</span><span><i class="dot"></i>증권사 목표가와 평균</span><span><i class="ln peri"></i>필자 12개월 목표와 경로 [추측]</span><span><i class="ln peri dot2"></i>시장 기대 반영 주가 경로</span><span><i class="band"></i>시장 기대 반영 주가의 조건에 따른 가능 범위</span><span><i class="dia"></i>실적 발표</span><span><i class="dia risk"></i>회사·제도 사건</span></div>
+    <p class="cap">주가는 유가증권시장 일별 종가다(<a class="cite" href="#src-naver">네이버페이증권</a>). 증권사 목표가는 미래에셋증권 2월 165만원(<a class="cite" href="#src-mir">미래에셋증권</a>), 대신증권 5월 175만원(<a class="cite" href="#src-ds">대신증권</a>), CLSA 6월 180만원과 노무라 8월 145만원(<a class="cite" href="#src-ms">MarketScreener</a>), 유진투자증권 166만원(<a class="cite" href="#src-eug">유진투자증권</a>), 다올투자증권 140만원(<a class="cite" href="#src-isd">인포스탁데일리</a>), 삼성증권 100만원(<a class="cite" href="#src-et">이투데이</a>), 현대차증권 99만원(<a class="cite" href="#src-d25">데일리25</a>), 한화투자증권 130만원(<a class="cite" href="#src-bp">비즈니스포스트</a>)이다. 12월 15일 평균은 애널리스트 22명 평균 1,240,952원이다(<a class="cite" href="#src-ms">MarketScreener</a>). 점선 경로는 실적 발표 때마다 목표가가 조금씩 반영된다고 가정한 필자의 그림이며 예측이 아니다. 2027년 실적 발표일은 2026년 일정을 기준으로 한 [추정]이다.</p>
+  </div></div>
+  <div class="in fgroup"><span class="gl">밸류에이션 · 막대는 한화에어로스페이스 자신의 2022~26년 분기말 배수 범위, 세로선은 현재값 (<a class="cite" href="#src-sa">stockanalysis</a>)</span></div>
+  <div class="in row val c3" id="val"></div>
+  <div class="in fgroup"><span class="gl">실적 · 연결 기준, 원</span></div>
+  <div class="in row perf" id="kpis"></div>
+  <div class="in"><div class="note">출처: 주가(<a class="cite" href="#src-naver">네이버페이증권</a>), 배수·재무상태(<a class="cite" href="#src-sa">stockanalysis</a>), 실적(<a class="cite" href="#src-sat">토요경제</a>, <a class="cite" href="#src-thelec">디일렉</a>, <a class="cite" href="#src-er">이코노믹리뷰</a>), 컨센서스(<a class="cite" href="#src-ms">MarketScreener</a>). 특정 회사와 직접 비교하지 않고, 회사 자신의 과거 배수 범위를 기준으로 삼았다. 2025년 1분기부터 한화오션이 연결돼 매출과 부채가 크게 늘었으므로(<a class="cite" href="#src-ir">한화에어로 IR</a>), 2024년 이전 배수와 지금 배수는 사업 구성이 다르다. P/B는 지배주주 자본 기준으로 필자가 다시 계산했다. 등락률과 배수 계산은 필자 계산이며, 목표 주가와 시장 분위기는 필자의 판단이다.</div></div>
+</section>
+
+<section class="sec alt" id="tldr">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>요약</h2></div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">현재 위치</span><span class="g">주가는 4월 고점에서 52.8% 내렸다(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산). 3분기 지상방산 영업이익이 217억원으로 96% 줄었고(<a class="cite" href="#src-er">이코노믹리뷰</a>), 수주잔고는 1분기 말 39.7조원에서 3분기 말 35조원으로 두 분기 연속 줄었다(<a class="cite" href="#src-nw">뉴스와이어</a>, <a class="cite" href="#src-thelec">디일렉</a>). 4분기에 폴란드 인도가 몰려(<a class="cite" href="#src-thelec">디일렉</a>) 이익은 되돌아올 가능성이 높지만, 잔고를 다시 채울 대형 계약은 아직 없다.</span></li>
+      <li><span class="n">2</span><span class="t">구조</span><span class="g">이름은 방산이지만 2026년 1~3분기 연결 영업이익의 68%는 한화오션이 냈다(<a class="cite" href="#src-zd">ZDNet</a>, <a class="cite" href="#src-nw">뉴스와이어</a>, <a class="cite" href="#src-er">이코노믹리뷰</a>, 필자 계산). 그런데 한화에어로스페이스가 직접 가진 한화오션 지분은 30.44%여서(<a class="cite" href="#src-cbc">CBC뉴스</a>), 그 이익의 대부분은 다른 주주 몫이다. 연결 영업이익만 보면 회사의 크기를 과대평가하게 된다.</span></li>
+      <li><span class="n">3</span><span class="t">가장 큰 리스크</span><span class="g">돈이 나가는 속도다. 별도 순차입금은 9개월 사이 5,553억원에서 4조9,459억원이 됐고(<a class="cite" href="#src-ic">인베스트조선</a>), 한화시스템과 미국 법인의 매입까지 합치면 한화 계열은 KAI 지분에 약 2조2,500억원을 넣었다(<a class="cite" href="#src-biz">비즈워치</a>, <a class="cite" href="#src-et">이투데이</a>, 필자 계산). 오스탈USA 인수 협상도 진행 중이다(<a class="cite" href="#src-np">뉴스핌</a>).</span></li>
+    </ol>
+    <div class="prose">
+      <span class="tagline">2026-12-22 작성 · 작성 시점 기준</span>
+      <p>한화에어로스페이스는 K9 자주포와 천무 다연장로켓을 수출하는 국내 최대 방산 기업이다. 2022년 이후 폴란드 계약이 이익을 끌어올려 지상방산 영업이익은 2024년 1조5,681억원, 2025년 2조129억원이 됐다(<a class="cite" href="#src-ir">한화에어로 IR</a>). 2026년에는 분기마다 이익 차이가 커졌다. 2분기 연결 영업이익이 1조3,655억원으로 사상 최대를 기록한 직후(<a class="cite" href="#src-zd">ZDNet</a>), 3분기에는 4,520억원으로 줄고 지배주주 순손실 1,371억원이 났다(<a class="cite" href="#src-sat">토요경제</a>). 폴란드 물량이 4분기로 밀렸고, 6월 1일 대전사업장 폭발 사고로 생산이 멈췄으며, 원화 강세가 이익을 깎았다(<a class="cite" href="#src-thelec">디일렉</a>, <a class="cite" href="#src-et">이투데이</a>). 이 가운데 인도 시점과 환율은 되돌아올 수 있는 요인이다. 되돌리기 어려운 것은 수주다. 2026년 1~10월 신규 수주는 3.2조원으로 2025년 13.9조원의 4분의 1에 못 미친다(<a class="cite" href="#src-ns">뉴스스페이스</a>).</p>
+      <p>필자는 이 회사의 2027년을 이익은 늘지만 다음 수주가 확인되지 않아 주가가 크게 오르기 어려운 해로 본다 [추측]. 폴란드 K9 2차 계약분 146문의 인도가 2027년 말까지 이어지고(<a class="cite" href="#src-ge">글로벌이코노믹</a>), 회사는 2027~2029년 지상방산 매출이 연평균 15% 늘 것으로 전망한다(<a class="cite" href="#src-thelec">디일렉</a>). 그러나 유럽은 자국 생산을 요구하고(<a class="cite" href="#src-nd">뉴데일리</a>), 미국과 중동은 가능성은 크지만 확정된 양산 계약이 없다(<a class="cite" href="#src-sj">시사저널</a>, <a class="cite" href="#src-tp">더퍼블릭</a>). 그래서 2027년 지상방산 매출 9.6조원, 이익률 22%를 가정하고 사업부 합산 방식으로 계산했다. 2027년 실적 기반 12개월 목표 주가는 현재가보다 5.6% 높은 766,761원으로, 증권사 평균 1,240,952원보다 38.2% 낮다(<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산). 2028년 이익 기대까지 넣으면 885,558원이다(필자 계산). 시장 분위기는 중립으로 본다. 이틀 사이 15.1% 오른 것은 국방비를 GDP의 3.5%까지 늘리겠다는 대통령 발언과 같은 시기에 나온 수주 공시가 겹친 결과로 보이고(<a class="cite" href="#src-et">이투데이</a>, <a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산), 주가는 아직 60일·120일 평균 아래에 있다(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산).</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="company">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>회사 개요</h2><p>지상방산과 항공엔진을 직접 하고, 한화시스템(방산전자·우주)과 한화오션(조선)을 연결로 거느린 한화그룹의 방산 중간 지주다.</p></div>
+    <div class="prose">
+      <p>직접 하는 사업은 둘이다. 지상방산은 K9 자주포, 천무, 레드백 장갑차, 유도무기 추진기관과 탄약을 만들고, 2025년에 매출 8조1,331억원, 영업이익 2조129억원을 냈다(<a class="cite" href="#src-ir">한화에어로 IR</a>). 항공우주는 전투기 엔진과 민항기 엔진 부품을 만들지만 2025년 영업이익이 23억원에 그쳤다(<a class="cite" href="#src-ir">한화에어로 IR</a>). 미국 프랫앤드휘트니와 비용과 수익을 나누는 GTF 엔진 국제공동개발(RSP)의 손실이 이익을 깎았고, 이 손실은 2026년 1~3분기에도 490억원이었다(<a class="cite" href="#src-ik">인사이트코리아</a>). 이 사업은 새 엔진을 원가 아래로 팔고 20년에 걸쳐 정비로 회수하는 구조라, 업계는 2030년 무렵을 흑자 전환점으로 본다(<a class="cite" href="#src-ik">인사이트코리아</a>). 나머지는 자회사다. 한화시스템 지분은 46.73%(<a class="cite" href="#src-sr">SR타임스</a>), 한화오션 지분은 한화시스템이 보유분을 모두 넘긴 뒤 직접 보유분 30.44%만 남았다(<a class="cite" href="#src-cbc">CBC뉴스</a>).</p>
+      <p>2026년에는 두 방향으로 사업을 넓혔다. 하나는 KAI(한국항공우주산업)다. 한화 계열은 지분을 8월까지 15.89%로 늘려 2대 주주가 됐다. 한화에어로스페이스가 9.90%, 한화시스템이 4.98%, 미국 법인이 1.01%다(<a class="cite" href="#src-mtn">MTN</a>, <a class="cite" href="#src-nt">뉴스토마토</a>). 다른 하나는 미국 조선이다. 한화시스템이 갖고 있던 필리조선소 지분 60%를 2억3,760만달러에 넘겨받기로 했고, 거래가 끝나면 한화에어로스페이스의 실질 지분은 45.0%가 된다(<a class="cite" href="#src-smart">스마트투데이</a>). 앨라배마에서 미 해군 함정을 만드는 오스탈USA도 실사를 마치고 계약 조건을 협상하고 있다(<a class="cite" href="#src-np">뉴스핌</a>). 지상 무기에 조선과 항공기를 더하려는 구상인데, 셋 다 이익보다 비용이 먼저 나간다.</p>
+      <h3 style="font-size:17px;font-weight:500;margin:20px 0 0">KAI 지분은 어디로 가나</h3>
+      <p>KAI의 최대주주는 26.41%를 가진 수출입은행이고, 국민연금을 더한 정부 측 지분은 35.16%다(<a class="cite" href="#src-dd">디지털데일리</a>). 공정거래위원회는 8월 31일 한화의 지분 취득을 승인하면서 15.89%로는 KAI를 지배한다고 보기 어렵다고 했다. 한화가 최다 출자자가 되거나 임원의 3분의 1 이상 또는 대표이사를 겸임하면 심사를 다시 받아야 한다(<a class="cite" href="#src-mtn">MTN</a>, <a class="cite" href="#src-dd">디지털데일리</a>). 최대주주가 바뀌려면 방위사업청 의견과 산업통상부 장관의 승인도 필요하다(<a class="cite" href="#src-nt">뉴스토마토</a>). 수출입은행장은 매각 계획이 없다고 했고(<a class="cite" href="#src-fetv">FETV</a>), KAI 사장과 노조는 독과점과 독립성을 이유로 반대한다(<a class="cite" href="#src-shina">신아일보</a>, <a class="cite" href="#src-dd">디지털데일리</a>). 2012년 민영화도 무산된 적이 있다(<a class="cite" href="#src-dd">디지털데일리</a>).</p>
+      <p>인수가 성사되면 한화는 엔진, 레이더, 유도무기에 전투기와 헬기 완제기를 더해 부품 공급사가 아니라 주계약자로 수출 협상에 나설 수 있다 [추측]. 대신 비용이 크다. 수출입은행 지분은 12월 22일 종가로 약 2조7,416억원이고(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산), 경영권 프리미엄 30%를 가정하면 약 3조5,642억원이다 [추측]. 별도 순차입금 4조9,459억원(<a class="cite" href="#src-ic">인베스트조선</a>)에 이 금액을 더하면 증자 이야기가 다시 나올 수 있다 [추측]. 경영권을 얻지 못하면 취득가보다 27% 낮은 소수 지분으로 남는다(필자 계산). 필자는 12개월 안에 민영화가 결정될 가능성을 낮게 보고, 목표가에는 KAI 지분을 시가로만 넣었다 [추측].</p>
+    </div>
+      <div class="panel cap-s">
+        <div class="ptop"><h3>2025년 매출 구성</h3><span class="dm">억원 · 부문 합계 26조9,987억, 내부거래 차감 전 · 한화에어로 IR</span></div>
+        <ul class="blist wide" id="segments"></ul>
+        <p class="cap">비중은 부문 매출 합계 대비이며 필자 계산이다. 연결 매출은 내부거래를 빼고 26조7,029억원이다(<a class="cite" href="#src-ar">사업보고서</a>).</p>
+      </div>
+  </div>
+</section>
+
+<section class="sec alt" id="finance">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>재무 추이</h2><p>매출은 한화오션 연결로 두 배가 됐고, 이익은 지상방산 인도 일정에 따라 분기마다 크게 흔들린다.</p></div>
+    <div class="prose">
+      <p>연결 매출은 2024년 11조2,401억원에서 2025년 26조7,029억원으로 뛰었다(<a class="cite" href="#src-sa">stockanalysis</a>). 증가분의 대부분은 2025년 1분기부터 연결된 한화오션 매출 12조6,884억원이다(<a class="cite" href="#src-ir">한화에어로 IR</a>). 영업이익률은 2024년 15.4%에서 2025년 11.6%로 내려왔는데(<a class="cite" href="#src-eug">유진투자증권</a>), 이익률이 낮은 조선이 섞인 결과이지 방산이 나빠진 것은 아니었다. 지상방산만 보면 이익률은 2024년 22.4%에서 2025년 24.7%로 올랐다(<a class="cite" href="#src-ir">한화에어로 IR</a>, 필자 계산). 2026년 1~3분기에는 연결 매출 21조1,382억원(+15.6%), 영업이익 2조4,564억원(+10.1%)이었다(<a class="cite" href="#src-sat">토요경제</a>). 겉으로는 성장이지만 지상방산 영업이익은 7,634억원으로 이익률이 16.7%로 떨어졌고, 빈자리를 한화오션이 메웠다(<a class="cite" href="#src-nw">뉴스와이어</a>, <a class="cite" href="#src-zd">ZDNet</a>, <a class="cite" href="#src-er">이코노믹리뷰</a>, 필자 계산).</p>
+      <p>지상방산 이익이 흔들리는 이유는 회계에 있다. 완성 장비 수출은 고객에게 넘길 때 매출이 잡히므로, 이익률이 높은 폴란드 물량이 어느 분기에 인도되는지가 분기 실적을 정한다. 2분기에는 이익률이 25.3%였지만(<a class="cite" href="#src-zd">ZDNet</a>, 필자 계산), 폴란드 물량이 빠진 3분기에는 1.7%였다(<a class="cite" href="#src-yd">청년일보</a>, 필자 계산). 여기에 대전사업장 복구 비용 약 300억원을 포함한 일회성 비용 약 500억원과 환율 영향이 겹쳤다(<a class="cite" href="#src-er">이코노믹리뷰</a>, <a class="cite" href="#src-zd">ZDNet</a>). 4분기에는 폴란드로 K9 30문 이상과 천무 발사대가 나간다. 회사는 2026년 천무 인도 목표를 40대 이상에서 60대 이상으로 올렸다(<a class="cite" href="#src-thelec">디일렉</a>). DS투자증권은 4분기 지상방산 매출 3조8,091억원, 영업이익 9,294억원을 예상한다(<a class="cite" href="#src-ni">뉴스임팩트</a>). 이 추정대로면 2026년 지상방산 매출은 8조3,832억원, 이익률은 20.2%다(필자 계산).</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>연결 매출과 영업이익률</h3><span class="dm">억원, % · 2026은 1~3분기 누적 · stockanalysis, 유진투자증권, 토요경제</span></div>
+      <div class="legend"><span><i style="background:var(--bar)"></i>매출(억원)</span><span><i style="background:var(--peri)"></i>2026 1~3분기 매출</span><span><i style="background:var(--t2)"></i>영업이익률(%, 오른쪽 축)</span></div>
+      <div class="chart" id="combo"></div>
+      <p class="cap">영업이익률은 필자 계산이다. 한화오션은 2025년 1분기부터 분기 전체가 연결됐다(<a class="cite" href="#src-ir">한화에어로 IR</a>).</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>지상방산 분기 영업이익률</h3><span class="dm">% · 미래에셋증권, 뉴스와이어, ZDNet, 청년일보</span></div>
+        <ul class="blist lg" id="qopm"></ul>
+        <p class="cap">4Q26은 DS투자증권 추정이다(<a class="cite" href="#src-ni">뉴스임팩트</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>재무상태와 주주환원</h3><span class="dm">이코노믹리뷰, 인베스트조선, CEO스코어데일리</span></div>
+        <ul class="adj" id="backlog"></ul>
+        <p class="cap">연결 순차입금에는 한화오션과 한화시스템의 차입이 들어 있어, 목표가 계산에는 별도 순차입금을 썼다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="orders">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>수주잔고와 고객</h2><p>방산 회사의 앞으로의 매출은 수주잔고로 가늠할 수 있다. 잔고가 얼마나 남았고, 누구에게 기대며, 무엇이 새로 들어올 수 있는지 본다.</p></div>
+    <div class="prose">
+      <p>지상방산 수주잔고는 2023년 말 27.9조원에서 2025년 말 37.2조원으로 늘었다(<a class="cite" href="#src-ir">한화에어로 IR</a>). 2025년 말 폴란드와 맺은 천무 유도탄 5.6조원 계약의 몫이 컸다(<a class="cite" href="#src-ns">뉴스스페이스</a>). 2026년 1분기 말 39.7조원이 정점이었고(<a class="cite" href="#src-nw">뉴스와이어</a>), 2분기 말 38.3조원(<a class="cite" href="#src-zd">ZDNet</a>), 3분기 말 35조원으로 내려왔다(<a class="cite" href="#src-thelec">디일렉</a>). 35조원은 2026년 예상 매출의 약 4.2배라 당장 일감이 끊기지는 않는다(<a class="cite" href="#src-ni">뉴스임팩트</a>, 필자 계산). 문제는 구성이다. 폴란드 K9 기본계약 672문 가운데 364문이 실행계약으로 확정됐다. 기존형인 K9A1 218문은 인도가 끝났고, 폴란드 요구에 맞춘 K9PL 146문은 2027년 말까지 나간다(<a class="cite" href="#src-ge">글로벌이코노믹</a>, <a class="cite" href="#src-fs">파이낸스스코프</a>). 한화투자증권은 2027년 수출 매출의 50.8%가 폴란드에서 나올 것으로 본다(<a class="cite" href="#src-et">이투데이</a>). 2028년 이후 창원 공장의 일감은 남은 308문의 3차 계약과 현지 생산 비율에 달려 있다(<a class="cite" href="#src-ge">글로벌이코노믹</a>). 폴란드 천무 1차 계약의 종료일도 2027년 11월에서 2029년 11월로, 2차는 2030년 6월로 늦춰졌다(<a class="cite" href="#src-et">이투데이</a>). 취소는 아니지만 2027년에 잡힐 매출 일부가 뒤로 갈 수 있다 [추측].</p>
+      <p>2026년에 새로 딴 계약은 수가 많고 크기가 작다. 노르웨이 천무 1조3,162억원, 핀란드 K9 9,414억원, 크로아티아 천무 6,411억원, 스페인 K9(금액 비공개, 6,675억원 이상으로 추정), 미 육군 차륜형 자주포 시제품 1,417억원이다(<a class="cite" href="#src-nway">뉴스웨이</a>). 이 다섯 건을 더하면 약 3.7조원으로 KB증권이 집계한 1~10월 신규 수주 3.2조원보다 큰데(<a class="cite" href="#src-ns">뉴스스페이스</a>, 필자 계산), 스페인 계약의 반영 여부나 집계 범위가 다른 것으로 보인다 [확인 필요]. 고객이 넓어진 것은 좋은 신호다. 한국 무기 수출의 58%가 폴란드에 몰려 있던 2021~25년보다(<a class="cite" href="#src-sipri">SIPRI</a>) 위험이 분산된다. 다만 스페인 128문은 36번째부터 현지에서 만들고(<a class="cite" href="#src-seoulz">Seoulz</a>) 루마니아 54문 중 36문도 현지 생산이라(<a class="cite" href="#src-ge">글로벌이코노믹</a>), 계약 금액이 같아도 국내 공장에 남는 이익은 줄어든다 [추정]. 12월 21일에는 방위사업청과 30mm 차륜형 대공포 등 8,612억원 계약을 맺었다(<a class="cite" href="#src-et">이투데이</a>). 내수는 잔고를 받치지만 수출보다 이익률이 낮다. 2025년 4분기 수출 이익률이 34.0%로 추정된 반면 부문 전체는 19.9%였다(<a class="cite" href="#src-mir">미래에셋증권</a>).</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>지상방산 수주잔고</h3><span class="dm">조원 · 기말 · 한화에어로 IR, 뉴스와이어, ZDNet, 디일렉</span></div>
+        <div class="chart" id="geo-rev"></div>
+        <p class="cap">3분기 말 잔고의 74%가 수출이다(<a class="cite" href="#src-er">이코노믹리뷰</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>남은 인도와 다음 후보</h3><span class="dm">글로벌이코노믹, 뉴스웨이, ZDNet, 시사저널</span></div>
+        <ul class="adj" id="ustats"></ul>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>신규 수주, 2025년과 2026년</h3><span class="dm">조원 · 방산 신규 수주 · 뉴스스페이스</span></div>
+        <div class="chart" id="steam"></div>
+        <p class="cap">KB증권 집계이며 2026년은 1~10월이다(<a class="cite" href="#src-ns">뉴스스페이스</a>). 12월 대공포 계약은 빠져 있다.</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>지상방산 분기 매출과 영업이익</h3><span class="dm">억원 · 미래에셋증권, 뉴스와이어, ZDNet, 청년일보</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>매출</span><span><i style="background:var(--peri)"></i>영업이익</span></div>
+        <div class="chart" id="plat"></div>
+        <p class="cap">매년 4분기에 인도가 몰린다. 2025년 4분기 매출 3조926억원에는 폴란드 K9 26문과 천무 30대가 들어 있다(<a class="cite" href="#src-fs">파이낸스스코프</a>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="flow">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>구매·판매 구조</h2><p>왼쪽은 2025년 연결 영업비용에서 차지하는 비중, 오른쪽은 매출에서 차지하는 비중이다. 주황 번호는 리스크, 테두리 번호는 기회 지점이다. 번호를 가리키면 연결된 흐름만 남는다.</p></div>
+    <div class="prose">
+      <p>2025년 원재료 매입은 조선 6조5,199억원, 지상방산 4조2,780억원, 항공 2조288억원, 한화시스템 방산 1조5,926억원이었다(<a class="cite" href="#src-ar">사업보고서</a>). 네 항목을 합치면 연결 영업비용의 61%다(필자 계산). 공급망의 성격은 부문마다 다르다. 조선은 포스코·현대제철의 후판에, 항공은 GE·프랫앤드휘트니·롤스로이스의 부품에 기댄다(<a class="cite" href="#src-ar">사업보고서</a>). 항공 부문은 엔진 회사가 공급자이자 고객이라, 가격 협상력이 약한 자리다. 지상방산은 주요 매입처를 공개하지 않는다. 보안이 이유이지만(<a class="cite" href="#src-hq">㈜한화 분기보고서</a>), 투자자에게는 화약 원료와 특수강의 조달 위험을 확인할 수 없다는 뜻이기도 하다. 중국은 탄약에 쓰이는 안티몬의 대미 수출 금지를 2027년 1월 27일까지 유예했을 뿐이고, 수출 허가제는 그대로 두고 있다(<a class="cite" href="#src-spg">S&amp;P Global</a>). 지상방산 부문의 1분기 가동률은 78.0%였다(<a class="cite" href="#src-hq">㈜한화 분기보고서</a>).</p>
+      <p>판매 쪽은 매출의 66%가 수출이다(<a class="cite" href="#src-ar">사업보고서</a>). 지상방산은 매출의 57%인 4조6,620억원이 수출이고(<a class="cite" href="#src-eug">유진투자증권</a>, 필자 계산), 조선은 85% 안팎이 해외 선주에게 나간다 [추정]. 흐름 위에서 충격이 가장 큰 리스크는 폴란드 집중(R1)과 유럽의 역내 우선 조달(R2)이다. 둘은 이어져 있다. 폴란드가 SAFE(EU가 회원국의 무기 구매에 빌려주는 공동 대출) 자금을 쓰면 부품의 65%를 유럽에서 사야 하므로(<a class="cite" href="#src-nd">뉴데일리</a>), 창원에서 만든 K9의 자리가 좁아진다. 대전사업장 사고의 제재 가능성(R3)은 내수 매출에, 자본 배분(R4)은 순차입금에, 환율(R5)은 영업외손익을 거쳐 순이익에 영향을 준다. 기회는 폴란드 2차 물량 인도(O1), 미 육군 자주포(O2), 사우디·UAE(O3), 한국 국방비 증액(O4)에서 나온다.</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>리소스 플로우</h3><span class="dm">비용은 2025년 원재료 매입 기준, 지역 배분은 추정 [추정] · 사업보고서, 한화에어로 IR, 유진투자증권</span></div>
+      <div class="flow-legend">
+        <span><span class="sw" style="background:var(--bar)"></span>비용</span>
+        <span><span class="sw" style="background:var(--peri);opacity:.55"></span>매출</span>
+        <span style="display:inline-flex;align-items:center"><span class="mk r">R</span>리스크</span>
+        <span style="display:inline-flex;align-items:center"><span class="mk o">O</span>기회</span>
+      </div>
+      <div class="flow-scroll"><svg id="sankey" viewBox="0 0 1040 500" role="img" aria-label="한화에어로스페이스 비용과 매출 흐름 다이어그램"></svg></div>
+      <ul class="risk-list" id="risk-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="geo">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>규제와 국제 정세</h2><p>지역별 정책과 사건이 이 회사의 어느 매출에 닿는지. 유럽, 미국, 중동, 한국 네 축으로 나눠 본다. 방향 표시는 필자의 판단이다.</p></div>
+    <div class="prose">
+      <p>유럽은 이 회사의 가장 큰 수출 시장이면서 외국산 무기의 조건이 까다로워지는 시장이다. EU의 1,500억 유로 SAFE 대출은 부품 원가의 65%를 역내에서 조달하도록 요구한다(<a class="cite" href="#src-nd">뉴데일리</a>). 효과는 5월 루마니아에서 드러났다. 한화에어로스페이스는 레드백 298대를 28억 유로에, 현지화율 최대 80%로 제안했지만, 루마니아는 33억 3,700만 유로에 현지화율이 약 40%인 유럽산 차량을 골랐다. 298대 중 232대가 SAFE 자금으로 만들어진다(<a class="cite" href="#src-nt">뉴스토마토</a>). 가격과 현지화 조건만 보면 앞섰는데도 졌으므로, 자금 조건이 영향을 준 것으로 보인다 [추정]. 회사의 답은 유럽 안에서 만드는 것이다. 루마니아 K9 공장은 공정률이 90%이고 2027년 상반기에 가동하며(<a class="cite" href="#src-ge">글로벌이코노믹</a>), 폴란드 천무 유도탄 합작공장은 2030년 생산을 목표로 착공했다(<a class="cite" href="#src-zd">ZDNet</a>). 필자는 이 공장들을 매출을 늘리는 투자라기보다 유럽 수주 자격을 지키기 위한 비용으로 본다 [추정]. 전쟁의 향방도 변수다. 러시아와 우크라이나는 성탄절과 연말연시 휴전에 합의했지만 항구적 평화까지는 거리가 있다(<a class="cite" href="#src-khan">경향신문</a>, <a class="cite" href="#src-ge">글로벌이코노믹</a>).</p>
+      <p>미국과 중동은 수주 가능성이 커지고 있지만 아직 양산 계약이 없다. 미 육군은 8월 차륜형 K9(XM1776) 시제품을 최대 2억6,290만달러에 계약했고, 약 10조원 규모의 양산 가능성이 거론된다. 다만 제식명은 시험 단계의 이름이며 채택을 뜻하지 않는다(<a class="cite" href="#src-sj">시사저널</a>). 회사는 아칸소에 22억달러를 들여 탄약 공장을 짓기로 했고(<a class="cite" href="#src-ge">글로벌이코노믹</a>), 오스탈USA를 인수하려면 미국과 호주 정부의 외국인 투자 심사를 통과해야 한다(<a class="cite" href="#src-np">뉴스핌</a>). 중동에서는 UAE와 K9 현지 생산 협약을 맺고(<a class="cite" href="#src-tp">더퍼블릭</a>) 사우디에 법인을 세웠지만(<a class="cite" href="#src-ins">인사이트</a>) 본계약은 아니다. 한국 정부의 정책에는 기회와 위험이 함께 있다. 대통령이 국방비를 장기적으로 GDP의 3.5%까지 늘리겠다고 밝힌 것은 기회지만(<a class="cite" href="#src-et">이투데이</a>), 방위사업청장은 한화에어로스페이스가 대전사업장 사고로 기소되면 입찰참가자격 제한을 받을 수 있다고 말했다. 시행규칙상 안전조치 위반으로 2~5명이 동시에 숨지면 제한 기간은 1년이다(<a class="cite" href="#src-zd">ZDNet</a>).</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>지역</th><th>정책·사건</th><th>닿는 사업</th><th>방향</th></tr></thead>
+      <tbody>
+        <tr><td>EU</td><td>SAFE 부품 원가 65% 역내 조달, 루마니아 장갑차 탈락 (<a class="cite" href="#src-nd">뉴데일리</a>, <a class="cite" href="#src-nt">뉴스토마토</a>)</td><td class="ph-cell">레드백, K9 후속, 현지 공장 이익률</td><td><span class="dir down">리스크</span></td></tr>
+        <tr><td>폴란드</td><td>K9 146문 2027년 말까지 인도, 3차 계약 협상, 천무 계약 기한 연장 (<a class="cite" href="#src-ge">글로벌이코노믹</a>, <a class="cite" href="#src-zd">ZDNet</a>, <a class="cite" href="#src-et">이투데이</a>)</td><td class="ph-cell">2027년 수출 매출의 절반</td><td><span class="dir">양면</span></td></tr>
+        <tr><td>미국</td><td>차륜형 K9(XM1776) 시제품 최대 2억6,290만달러, 필리조선소·오스탈USA (<a class="cite" href="#src-sj">시사저널</a>, <a class="cite" href="#src-np">뉴스핌</a>)</td><td class="ph-cell">2029년 이후 양산, 함정 정비 [추정]</td><td><span class="dir up">기회</span></td></tr>
+        <tr><td>중동</td><td>UAE K9 현지 생산 협약, 사우디 법인 (<a class="cite" href="#src-tp">더퍼블릭</a>, <a class="cite" href="#src-ins">인사이트</a>)</td><td class="ph-cell">K9·천무, 방공 추진기관</td><td><span class="dir up">기회</span></td></tr>
+        <tr><td>한국</td><td>국방비 GDP 3.5% 목표, 대전 사고 입찰 제한 가능성 (<a class="cite" href="#src-et">이투데이</a>, <a class="cite" href="#src-zd">ZDNet</a>)</td><td class="ph-cell">지상방산 내수</td><td><span class="dir">양면</span></td></tr>
+        <tr><td>KAI</td><td>한화 계열 15.89%, 수출입은행 26.41% 현재 매각 계획 없음 (<a class="cite" href="#src-mtn">MTN</a>, <a class="cite" href="#src-fetv">FETV</a>)</td><td class="ph-cell">투자금 2조2,500억원의 회수</td><td><span class="dir down">리스크</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="ripple">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>2·3차 파급</h2><p>사건 하나가 몇 단계를 거쳐 이 회사의 실적과 주가에 닿는지. 단계마다 가설이며, 확인된 수치와 출처를 함께 적었다.</p></div>
+    <div class="prose">
+      <p>경로 A가 가장 중요하다. 유럽이 자기 돈으로 자기 무기를 사는 규칙을 만들면, 1차로 한화의 완제품 수출이 막히고 2차로 회사는 현지 공장을 짓는다. 공장을 지으면 수주는 지킬 수 있지만 3차로 이익률이 내려간다. 부품과 일감이 폴란드와 루마니아에 남기 때문이다. 필자가 2027년 지상방산 이익률을 2025년 24.7%가 아니라 22%로 잡은 이유다 [추측]. 거꾸로 보면 유럽 생산 능력이 모자라는 동안에는 한국 업체의 빠른 납기가 수주에 유리하다. 노르웨이와 크로아티아가 천무를 고른 것이 그 예다(<a class="cite" href="#src-nway">뉴스웨이</a>).</p>
+      <p>경로 B는 대전에서 시작된다. 사고로 기소되면 1년 입찰 제한이 걸릴 수 있고(<a class="cite" href="#src-zd">ZDNet</a>), 정부는 유도무기의 대체 업체를 찾기 어려워진다. 업종의 다른 주요 업체도 이미 24개월 제한 처분을 받아 소송 중이어서(<a class="cite" href="#src-zd">ZDNet</a>), 두 회사가 함께 묶이면 군의 사업이 밀린다. 필자는 그래서 제재가 나와도 기간이 짧거나 집행이 정지될 가능성이 높다고 본다 [추측]. 경로 C는 조선이다. 한화시스템은 10월 한화오션 지분 7.24%를 주가수익스와프(PRS)로 넘겼다. 판 뒤에도 만기까지 주가가 기준가 62,400원보다 내리면 판 쪽이 차액을 물어주는 계약이다(<a class="cite" href="#src-ic">인베스트조선</a>, <a class="cite" href="#src-biz">비즈워치</a>). 12월 22일 종가 51,600원 기준으로 그 차액은 약 2,394억원이다(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산). 방산 회사의 순이익이 조선 주가에 묶여 있는 셈이다. 경로 D는 휴전이다. 휴전이 굳어지면 급한 구매는 줄고 장기 재고 보충과 유럽 현지 생산으로 수요가 옮겨 갈 수 있으며, 이 경우 완제품 수출과 방산주 배수가 먼저 영향을 받는다 [추측].</p>
+    </div>
+    <div class="chains">
+      <div class="chain"><span class="lab">경로 A</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">EU SAFE, 부품 65% 역내 조달</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">완제품 수출 탈락</span><span class="s">루마니아 장갑차 298대 (<a class="cite" href="#src-nt">뉴스토마토</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">현지 공장 투자</span><span class="s">루마니아 2027년 상반기, 폴란드 2030년 (<a class="cite" href="#src-ge">글로벌이코노믹</a>, <a class="cite" href="#src-zd">ZDNet</a>)</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">수주 유지, 이익률 하락</span><span class="s">필자 가정 24.7%→22% [추측]</span></div>
+      </div>
+      <div class="chain"><span class="lab">경로 B</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">대전사업장 폭발, 5명 사망</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">6개월 생산 중단</span><span class="s">2025년 매출 1조3,189억원 사업장 (<a class="cite" href="#src-et">이투데이</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">입찰참가 제한 가능성</span><span class="s">기소 시 최대 1년 (<a class="cite" href="#src-zd">ZDNet</a>)</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">군 사업 지연 또는 제재 완화</span><span class="s">대체 업체 부족 (<a class="cite" href="#src-zd">ZDNet</a>) [추측]</span></div>
+      </div>
+      <div class="chain"><span class="lab">경로 C</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">한화오션 지분 7.24%, PRS로 매각</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">한화시스템에 1조3,834억원 유입</span><span class="s">10월 (<a class="cite" href="#src-ic">인베스트조선</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">조선 주가 하락 시 차액 부담</span><span class="s">현재가 기준 약 2,394억원 (필자 계산)</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">방산 회사 순이익 변동</span><span class="s">한화시스템 지분 46.73%만큼 (<a class="cite" href="#src-sr">SR타임스</a>)</span></div>
+      </div>
+      <div class="chain"><span class="lab">경로 D</span>
+        <div class="step trig"><span class="o">사건 · 진행 중</span><span class="t">러시아·우크라이나 연말 휴전</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">긴급 구매 감소</span><span class="s">최종 합의는 아직 멀다는 평가 (<a class="cite" href="#src-ge">글로벌이코노믹</a>) [추측]</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">재고 보충과 현지 생산으로 이동</span><span class="s">폴란드 3차 계약 조건에 영향 [추측]</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">완제품 수출과 배수 하락</span><span class="s">납기 이점이 약해짐 [추측]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="riskmap">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>리스크·기회 지도</h2><p>04의 번호를 가능성과 충격 크기로 배치했다. 위치는 필자의 판단이다.</p></div>
+    <div class="prose">
+      <p>먼저 볼 것은 폴란드 집중(R1)과 역내 우선 조달(R2)이다. 2027년 수출 매출의 절반이 한 나라에서 나오고(<a class="cite" href="#src-et">이투데이</a>), 그 나라가 쓸 돈에 유럽산 조건이 붙어 있다(<a class="cite" href="#src-nd">뉴데일리</a>). 2026년 안에 맺기를 기대했던 K9 3차 계약은(<a class="cite" href="#src-zd">ZDNet</a>) 작성일까지 발표가 없다. 자본 배분(R4)은 이미 진행 중이다. KAI 지분은 취득가보다 약 27% 낮고(필자 계산), 오스탈USA에는 10억5,000만~12억달러를 제안했는데 경쟁자가 최대 13억5,000만달러를 불렀다(<a class="cite" href="#src-ge">글로벌이코노믹</a>). 이기려면 더 써야 할 수 있다. 입찰 제한(R3)은 가능성은 중간이지만 나오면 충격이 크다.</p>
+      <p>기회 가운데 가장 확실한 것은 폴란드 2차 물량(O1)이다. 이미 계약된 146문이고 일부는 2026년 말에 먼저 들어갔다(<a class="cite" href="#src-ge">글로벌이코노믹</a>). 다만 천무처럼 인도 일정이 늦춰질 위험은 남아 있다. 미 육군 자주포(O2)와 중동(O3)은 규모가 크지만 시험과 협상에 시간이 걸린다. 미국은 시험에만 최소 2~3년이 필요하다(<a class="cite" href="#src-ge">글로벌이코노믹</a>). 이 판단이 틀릴 수 있는 조건은 두 가지다. 사우디나 UAE에서 수조원대 본계약이 2027년 상반기에 나오는 경우에는 필자의 목표가가 낮은 것이 되고, 4분기 지상방산 영업이익이 증권사 추정치 9,294억원에 크게 못 미치면(<a class="cite" href="#src-ni">뉴스임팩트</a>) '인도 시점 문제'라는 설명 자체를 의심해야 한다.</p>
+    </div>
+    <div class="panel cap-w">
+      <div class="ptop"><h3>가능성과 충격</h3><span class="dm">위치는 필자 판단</span></div>
+      <div class="chart" id="scatter"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="target">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>목표 주가 산정</h2><p>목표 주가는 향후 12개월 안에 도달할 것으로 보는 가격이다. 국내 증권사는 이 회사를 주로 사업부 합산(SOTP)으로 평가한다. 직접 하는 방산·항공 사업의 가치를 구하고, 자회사 지분가치를 할인해 더한 뒤 순차입금을 뺀다. 필자도 이 방식을 기본값으로 쓴다. 12개월 목표 주가는 2027년 이익에 기반한 값이고, 시장 기대 반영 주가는 새 수주가 확인돼 1년 뒤에도 같은 배수를 받는다고 보고 2028년 이익 기대를 넣은 값이다. 원 단위에서 반올림한다.</p></div>
+    <div class="prose">
+      <p>증권사 산식은 사업가치와 지분가치를 더하는 점이 같지만, 배수와 차입금 처리가 다르다. 유진투자증권은 2028년 세후영업이익 2조7,130억원에 29배를 곱하고 상장 자회사를 50% 할인해 166만원을 냈다(<a class="cite" href="#src-eug">유진투자증권</a>). KB증권도 지상방산·항공우주의 영업가치에 지분가치를 더하고 올해 말 예상 별도 순차입금을 뺀다(<a class="cite" href="#src-kb">KB증권</a>). 다올투자증권은 3분기 뒤 지상방산에 적용하는 PER을 30배에서 20배로 낮췄다(<a class="cite" href="#src-isd">인포스탁데일리</a>). 필자는 매출을 확인된 증권사 추정보다 낮게 잡았다. 2027년 지상방산 매출은 2026년 예상치 8조3,832억원에 회사 전망 성장률 15%를 적용한 9.6조원, 이익률은 2024년 22.4%, 2025년 24.7%, 2026년 예상 20.2%의 평균에 가까운 22%다(<a class="cite" href="#src-ir">한화에어로 IR</a>, <a class="cite" href="#src-thelec">디일렉</a>, <a class="cite" href="#src-ni">뉴스임팩트</a>, 필자 계산). 항공우주는 2026년 1~3분기 572억원을 참고해 800억원으로 두었다(<a class="cite" href="#src-nw">뉴스와이어</a>, <a class="cite" href="#src-zd">ZDNet</a>, <a class="cite" href="#src-er">이코노믹리뷰</a>, 필자 계산). 합계 영업이익 2조1,920억원에서 실효 법인세율 24%를 가정해 빼면 세후영업이익은 1조6,659억원이다(필자 계산).</p>
+      <p>목표 배수는 23배다. 필자가 배수를 확인한 증권사 가운데 가장 낮은 다올투자증권의 PER 20배는 2028년 이익에 적용한 값이라(<a class="cite" href="#src-isd">인포스탁데일리</a>), 이익이 한 해 15% 자란다고 보면 2027년 기준으로 23배가 된다(필자 계산). PER을 세후영업이익에 쓰고 차입금을 따로 빼면 PER만 쓸 때보다 값이 조금 낮게 나온다 [추정]. 증권사 가운데 확인된 가장 낮은 배수를 따른 이유는 잔고가 줄고 있고 새 대형 계약이 확인되지 않았기 때문이다. 자회사는 12월 22일 종가로 계산한 한화시스템·한화오션·쎄트렉아이 지분가치를 증권사 관행대로 50% 할인하고, KAI는 연결하지 않는 소수 지분이라 시가 그대로 더해 6조8,847억원이다(<a class="cite" href="#src-naver">네이버페이증권</a>, <a class="cite" href="#src-mir">미래에셋증권</a>, 필자 계산). 여기서 9월 말 별도 순차입금 4조9,459억원을 뺀다(<a class="cite" href="#src-ic">인베스트조선</a>). 크기를 매긴 조정은 세 가지다. 대전 사고의 입찰 제한 가능성 −3%, 오스탈USA 인수로 이어질 수 있는 자본 배분 −3%, 잔고에 없는 미국·중동 양산 가능성 +4%다 [추측]. 결과는 766,761원이다. 같은 산식에 2028년 매출 성장 15%와 항공우주 이익 1,200억원을 넣으면 시장 기대 반영 주가는 885,558원이 된다(필자 계산). 이 값은 폴란드 K9 2차 인도가 끝난 자리를 새 계약이 메운다는 조건이 붙는다. 그렇지 않아 2028년 이익에 20배만 적용하면 774,867원으로 12개월 목표와 거의 같다(필자 계산). 한화오션 지분 스와프의 평가 차액은 확정 전이라 두 값에 넣지 않았다.</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>1단계 · 기본 산식 (2027년 실적 기반)</h3><span class="dm">입력값은 필자 가정 [추측] · 조원</span></div>
+      <div class="formula">
+        <div class="term"><span class="tl">방산·항공 사업가치</span><span class="tv">38.32<small>조원</small></span><span class="tn">세후영업이익 1조6,659억 × 23배</span></div>
+        <span class="op">+</span>
+        <div class="term"><span class="tl">자회사·KAI 지분</span><span class="tv">6.88<small>조원</small></span><span class="tn">상장 자회사 50% 할인, KAI 시가</span></div>
+        <span class="op">−</span>
+        <div class="term"><span class="tl">별도 순차입금</span><span class="tv">4.95<small>조원</small></span><span class="tn">2026년 9월 말</span></div>
+        <span class="op">=</span>
+        <div class="term res"><span class="tl">기준 목표가</span><span class="tv">782,409<small>원</small></span><span class="tn">40.26조원 ÷ 5,145만주</span></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>2단계 · 필자 조정</h3><span class="dm">기준 목표가 대비</span></div>
+        <div class="chart" id="bridge"></div>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>조정 요소</h3><span class="dm">크기는 필자 판단</span></div>
+        <ul class="adj" id="adj"></ul>
+      </div>
+    </div>
+    <div class="eq">12개월 목표 주가 (2027년 실적 기반) = (38조3,162억 + 6조8,847억 − 4조9,459억) ÷ 5,145만주 × (1 − 2%) = 766,761원 (금액은 반올림 표시, 필자 계산)</div>
+    <div class="eq" style="margin-top:8px">시장 기대 반영 주가 (2028년 실적 기대 포함) = (44조5,530억 + 6조8,847억 − 4조9,459억) ÷ 5,145만주 × (1 − 2%) = 885,558원 (금액은 반올림 표시, 필자 계산)</div>
+    <details class="range">
+      <summary>조건에 따른 가능 범위</summary>
+      <p>필자의 산식에서 변수를 하나씩만 바꾼 결과다(필자 계산).</p>
+      <ul class="adj" id="sens"><li class="hd"><span class="an">바꾼 변수</span><span class="ap">12개월 목표</span><span class="aw">시장 기대 반영</span></li><li class="tot"><span class="an">본문 가정<small>매출 9.6조원, 이익률 22%, 23배, 별도 순차입금 4.95조원, 조정 −2%</small></span><span class="ap">766,761원</span><span class="aw">885,558원</span></li><li class=""><span class="an">이익률 20%<small>현지 생산 비중이 더 빨리 늘어나는 경우</small></span><span class="ap">702,834원</span><span class="aw">812,042원</span></li><li class=""><span class="an">이익률 24.7%<small>2025년 수준 회복</small></span><span class="ap">853,062원</span><span class="aw">984,805원</span></li><li class=""><span class="an">배수 20배<small>수주 공백이 2027년에도 이어지는 경우</small></span><span class="ap">671,565원</span><span class="aw">774,867원</span></li><li class=""><span class="an">배수 29배<small>유진투자증권 수준(2028년 이익 기준 배수)</small></span><span class="ap">957,152원</span><span class="aw">1,106,940원</span></li><li class=""><span class="an">2028년 배수 20배<small>새 수주 없이 2028년 이익에 20배만 적용하는 경우(시장 기대 값만 변화)</small></span><span class="ap">766,761원</span><span class="aw">774,867원</span></li><li class=""><span class="an">법인세율 27.5%<small>공제 없이 최고 세율을 내는 경우 [추정]</small></span><span class="ap">733,150원</span><span class="aw">846,476원</span></li><li class=""><span class="an">2027년 매출 8.4조원<small>2026년 예상치에서 정체</small></span><span class="ap">678,861원</span><span class="aw">784,474원</span></li><li class=""><span class="an">자회사 할인 없음<small>한화시스템·한화오션 지분을 시가 그대로 반영</small></span><span class="ap">876,319원</span><span class="aw">995,116원</span></li><li class=""><span class="an">순차입금 1조원 감소<small>4분기 인도 대금 유입</small></span><span class="ap">785,808원</span><span class="aw">904,606원</span></li><li class=""><span class="an">조정 0%<small>필자 조정을 모두 뺀 값</small></span><span class="ap">782,409원</span><span class="aw">903,631원</span></li></ul>
+      <p>이익률 1%포인트는 12개월 목표 주가를 약 3만2,000원, 배수 1배는 약 3만1,700원 움직인다. 결과를 가장 크게 바꾸는 것은 새 수주가 확인된 뒤 시장이 줄 배수다.</p>
+    </details>
+    <div class="panel">
+      <div class="ptop"><h3>3단계 · 다른 방식과 비교</h3><span class="dm">세로선은 현재 주가 726,000원</span></div>
+      <ul class="adj cmp" id="cmp"></ul>
+      <p class="cap">현재 주가는 필자 추정 세후영업이익의 21.3배를 반영하고 있다(필자 계산). PER 방식은 컨센서스 2027년 EPS 51,461원에 이 회사의 2024~26년 분기말 선행 PER 중앙값 17.8배를 곱했다(<a class="cite" href="#src-ms">MarketScreener</a>, <a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산). P/B 방식은 컨센서스 2027년 말 BPS 274,013원에 ROE(자기자본이익률) 16%, COE(주주가 요구하는 수익률) 9%, g(장기 성장률) 3%로 구한 2.17배를 곱했다(<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산) [추측]. 두 방식의 차이는 시장이 이익을 믿는지, 쌓인 자본을 믿는지의 차이다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="take">
+  <div class="in">
+    <div class="head"><span class="no">09</span><h2>결론</h2></div>
+    <div class="prose">
+      <p>작성 시점에서 비교적 확실한 것은 2027년까지 인도할 물량이 있다는 점이다. 폴란드 K9 146문과 천무가 계약으로 잡혀 있고(<a class="cite" href="#src-ge">글로벌이코노믹</a>), 35조원의 잔고가 있다(<a class="cite" href="#src-thelec">디일렉</a>). 불확실한 것은 그다음이다. 잔고를 채울 계약이 유럽의 역내 우선 규칙과 현지 생산 조건을 충족하면서 나와야 하고, 그 사이 회사는 방산에서 번 돈을 조선소와 KAI 지분에 쓰고 있다. 필자는 확인된 증권사 추정보다 낮은 매출과 가장 낮은 배수를 써서 12개월 목표 주가를 766,761원으로, 2028년 기대까지 넣은 값을 885,558원으로 제시한다(필자 계산). 증권사와의 차이는 대부분 배수에서 나온다. 수주가 다시 늘어나는 것이 확인되기 전에는 높은 배수를 주기 어렵다고 보았다. 시장 분위기는 중립이다. 종가는 20일 평균(687,550원)을 넘었지만 60일(750,800원)과 120일 평균(895,700원) 아래에 있고, 52주 등락률은 −18.1%다(<a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산).</p>
+      <p>이 회사의 강점은 납기다. 유럽이 공장을 짓는 동안 K9과 천무를 제때 보낼 수 있었던 것이 지금의 잔고를 만들었다. 그 강점은 유럽의 공장이 돌기 시작하면 약해진다. 한화가 유럽과 미국에 공장을 짓는 것은 현지 조달 규칙에 맞춰 수주 자격을 유지하려는 투자이고, KAI와 조선소 지분을 사는 것은 납기 말고 다른 경쟁력을 얻으려는 투자다 [추정]. 방향은 이해할 수 있지만 순서가 문제다. 수주가 줄어드는 해에 지출이 가장 컸다. 앞으로 확인할 지표는 네 가지다. 2027년 2월 4분기 실적에서 지상방산 영업이익이 추정치 9,294억원 안팎으로 돌아왔는지(<a class="cite" href="#src-ni">뉴스임팩트</a>), 폴란드 K9 3차 계약의 물량과 현지 생산 비율, 대전 사고의 기소 여부, 그리고 2027년 6월 8일까지 다시 공시할 오스탈USA 인수 가격이다(<a class="cite" href="#src-np">뉴스핌</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="deep-cta">
+  <div class="in">
+    <div class="cta">
+      <div><span class="k">심화 분석</span><h3>재무제표로 다시 보기</h3><p>영업이익이 흑자인데 주주 몫은 왜 적자였는지, 연결 이익이 얼마나 한화오션에 기대는지, 9개월 사이 순차입금이 두 배가 된 이유, KAI 지분과 한화오션 지분 매각에 숨은 손실 가능성까지 확인한다.</p></div>
+      <a class="btn dark" href="deep.html">심화 분석 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="src">
+  <div class="in">
+    <div class="head"><span class="no">10</span><h2>출처</h2></div>
+    <div class="ph"><span class="lab">주요 출처 · 확인하지 못한 내용은 [확인 필요], 필자의 추론은 [추측].</span><ul class="srcs">
+      <li id="src-naver"><b>네이버페이증권</b>: <a href="https://fchart.stock.naver.com/sise.nhn?symbol=012450&timeframe=day&count=320&requestType=0">한화에어로스페이스·한화오션·한화시스템·KAI·쎄트렉아이 일별 종가 (~2026-12-22)</a></li>
+      <li id="src-mir"><b>미래에셋증권</b>: <a href="https://securities.miraeasset.com/bbs/download/2142471.pdf?attachmentId=2142471">4분기 리뷰, 목표가 165만원 (02-10)</a></li>
+      <li id="src-ds"><b>대신증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/company-report/57348_1Q26_HA_Review_260503161034%20(1).pdf">1분기 리뷰, 목표가 175만원 (05-04)</a></li>
+      <li id="src-ms"><b>MarketScreener</b>: <a href="https://www.marketscreener.com/quote/stock/HANWHA-AEROSPACE-CO-LTD-6493920/finances/">컨센서스 추정 2026~28</a>, <a href="https://www.marketscreener.com/quote/stock/HANWHA-AEROSPACE-CO-LTD-6493920/consensus/">애널리스트 22명 평균 목표가 (12-15)</a></li>
+      <li id="src-eug"><b>유진투자증권</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/market-report/%EA%B8%B0%ED%83%80%EB%B0%A9%EC%82%B020261016%EC%9C%A0%EC%A7%84%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf">방위산업 리포트, 목표가 166만원 (10-16)</a>, <a href="https://file.alphasquare.co.kr/media/pdfs/company-report/20260210_012450_syyang0901_323.pdf">기업 리포트 (02-10)</a></li>
+      <li id="src-isd"><b>인포스탁데일리</b>: <a href="https://www.infostockdaily.co.kr/news/articleView.html?idxno=218672">다올투자증권 목표가 140만원, PER 30배→20배 (10-30)</a></li>
+      <li id="src-et"><b>이투데이</b>: <a href="https://www.etoday.co.kr/news/view/2663829">국방비 증액 기대·대공포 계약·천무 기한 변경 (12-22)</a>, <a href="https://www.etoday.co.kr/news/view/2601708">KAI 9.90% 취득 완료 (07-08)</a>, <a href="https://www.etoday.co.kr/news/view/2619924">스페인 K9 계약 (08-31)</a>, <a href="https://www.etoday.co.kr/news/view/2654992">대전사업장 생산 재개 (12-01)</a>, <a href="https://www.etoday.co.kr/news/view/2655587">한화투자증권 2027년 전망 (12-02)</a>, <a href="https://www.etoday.co.kr/news/view/2642009">삼성증권 목표가 100만원 (10-30)</a></li>
+      <li id="src-d25"><b>데일리25</b>: <a href="https://www.daily25news.com/news/articleView.html?idxno=9919">현대차·대신·한국투자증권 목표가 (12-08)</a></li>
+      <li id="src-bp"><b>비즈니스포스트</b>: <a href="https://www.businesspost.co.kr/BP?command=article_view&num=453442">한화투자증권 2027년 전망 (12-02)</a></li>
+      <li id="src-sa"><b>stockanalysis</b>: <a href="https://stockanalysis.com/quote/krx/012450/financials/?p=quarterly">분기 손익</a>, <a href="https://stockanalysis.com/quote/krx/012450/financials/balance-sheet/?p=quarterly">분기 재무상태표</a>, <a href="https://stockanalysis.com/quote/krx/012450/financials/cash-flow-statement/?p=quarterly">현금흐름표</a>, <a href="https://stockanalysis.com/quote/krx/012450/financials/ratios/?p=quarterly">배수 이력</a></li>
+      <li id="src-sat"><b>토요경제</b>: <a href="http://sateconomy.co.kr/news/view/1065616166268523">영업흑자에도 지배주주 순손실 (10-29)</a></li>
+      <li id="src-thelec"><b>디일렉</b>: <a href="https://www.thelec.kr/news/articleView.html?idxno=64575">3분기 컨퍼런스콜 (10-29)</a></li>
+      <li id="src-er"><b>이코노믹리뷰</b>: <a href="https://www.econovill.com/news/articleView.html?idxno=755334">3분기 영업익 46% 급감, 순손실 전환 (10-29)</a></li>
+      <li id="src-ir"><b>한화에어로 IR</b>: <a href="https://file.alphasquare.co.kr/media/pdfs/company-ir/20260209%ED%95%9C%ED%99%94%EC%97%90%EC%96%B4%EB%A1%9C%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4_2025%EB%85%84_4%EB%B6%84%EA%B8%B0_%EA%B2%BD%EC%98%81%EC%8B%A4%EC%A0%81_%EB%B0%9C%ED%91%9C.pdf">2025년 4분기·연간 실적발표 자료 (2026-02-09)</a></li>
+      <li id="src-nw"><b>뉴스와이어</b>: <a href="https://www.newswire.co.kr/newsRead.php?no=1033542">2026년 1분기 실적 발표</a>, <a href="https://www.newswire.co.kr/newsRead.php?no=1005563">2024년 실적 발표</a></li>
+      <li id="src-zd"><b>ZDNet</b>: <a href="https://zdnet.co.kr/view/?no=20261029153450">3분기 어닝쇼크 (10-29)</a>, <a href="https://zdnet.co.kr/view/?no=20260731153630">2분기 영업이익 1조 (07-31)</a>, <a href="https://zdnet.co.kr/view/?no=20260731144756">폴란드 K9 3차 계약·천무 현지 공장 (07-31)</a>, <a href="https://zdnet.co.kr/view/?no=20261021174922">LIG D&amp;A 제재와 한화에어로 (10-21)</a></li>
+      <li id="src-cbc"><b>CBC뉴스</b>: <a href="https://www.cbci.co.kr/news/articleView.html?idxno=617836">한화오션 최대주주 등 지분율 30.44% (10월)</a></li>
+      <li id="src-ic"><b>인베스트조선</b>: <a href="https://www.investchosun.com/site/data/html_dir/2026/12/01/2026120180214.html">커지는 경계감, 별도 순차입금 4.9조 (12-01)</a>, <a href="https://www.investchosun.com/site/data/html_dir/2026/10/19/2026101980082.html">한화오션 지분 PRS 만기 1년의 의미 (10-19)</a>, <a href="https://www.investchosun.com/site/data/html_dir/2026/10/27/2026102780169.html">1차 PRS 물량 대부분 정산 (10-27)</a>, <a href="https://www.investchosun.com/site/data/html_dir/2026/09/22/2026092280088.html">필리조선소와 한화에어로 (09-22)</a></li>
+      <li id="src-biz"><b>비즈워치</b>: <a href="https://news.bizwatch.co.kr/article/industry/2026/06/17/0021/">KAI 지분에 1.7조 투입 (06-17)</a>, <a href="https://news.bizwatch.co.kr/article/industry/2026/10/20/0045/">한화시스템 PRS와 KAI 취득 (10-20)</a></li>
+      <li id="src-np"><b>뉴스핌</b>: <a href="https://www.newspim.com/news/view/20261209001105">오스탈USA 실사 완료, 계약 협상 (12-09)</a>, <a href="https://www.newspim.com/news/view/20261102001252">LS증권 목표가 100만원 (11-02)</a></li>
+      <li id="src-ns"><b>뉴스스페이스</b>: <a href="https://www.newsspace.kr/news/article.html?no=17150">K-방산 수주 반토막, KB증권 집계 (12월)</a></li>
+      <li id="src-ge"><b>글로벌이코노믹</b>: <a href="https://www.g-enews.com/article/World/2026/12/20261221043858326820990b2dc5_1">루비오 "러·우 최종 합의는 시기상조" (12-21)</a>, <a href="https://www.g-enews.com/article/Politics/2026/12/202612181132148829fbbec65dfb_1">폴란드 K9 물량과 창원 일감 (12-18)</a>, <a href="https://g-enews.com/article/Politics/2026/12/202612201727124132fbbec65dfb_1">루마니아 K9 공장 90% (12-20)</a>, <a href="https://g-enews.com/article/World/2026/12/202612170652278121fbbec65dfb_1">와일드캣의 오스탈USA 최고가 제안 (12-17)</a>, <a href="https://www.g-enews.com/article/World/2026/12/202612100734409274fbbec65dfb_1">미 육군 K9MH와 파인블러프 투자 (12-10)</a></li>
+      <li id="src-nd"><b>뉴데일리</b>: <a href="https://biz.newdaily.co.kr/site/data/html/2026/09/16/2026091600107.html">SAFE 65% 조건과 현지 생산 (09-16)</a>, <a href="https://biz.newdaily.co.kr/site/data/html/2026/12/22/2026122250103.html">12월 22일 시황 (12-22)</a>, <a href="https://biz.newdaily.co.kr/site/data/html/2026/10/27/2026102700264.html">한화시스템 3분기 (10-27)</a></li>
+      <li id="src-sj"><b>시사저널</b>: <a href="https://www.sisajournal.com/news/articleView.html?idxno=389928">미 육군 제식명 XM1776 (10-13)</a></li>
+      <li id="src-tp"><b>더퍼블릭</b>: <a href="https://www.thepublic.kr/news/articleView.html?idxno=308784">UAE K9 현지 생산 협약 (06-23)</a></li>
+      <li id="src-ik"><b>인사이트코리아</b>: <a href="https://www.insightkorea.co.kr/news/articleView.html?idxno=257661">항공엔진 RSP 적자와 2030년 전환 (11월)</a></li>
+      <li id="src-sr"><b>SR타임스</b>: <a href="http://www.srtimes.kr/news/articleView.html?idxno=216804">주주 몫은 1,371억 적자 (11-05)</a></li>
+      <li id="src-mtn"><b>MTN</b>: <a href="https://news.mtn.co.kr/news-detail/2026092314172673013">공정위의 KAI 지분 취득 승인 조건 (09-23)</a></li>
+      <li id="src-nt"><b>뉴스토마토</b>: <a href="https://newstomato.com/ReadNews.aspx?no=1317409">KAI 최대주주 변경 승인 절차 (10월)</a>, <a href="http://www.newstomato.com/ReadNews.aspx?no=1302623">루마니아 장갑차 탈락과 유럽 장벽 (6월)</a></li>
+      <li id="src-smart"><b>스마트투데이</b>: <a href="https://www.smarttoday.co.kr/ko-kr/articles/111959">필리조선소 지분 이전 구조와 오스탈USA 제안 (09-23)</a></li>
+      <li id="src-dd"><b>디지털데일리</b>: <a href="https://www.ddaily.co.kr/page/view/2026090611254005637">KAI 민영화 논의와 노조 반대 (09-06)</a></li>
+      <li id="src-fetv"><b>FETV</b>: <a href="https://www.fetv.co.kr/news/articleView.html?idxno=312112">수출입은행장 "KAI 매각 계획 없다" (10-20)</a></li>
+      <li id="src-shina"><b>신아일보</b>: <a href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5074009">KAI 사장 "한화 경영권 장악 땐 독과점" (10-20)</a></li>
+      <li id="src-ar"><b>사업보고서</b>: <a href="https://financialfilings.com/filings/hanwha-aerospace-co-ltd/annual-report/2026/32955028/">2025년 사업보고서: 원재료 매입, 수출·내수 매출</a></li>
+      <li id="src-yd"><b>청년일보</b>: <a href="https://www.youthdaily.co.kr/news/article.html?no=230203">오션 지분 팔아 부채비율 낮췄지만 (11-24)</a></li>
+      <li id="src-ni"><b>뉴스임팩트</b>: <a href="https://www.newsimpact.co.kr/news/articleView.html?idxno=4002532">DS투자증권 4분기 추정</a></li>
+      <li id="src-fs"><b>파이낸스스코프</b>: <a href="https://www.finance-scope.com/article/print/scp202603160027">4분기 컨콜: 폴란드 물량·마진 (03-16)</a></li>
+      <li id="src-nway"><b>뉴스웨이</b>: <a href="https://www.newsway.co.kr/news/view?ud=2026111914513054588">방산 4사 잔고와 2027년 후보 계약 (11-19)</a>, <a href="https://www.newsway.co.kr/news/view?ud=2026103008412780310">목표가 하향 (10-30)</a></li>
+      <li id="src-sipri"><b>SIPRI</b>: <a href="https://www.sipri.org/sites/default/files/2026-03/fs_2603_at_2025.pdf">무기 이전 2025 (2026-03)</a>, <a href="https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf">Top 100 2025 (2026-12)</a></li>
+      <li id="src-seoulz"><b>Seoulz</b>: <a href="https://www.seoulz.com/news/hanwha-aerospace-build-first-35-k9e-howitzers-spain-south-korea">스페인 K9 초기 35문 한국 생산</a></li>
+      <li id="src-hq"><b>㈜한화 분기보고서</b>: <a href="https://m.hanwhacorp.co.kr/upload/hanwha/IRData/regular/20260514/ccc275a2-2b63-4cfb-82a7-5172c76fb327.pdf">2026년 1분기: 방산 부문 가동률·수주잔고</a></li>
+      <li id="src-spg"><b>S&amp;P Global</b>: <a href="https://www.spglobal.com/energy/en/news-research/latest-news/metals/112426-china-extends-pause-on-us-minerals-ban-to-january-2027">중국 광물 수출통제 유예 연장 (11-24)</a></li>
+      <li id="src-khan"><b>경향신문</b>: <a href="https://www.khan.co.kr/article/202612131659001/">러·우 휴전 합의와 남은 협상 (12-13)</a></li>
+      <li id="src-ins"><b>인사이트</b>: <a href="https://www.insight.co.kr/news/574930">사우디 한화디펜스 아라비아 설립</a></li>
+      <li id="src-kb"><b>KB증권</b>: <a href="https://kbthink.com/securities-view.html?docId=20261029175006960K">3분기 리뷰, 목표가 100만원 (10-29)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 기업 분석 07 · 2026-12-22 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const won=v=>Math.round(v).toLocaleString('ko-KR');
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* figures */
+const kpis=[
+ {k:'매출, 2026년 1~3분기',v:'21조1,382',u:'억원',d:'+15.6% · 한화오션·한화시스템 포함 연결 (<a class="cite" href="#src-sat">토요경제</a>)'},
+ {k:'영업이익, 2026년 1~3분기',v:'2조4,564',u:'억원',d:'+10.1% · 영업이익률 11.6% (<a class="cite" href="#src-sat">토요경제</a>, 필자 계산)'},
+ {k:'지배주주 순이익, 2026년 1~3분기',v:'7,601',u:'억원',d:'3분기만 보면 1,371억원 손실 (<a class="cite" href="#src-sat">토요경제</a>, <a class="cite" href="#src-sr">SR타임스</a>)',warn:1},
+ {k:'지상방산 수주잔고, 9월 말',v:'35.0',u:'조원',d:'3월 말 39.7조원에서 두 분기 연속 감소 (<a class="cite" href="#src-thelec">디일렉</a>, <a class="cite" href="#src-nw">뉴스와이어</a>)',warn:1}];
+$('judge').innerHTML=`
+ <div class="fig"><span class="k">현재 주가</span><span class="v">726,000<small>원</small></span><span class="d"><span class="up">+3.7%</span> vs 12-21 종가 · 4월 7일 종가 고점 1,537,000원 대비 −52.8%</span></div>
+ <div class="fig tgt2"><div class="pair"><div><span class="k">12개월 목표 주가 · 2027년 실적 기반</span><span class="v">766,761<small>원</small></span><span class="d"><span class="up">+5.6%</span> vs 현재 주가 (필자 추정)</span></div><div><span class="k">시장 기대 반영 주가 · 2028년 실적 기대 포함</span><span class="v">885,558<small>원</small></span><span class="d"><span class="up">+22.0%</span> · 증권사 22명 평균 1,240,952원</span></div></div><details class="rv"><summary>조건에 따른 가능 범위<span class="rg"><b>12개월</b>733,499~766,761원</span><span class="rg"><b>시장 기대</b>845,270~885,558원</span></summary><ul><li class="hd"><span>조건</span><span>12개월 목표</span><span>시장 기대 반영</span></li><li><span>필자<small>2027년 지상방산 매출 9.6조원, 이익률 22%, 세후영업이익 23배, 조정 −2%</small></span><span>766,761원</span><span>885,558원</span></li><li><span>검토자 A (사실·출처)<small>12개월은 동의. 현지 생산이 늘어나는 2028년은 이익률 21%</small></span><span>766,761원</span><span>848,801원</span></li><li><span>검토자 B (요청·규칙)<small>천무 인도 기한 연장 반영, 매출 9.4조원, 이익률 21.5%</small></span><span>736,462원</span><span>850,715원</span></li><li><span>검토자 C (반박)<small>법인세율 26%, 배수 22배, 연말 예상 순차입금, 조정 −1%</small></span><span>733,499원</span><span>845,270원</span></li></ul><p>세 검토자는 필자의 산식에서 일부 가정을 바꿔 계산했다(필자 계산). 변수별 민감도는 목표 주가 산정에 있다.</p></details><a class="more" href="#target">산정 방식과 범위 보기</a></div>
+ <div class="fig"><span class="k">시장 분위기, 필자 판단</span><div class="senti" role="img" aria-label="중립"><span class="bull">강세</span><span class="on neu">중립</span><span class="bear">약세</span></div><span class="d">국방비 증액 발언으로 이틀 새 15.1% 반등했지만 52주 −18.1%. 종가는 20일 평균 위, 60·120일 평균 아래 (<a class="cite" href="#src-et">이투데이</a>, <a class="cite" href="#src-naver">네이버페이증권</a>, 필자 계산)</span></div>`;
+const vals=[
+ {k:'PER',u:'배',v:26.8,lo:6.5,hi:45.1,min:0,max:50,rl:'2022~26 분기말 6.5~45.1배',d:'최근 4개 분기 지배주주 순이익 1조3,925억원 기준 · 컨센서스 2027년 EPS 기준 14.1배 (<a class="cite" href="#src-sa">stockanalysis</a>, <a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산)'},
+ {k:'P/B',u:'배',v:3.40,lo:0.85,hi:7.25,min:0,max:8,rl:'2022~26 분기말 0.85~7.25배',d:'9월 말 BPS 213,412원 기준 (<a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)',dp:2},
+ {k:'EV/EBITDA',u:'배',v:13.4,lo:7.5,hi:21.5,min:0,max:25,rl:'2022~26 분기말 7.5~21.5배',d:'12월 21일 종가 기준 집계 · 연결 순차입금과 비지배지분 포함 (<a class="cite" href="#src-sa">stockanalysis</a>)'}];
+$('val').innerHTML=vals.map(o=>{const pc=x=>((x-o.min)/(o.max-o.min)*100).toFixed(1)+'%';const hi=o.v>o.hi,lo=o.v<o.lo,low=(o.v-o.lo)/(o.hi-o.lo)<.1,top=(o.v-o.lo)/(o.hi-o.lo)>.85;
+ return `<div class="fig${hi||top?' warn':''}"><span class="k">${o.k}</span><span class="v">${o.v.toFixed(o.dp||1)}<small>${o.u}</small></span><span class="d">${o.d}</span>
+ <div class="rng" aria-hidden="true"><span class="b" style="left:${pc(o.lo)};width:calc(${pc(o.hi)} - ${pc(o.lo)})"></span><span class="m" style="left:${pc(o.v)}"></span></div>
+ <div class="rng-l"><span>${o.rl}</span></div>
+ <span class="flag${lo||low?' warn':''}">${hi?'자기 이력보다 높음':lo?'자기 이력 하단 아래':low?'자기 이력 바닥권':top?'자기 이력 상단 · 이익 감소 때문':'자기 이력 범위 안'}</span></div>`;}).join('');
+$('kpis').innerHTML=kpis.map(o=>`<div class="fig${o.warn?' warn':''}"><span class="k">${o.k}</span><span class="v">${o.v}<small>${o.u}</small></span><span class="d">${o.d}</span></div>`).join('');
+
+/* price + target chart, day 0 = 2025-12-01 */
+(function(){
+const DAY=s=>Math.round((new Date(s+'T00:00:00Z')-Date.UTC(2025,11,1))/864e5);
+const daily=[["2025-12-01", 813000.0], ["2025-12-02", 824000.0], ["2025-12-03", 866000.0], ["2025-12-04", 855000.0], ["2025-12-05", 895000.0], ["2025-12-08", 937000.0], ["2025-12-09", 960000.0], ["2025-12-10", 923000.0], ["2025-12-11", 904000.0], ["2025-12-12", 961000.0], ["2025-12-15", 908000.0], ["2025-12-16", 875000.0], ["2025-12-17", 870000.0], ["2025-12-18", 851000.0], ["2025-12-19", 884000.0], ["2025-12-22", 886000.0], ["2025-12-23", 900000.0], ["2025-12-24", 878000.0], ["2025-12-26", 870000.0], ["2025-12-29", 949000.0], ["2025-12-30", 941000.0], ["2026-01-02", 946000.0], ["2026-01-05", 1012000.0], ["2026-01-06", 1022000.0], ["2026-01-07", 1010000.0], ["2026-01-08", 1090000.0], ["2026-01-09", 1214000.0], ["2026-01-12", 1212000.0], ["2026-01-13", 1282000.0], ["2026-01-14", 1269000.0], ["2026-01-15", 1294000.0], ["2026-01-16", 1299000.0], ["2026-01-19", 1330000.0], ["2026-01-20", 1309000.0], ["2026-01-21", 1315000.0], ["2026-01-22", 1289000.0], ["2026-01-23", 1255000.0], ["2026-01-26", 1262000.0], ["2026-01-27", 1230000.0], ["2026-01-28", 1288000.0], ["2026-01-29", 1300000.0], ["2026-01-30", 1300000.0], ["2026-02-02", 1239000.0], ["2026-02-03", 1299000.0], ["2026-02-04", 1324000.0], ["2026-02-05", 1227000.0], ["2026-02-06", 1181000.0], ["2026-02-09", 1193000.0], ["2026-02-10", 1146000.0], ["2026-02-11", 1130000.0], ["2026-02-12", 1131000.0], ["2026-02-13", 1105000.0], ["2026-02-19", 1149000.0], ["2026-02-20", 1242000.0], ["2026-02-23", 1236000.0], ["2026-02-24", 1241000.0], ["2026-02-25", 1212000.0], ["2026-02-26", 1194000.0], ["2026-02-27", 1195000.0], ["2026-03-03", 1432000.0], ["2026-03-04", 1323000.0], ["2026-03-05", 1381000.0], ["2026-03-06", 1481000.0], ["2026-03-09", 1434000.0], ["2026-03-10", 1455000.0], ["2026-03-11", 1410000.0], ["2026-03-12", 1465000.0], ["2026-03-13", 1488000.0], ["2026-03-16", 1476000.0], ["2026-03-17", 1396000.0], ["2026-03-18", 1390000.0], ["2026-03-19", 1375000.0], ["2026-03-20", 1320000.0], ["2026-03-23", 1278000.0], ["2026-03-24", 1335000.0], ["2026-03-25", 1400000.0], ["2026-03-26", 1369000.0], ["2026-03-27", 1335000.0], ["2026-03-30", 1308000.0], ["2026-03-31", 1249000.0], ["2026-04-01", 1333000.0], ["2026-04-02", 1417000.0], ["2026-04-03", 1449000.0], ["2026-04-06", 1450000.0], ["2026-04-07", 1537000.0], ["2026-04-08", 1484000.0], ["2026-04-09", 1451000.0], ["2026-04-10", 1507000.0], ["2026-04-13", 1530000.0], ["2026-04-14", 1523000.0], ["2026-04-15", 1509000.0], ["2026-04-16", 1519000.0], ["2026-04-17", 1423000.0], ["2026-04-20", 1425000.0], ["2026-04-21", 1391000.0], ["2026-04-22", 1416000.0], ["2026-04-23", 1425000.0], ["2026-04-24", 1463000.0], ["2026-04-27", 1454000.0], ["2026-04-28", 1395000.0], ["2026-04-29", 1420000.0], ["2026-04-30", 1417000.0], ["2026-05-04", 1465000.0], ["2026-05-06", 1433000.0], ["2026-05-07", 1317000.0], ["2026-05-08", 1307000.0], ["2026-05-11", 1315000.0], ["2026-05-12", 1284000.0], ["2026-05-13", 1286000.0], ["2026-05-14", 1306000.0], ["2026-05-15", 1216000.0], ["2026-05-18", 1227000.0], ["2026-05-19", 1286000.0], ["2026-05-20", 1249000.0], ["2026-05-21", 1248000.0], ["2026-05-22", 1261000.0], ["2026-05-26", 1251000.0], ["2026-05-27", 1244000.0], ["2026-05-28", 1200000.0], ["2026-05-29", 1173000.0], ["2026-06-01", 1138000.0], ["2026-06-02", 1070000.0], ["2026-06-04", 1068000.0], ["2026-06-05", 1049000.0], ["2026-06-08", 1006000.0], ["2026-06-09", 1016000.0], ["2026-06-10", 1031000.0], ["2026-06-11", 1014000.0], ["2026-06-12", 1078000.0], ["2026-06-15", 1084000.0], ["2026-06-16", 1183000.0], ["2026-06-17", 1224000.0], ["2026-06-18", 1189000.0], ["2026-06-19", 1122000.0], ["2026-06-22", 1125000.0], ["2026-06-23", 1073000.0], ["2026-06-24", 1094000.0], ["2026-06-25", 1069000.0], ["2026-06-26", 1011000.0], ["2026-06-29", 1020000.0], ["2026-06-30", 995000.0], ["2026-07-01", 1091000.0], ["2026-07-02", 1116000.0], ["2026-07-03", 1175000.0], ["2026-07-06", 1159000.0], ["2026-07-07", 1122000.0], ["2026-07-08", 1041000.0], ["2026-07-09", 953000.0], ["2026-07-10", 967000.0], ["2026-07-13", 936000.0], ["2026-07-14", 872000.0], ["2026-07-15", 929000.0], ["2026-07-16", 943000.0], ["2026-07-20", 875000.0], ["2026-07-21", 899000.0], ["2026-07-22", 891000.0], ["2026-07-23", 958000.0], ["2026-07-24", 979000.0], ["2026-07-27", 899000.0], ["2026-07-28", 875000.0], ["2026-07-29", 810000.0], ["2026-07-30", 865000.0], ["2026-07-31", 917000.0], ["2026-08-03", 919000.0], ["2026-08-04", 1004000.0], ["2026-08-05", 1007000.0], ["2026-08-06", 1054000.0], ["2026-08-07", 1097000.0], ["2026-08-10", 1152000.0], ["2026-08-11", 1098000.0], ["2026-08-12", 1156000.0], ["2026-08-13", 1185000.0], ["2026-08-14", 1160000.0], ["2026-08-18", 1146000.0], ["2026-08-19", 1177000.0], ["2026-08-20", 1167000.0], ["2026-08-21", 1085000.0], ["2026-08-24", 1105000.0], ["2026-08-25", 1102000.0], ["2026-08-26", 1087000.0], ["2026-08-27", 1150000.0], ["2026-08-28", 1157000.0], ["2026-08-31", 1102000.0], ["2026-09-01", 1058000.0], ["2026-09-02", 1025000.0], ["2026-09-03", 1047000.0], ["2026-09-04", 1055000.0], ["2026-09-07", 1039000.0], ["2026-09-08", 1027000.0], ["2026-09-09", 1047000.0], ["2026-09-10", 1067000.0], ["2026-09-11", 1081000.0], ["2026-09-14", 1133000.0], ["2026-09-15", 1066000.0], ["2026-09-16", 1057000.0], ["2026-09-17", 1098000.0], ["2026-09-18", 1092000.0], ["2026-09-21", 1074000.0], ["2026-09-22", 1062000.0], ["2026-09-23", 1031000.0], ["2026-09-28", 1034000.0], ["2026-09-29", 1020000.0], ["2026-09-30", 1009000.0], ["2026-10-01", 1031000.0], ["2026-10-02", 1069000.0], ["2026-10-06", 1036000.0], ["2026-10-07", 979000.0], ["2026-10-08", 904000.0], ["2026-10-12", 858000.0], ["2026-10-13", 838000.0], ["2026-10-14", 842000.0], ["2026-10-15", 815000.0], ["2026-10-16", 900000.0], ["2026-10-19", 892000.0], ["2026-10-20", 792000.0], ["2026-10-21", 808000.0], ["2026-10-22", 813000.0], ["2026-10-23", 786000.0], ["2026-10-26", 753000.0], ["2026-10-27", 773000.0], ["2026-10-28", 786000.0], ["2026-10-29", 739000.0], ["2026-10-30", 682000.0], ["2026-11-02", 737000.0], ["2026-11-03", 743000.0], ["2026-11-04", 741000.0], ["2026-11-05", 683000.0], ["2026-11-06", 659000.0], ["2026-11-09", 638000.0], ["2026-11-10", 656000.0], ["2026-11-11", 659000.0], ["2026-11-12", 654000.0], ["2026-11-13", 641000.0], ["2026-11-16", 650000.0], ["2026-11-17", 618000.0], ["2026-11-18", 633000.0], ["2026-11-19", 630000.0], ["2026-11-20", 603000.0], ["2026-11-23", 581000.0], ["2026-11-24", 612000.0], ["2026-11-25", 622000.0], ["2026-11-26", 626000.0], ["2026-11-27", 661000.0], ["2026-11-30", 676000.0], ["2026-12-01", 692000.0], ["2026-12-02", 692000.0], ["2026-12-03", 750000.0], ["2026-12-04", 728000.0], ["2026-12-07", 714000.0], ["2026-12-08", 715000.0], ["2026-12-09", 715000.0], ["2026-12-10", 726000.0], ["2026-12-11", 706000.0], ["2026-12-14", 699000.0], ["2026-12-15", 675000.0], ["2026-12-16", 658000.0], ["2026-12-17", 639000.0], ["2026-12-18", 631000.0], ["2026-12-21", 700000.0], ["2026-12-22", 726000.0]].map(([s,v])=>[DAY(s),v]);
+const cons=[['2026-02-10',1650000,'미래에셋 165만',0,-10],['2026-05-04',1750000,'대신 175만',1,-10],['2026-06-22',1800000,'CLSA 180만',0,-10],['2026-08-20',1450000,'노무라 145만',1,-10],['2026-10-16',1660000,'유진 166만',0,-10],['2026-10-30',1400000,'다올 140만',1,4],['2026-10-30',1000000,'삼성 100만',1,18],['2026-12-02',1300000,'한화투자 130만',0,-6],['2026-12-08',990000,'현대차 99만',0,18],['2026-12-15',1240952,'22명 평균 124.1만',0,14]];
+const now=DAY('2026-12-22'),end=DAY('2027-12-22'),cur=726000,tgt=766761,mkt=885558,mlo=845270,mhi=885558;
+const ev=[['2026-02-09','4Q25','e',0],['2026-04-30','1Q26','e',0],['2026-07-31','2Q26','e',0],['2026-10-29','3Q26','e',0],
+ ['2026-06-01','대전사업장 폭발','p',1],['2026-08-28','스페인 K9','p',2],['2026-10-16','한화오션 지분 매각','p',1],
+ ['2027-02-09','4Q26','f',0],['2027-04-30','1Q27','f',0],['2027-06-08','오스탈USA 재공시 기한','p',1],['2027-07-30','2Q27','f',0],['2027-10-29','3Q27','f',0]];
+const w=1100,h=400,P={l:64,r:120,t:20,b:84},t0=0,t1=DAY('2028-01-01'),ih=h-P.t-P.b,YM=2000000,Y0=400000;
+const x=t=>P.l+(t-t0)/(t1-t0)*(w-P.l-P.r),y=v=>P.t+(1-(v-Y0)/(YM-Y0))*ih;let s='';
+[400000,800000,1200000,1600000,2000000].forEach(v=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(v)+4,(v/10000)+'만원',{a:'end'});});
+for(let m=0;m<25;m+=2){const yr=2025+Math.floor((m+11)/12),mo=(m+11)%12;const t=DAY(`${yr}-${String(mo+1).padStart(2,'0')}-01`);s+=T(x(t),h-P.b+18,`${String(yr).slice(2)}.${String(mo+1).padStart(2,'0')}`);}
+s+=`<rect x="${x(now)}" y="${P.t}" width="${x(end)-x(now)}" height="${ih}" style="fill:var(--raised)" opacity=".6"/>`;
+s+=`<line x1="${x(now)}" x2="${x(now)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--t3)" stroke-dasharray="2 3"/>`+T(x(now)-6,P.t+14,'작성일 12-22',{a:'end',f:'var(--f)',s:12})+T(x(end)-6,P.t+14,'12개월 목표 기간',{a:'end',f:'var(--f)',s:12});
+const pl=a=>a.map(([t,v],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+s+=`<path d="${pl(daily)}" fill="none" style="stroke:var(--t1)" stroke-width="1.6"/>`;
+s+=T(x(DAY('2026-04-07')),y(1537000)-10,'주가',{f:'var(--f)',s:12,c:'var(--t1)',w:500});
+cons.forEach(([s0,v,l,r,dy])=>{const t=DAY(s0);s+=`<circle cx="${x(t)}" cy="${y(v)}" r="4.5" style="fill:var(--card);stroke:var(--t2)" stroke-width="1.5"><title>${l} (${won(v)}원)</title></circle>`+T(x(t)+(r?-8:8),y(v)+dy,l,{a:r?'end':'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+const fut=ev.filter(e=>e[2]==='f').map(e=>DAY(e[0]));const lin=(v,t)=>cur+(v-cur)*(t-now)/(end-now);const path=[[now,cur],...fut.map(t=>[t,lin(tgt,t)]),[end,tgt]];const mpath=[[now,cur],...fut.map(t=>[t,lin(mkt,t)]),[end,mkt]];
+const rib=(lo,hi)=>{const ts=[now,...fut,end];return pl(ts.map(t=>[t,lin(hi,t)]))+' '+ts.slice().reverse().map(t=>`L${x(t).toFixed(1)},${y(lin(lo,t)).toFixed(1)}`).join(' ')+' Z';};
+s+=`<path d="${rib(mlo,mhi)}" style="fill:var(--peri)" opacity=".16"><title>조건에 따른 시장 기대 반영 가능 범위 ${won(mlo)}~${won(mhi)}원</title></path>`;
+s+=`<line x1="${x(now)}" x2="${x(end)}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--peri)" stroke-width="2"/>`;
+s+=`<path d="${pl(path)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+path.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" style="fill:var(--peri)"/>`;});
+s+=`<circle cx="${x(now)}" cy="${y(cur)}" r="4" style="fill:var(--t1)"/>`;
+s+=`<path d="${pl(mpath)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="2 3"><title>시장 기대 반영 주가 경로 ${won(mkt)}원</title></path>`;
+mpath.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="2.5" style="fill:var(--card);stroke:var(--peri)" stroke-width="1.2"><title>${won(v)}원</title></circle>`;});
+s+=T(x(end)+8,y(mkt)-12,won(mkt),{a:'start',c:'var(--peri-ink)',w:400,s:13})+T(x(end)+8,y(mkt)+3,'시장 기대 반영',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(end)+8,y(tgt)+14,won(tgt),{a:'start',c:'var(--peri-ink)',w:500,s:13})+T(x(end)+8,y(tgt)+30,'12개월 목표',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(now)+8,y(cur)+24,won(cur),{a:'start',c:'var(--t1)',w:500});
+const by=h-P.b+38;s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${by-14}" y2="${by-14}" style="stroke:var(--hair)"/>`;
+ev.forEach(([d0,l,k,row])=>{const t=DAY(d0),xx=x(t),yy=by+row*16;const c=k==='p'?'var(--risk)':k==='f'?'var(--peri)':'var(--bar-2)';
+ s+=`<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${h-P.b}" style="stroke:${c}" stroke-width="1" opacity="${k==='p'?.45:.2}"/>`;
+ s+=`<rect x="${xx-4}" y="${by-18}" width="8" height="8" transform="rotate(45 ${xx} ${by-14})" style="fill:${c}"/>`+T(xx,yy+6,l,{f:'var(--f)',s:11.5,c:k==='p'?'var(--t1)':'var(--t2)',a:row?'start':'middle'});});
+$('pxchart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="한화에어로스페이스 주가와 목표 주가 추이, 2025년 12월부터 12개월 목표 기간까지">${s}</svg>`;const el=$('pxchart');requestAnimationFrame(()=>{el.scrollLeft=Math.max(0,x(now)/w*el.scrollWidth-el.clientWidth*.6);});})();
+
+/* 2025 revenue mix */
+const seg=[['해양(한화오션)',47.0,'126,884'],['지상방산',30.1,'81,331',1],['한화시스템',13.6,'36,641'],['항공우주',9.3,'25,131']];
+$('segments').innerHTML=seg.map(([n,v,m,lead],i)=>`<li class="${lead?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v}%"></span></span><span class="vl">${fmt(v)}%</span><span class="vl">${m}</span></li>`).join('');
+
+/* quarterly operating margin */
+const qo=[['3Q25',27.1,''],['4Q25',19.9,''],['1Q26',17.1,''],['2Q26',25.3,'폴란드 인도'],['3Q26',1.7,'인도 지연',1],['4Q26E',24.4,'추정']];
+$('qopm').innerHTML=qo.map(([y,v,n,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${y}</span><span class="tr"><span style="width:${v/30*100}%"></span></span><span class="vl">${fmt(v)}%</span><span class="vl" style="font-family:var(--f);font-size:12px">${n}</span></li>`).join('');
+
+/* balance sheet and returns */
+const bl=[['연결 순차입금, 9월 말','2025년 말 4조4,931억원, 순차입금비율 27%→51% (<a class="cite" href="#src-ic">인베스트조선</a>, <a class="cite" href="#src-er">이코노믹리뷰</a>)','9조8,527억원'],['별도 순차입금, 9월 말','2025년 말 5,553억원 (<a class="cite" href="#src-ic">인베스트조선</a>)','4조9,459억원'],['연결 부채비율, 9월 말','2025년 말 221.4% (<a class="cite" href="#src-yd">청년일보</a>)','205.2%'],['이자비용, 3분기','전년 대비 +29% (<a class="cite" href="#src-yd">청년일보</a>)','1,589억원'],['주당 배당금, 2025년 결산','현재가 기준 배당수익률 1.0% (<a class="cite" href="#src-eug">유진투자증권</a>, 필자 계산)','7,000원']];
+$('backlog').innerHTML=bl.map(([n,d,v],i)=>`<li class="${i===9?'tot':''}"><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');
+
+/* user stats by region */
+const us=[['폴란드 K9 2차 잔여','K9PL, 2027년 말까지 인도 (<a class="cite" href="#src-ge">글로벌이코노믹</a>)','146문'],['폴란드 K9 기본계약 미체결분','672문 − 364문, 3차 협상 중 (<a class="cite" href="#src-ge">글로벌이코노믹</a>)','308문'],['노르웨이 천무','2026년 (<a class="cite" href="#src-nway">뉴스웨이</a>)','1조3,162억원'],['핀란드 K9','2026년, 112문 (<a class="cite" href="#src-nway">뉴스웨이</a>)','9,414억원'],['크로아티아 천무','2026년, 18대 (<a class="cite" href="#src-nway">뉴스웨이</a>)','6,411억원'],['미 육군 차륜형 K9','시제품, 옵션 포함 최대 2억6,290만달러 (<a class="cite" href="#src-nway">뉴스웨이</a>, <a class="cite" href="#src-sj">시사저널</a>)','1,417억원']];
+$('ustats').innerHTML=us.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');
+
+function frame(w,h,P,yMin,yMax,ticks,labels,yFmt,right){
+  const iw=w-P.l-P.r, ih=h-P.t-P.b, y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;let s='';
+  ticks.forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--hair)" stroke-width="1"/>`+T(P.l-8,y(t)+4,yFmt(t),{a:'end'});});
+  if(right)right.ticks.forEach(t=>{const yy=P.t+(1-(t-right.min)/(right.max-right.min))*ih;s+=T(w-P.r+8,yy+4,right.fmt(t),{a:'start'});});
+  const bw=iw/labels.length;labels.forEach((l,i)=>{s+=T(P.l+bw*i+bw/2,h-P.b+20,l);});
+  return {s,y,bw,iw,ih};}
+function gbars(id,L,series,yMax,ticks,label,w,h,lab){
+ const P={l:56,r:16,t:28,b:32};const F=frame(w,h,P,0,yMax,ticks,L,v=>v.toLocaleString('ko-KR'));let s=F.s;const n=series.length,bw=F.bw*(n>1?.3:.4);
+ L.forEach((l,i)=>{const x=P.l+F.bw*i+(F.bw-(bw*n+6*(n-1)))/2;
+  series.forEach(([vals,c,nm,ink],j)=>{const v=vals[i];const xx=x+j*(bw+6);
+   s+=`<rect x="${xx}" y="${F.y(v)}" width="${bw}" height="${Math.max(1,F.y(0)-F.y(v))}" rx="3" style="fill:${c}"><title>${l} ${nm} ${v.toLocaleString('ko-KR')}${lab}</title></rect>`;
+   s+=T(xx+bw/2,F.y(v)-6,(v<100?v.toFixed(1):Math.round(v).toLocaleString('ko-KR')),{c:ink?'var(--peri-ink)':'var(--t3)',w:ink?500:400,s:11});});});
+ $(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg>`;}
+
+/* main chart: revenue + operating margin */
+(function(){const L=['2021','2022','2023','2024','2025','2026 1~3Q'],rev=[55414,70604,78897,112401,267029,211382],om=[5.0,5.7,7.5,15.4,11.6,11.6];
+ const w=1100,h=320,P={l:60,r:48,t:20,b:32};
+ const F=frame(w,h,P,0,400000,[0,100000,200000,300000,400000],L,v=>v.toLocaleString('ko-KR'),{min:0,max:20,ticks:[0,5,10,15,20],fmt:v=>v+'%'});let s=F.s;const yr=v=>P.t+(1-v/20)*F.ih;
+ rev.forEach((v,i)=>{const x=P.l+F.bw*i+F.bw*.3,bw=F.bw*.4,last=i===rev.length-1;s+=`<rect x="${x}" y="${F.y(v)}" width="${bw}" height="${F.y(0)-F.y(v)}" rx="4" style="fill:${last?'var(--peri)':'var(--bar)'}"><title>${L[i]} 매출 ${v.toLocaleString('ko-KR')}억원, 영업이익률 ${om[i]}%</title></rect>`;
+  s+=T(x+bw/2,F.y(v)-8,v.toLocaleString('ko-KR'),{c:last?'var(--peri-ink)':'var(--t2)',w:last?500:400});});
+ s+=`<line x1="${P.l+F.bw*4}" x2="${P.l+F.bw*4}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--bar-2)" stroke-dasharray="3 3"/>`+T(P.l+F.bw*4+6,P.t+12,'한화오션 연결 →',{a:'start',f:'var(--f)',s:11.5});
+ const pts=om.map((v,i)=>[P.l+F.bw*i+F.bw/2,yr(v)]);
+ let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;}
+ s+=`<path d="${d}" fill="none" style="stroke:var(--t2)" stroke-width="1.75"/>`;
+ pts.forEach((q,i)=>{const last=i===pts.length-1;s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${last?4:2.5}" style="fill:var(--t2)"><title>${L[i]} 영업이익률 ${om[i]}%</title></circle>`;
+  s+=T(q[0]+(last?30:22),q[1]-6,om[i].toFixed(1)+'%',{c:last?'var(--t1)':'var(--t3)',w:last?500:400,a:'start'});});
+ $('combo').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="매출과 영업이익률, 2021년~2026년 1~3분기">${s}</svg>`;})();
+
+/* backlog, new orders, quarterly land systems */
+gbars('geo-rev',['2023','2024','2025','1Q26','2Q26','3Q26'],[[[27.9,32.4,37.2,39.7,38.3,35.0],'var(--peri)','지상방산 수주잔고',1]],50,[0,10,20,30,40,50],'지상방산 수주잔고, 2023년 말~2026년 9월 말',640,280,'조원');
+gbars('steam',['2025년','2026년 1~10월'],[[[13.9,3.2],'var(--peri)','신규 수주',1]],16,[0,4,8,12,16],'신규 수주, 2025년과 2026년 1~10월',640,280,'조원');
+gbars('plat',['3Q25','4Q25','1Q26','2Q26','3Q26'],[[[21100,30926,12211,21075,12455],'var(--bar)','매출'],[[5725,6160,2087,5330,217],'var(--peri)','영업이익',1]],40000,[0,10000,20000,30000,40000],'지상방산 분기 매출과 영업이익',640,280,'억원');
+
+/* target price: bridge, adjustments, comparison */
+(function(){const base=782409,res=766761;
+ const adj=[['대전 사고 입찰 제한 가능성','기소되면 최대 1년 입찰 제한이 가능하다. 내수 매출이 닿는다(<a class="cite" href="#src-zd">ZDNet</a>) [추측]',-3],['자본 배분','오스탈USA 10억5,000만~12억달러 제안, 가격 경쟁이 붙어 더 커질 수 있음(<a class="cite" href="#src-ge">글로벌이코노믹</a>) [추측]',-3],['미국·중동 양산 옵션','미 육군 차륜형 K9 시제품, UAE·사우디 협상. 잔고에 없음(<a class="cite" href="#src-sj">시사저널</a>, <a class="cite" href="#src-tp">더퍼블릭</a>) [추측]',4],['폴란드 집중','목표 배수를 확인된 증권사 배수 가운데 가장 낮은 수준으로 잡아 반영',0]];
+ const sg=p=>p>0?'+':p<0?'−':'';
+ let rows=adj.map(([n,why,p])=>`<li><span class="an">${n}<small>${why}</small></span><span class="ap ${p>0?'up':p<0?'down':''}">${sg(p)}${Math.abs(p)}%</span><span class="aw">${sg(p)}${won(Math.abs(base*p/100))}</span></li>`).join('');
+ const tot=adj.reduce((a,x)=>a+x[2],0);
+ rows+=`<li class="tot"><span class="an">조정 합계</span><span class="ap ${tot>0?'up':tot<0?'down':''}">${tot?sg(tot):''}${Math.abs(tot)}%</span><span class="aw">${tot?sg(tot):''}${won(Math.abs(base*tot/100))}</span></li>`;
+ $('adj').innerHTML=rows;
+ const w=560,h=300,P={l:64,r:16,t:24,b:56},yMin=720000,yMax=800000,iw=w-P.l-P.r,ih=h-P.t-P.b,y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;
+ const cols=[['기준',base,'base'],...adj.map(([n,,p])=>[n,base*p/100,p>0?'pos':p<0?'neg':'zero']),['목표',res,'res']];
+ const bw=iw/cols.length;let s='',acc=0;
+ [720000,740000,760000,780000,800000].forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(t)+4,(t/10000)+'만',{a:'end'});});
+ cols.forEach(([n,v,k],i)=>{const x=P.l+bw*i+bw*.2,ww=bw*.6;let y0,y1,c;
+  if(k==='base'||k==='res'){y0=y(yMin);y1=y(v);c=k==='res'?'var(--peri)':'var(--bar)';acc=k==='base'?v:acc;}
+  else{const a=acc,b=acc+v;y0=y(Math.min(a,b));y1=y(Math.max(a,b));c=v>0?'var(--bull)':v<0?'var(--bear)':'var(--bar-2)';
+   s+=`<line x1="${x-bw*.4}" x2="${x}" y1="${y(a)}" y2="${y(a)}" style="stroke:var(--bar-2)" stroke-dasharray="2 2"/>`;acc=b;}
+  s+=`<rect x="${x}" y="${y1}" width="${ww}" height="${Math.max(2,y0-y1)}" rx="3" style="fill:${c}"><title>${n} ${won(v)}원</title></rect>`;
+  const lab=k==='base'||k==='res'?won(v):k==='zero'?'0':(v>0?'+':'−')+won(Math.abs(v));
+  s+=T(x+ww/2,y1-6,lab,{c:k==='res'?'var(--peri-ink)':'var(--t2)',w:k==='res'?500:400,s:10});
+  s+=`<text x="${x+ww/2}" y="${h-P.b+16}" text-anchor="end" transform="rotate(-30 ${x+ww/2} ${h-P.b+16})" style="fill:var(--t3);font-family:var(--f);font-size:11px;cursor:default"><title>${n}</title>${n.length>8?n.slice(0,8)+'…':n}</text>`;});
+ s+=T(P.l-8,12,'세로축 72만원부터',{a:'start',f:'var(--f)'});
+ $('bridge').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="기준 목표가에서 조정 후 목표가까지">${s}</svg>`;
+ const now=726000,lo=500000,hi=1800000,pc=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+ const cmp=[['12개월 목표 · 2027년 실적 기반','사업부 합산, 세후영업이익 1조6,659억원 × 23배, 조정 −2% (필자 계산)',766761,true],['시장 기대 반영 · 2028년 실적 기대 포함','세후영업이익 1조9,371억원 × 23배, 조정 −2% (필자 계산)',885558,true],['PER 교차 확인','컨센서스 2027년 EPS × 17.8배 (<a class="cite" href="#src-ms">MarketScreener</a>, <a class="cite" href="#src-sa">stockanalysis</a>, 필자 계산)',916006],['P/B 교차 확인','ROE 16%, COE 9%, g 3% → 2.17배 (<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산)',593695],['유진투자증권 (10-16)','2028년 세후영업이익 × 29배, 3분기 실적 전 (<a class="cite" href="#src-eug">유진투자증권</a>)',1660000],['다올투자증권 (10-30)','지상방산 PER 30배→20배, 2028년 이익 기준 (<a class="cite" href="#src-isd">인포스탁데일리</a>)',1400000],['한화투자증권 (12-02)','2027년 연결 영업이익 4조7,750억원 전망 (<a class="cite" href="#src-bp">비즈니스포스트</a>, <a class="cite" href="#src-et">이투데이</a>)',1300000],['22명 평균 (12-15)','최고 1,790,000원, 최저 1,000,000원 (<a class="cite" href="#src-ms">MarketScreener</a>)',1240952],['현대차증권 (12-08 보도)','위 집계와 별도로 필자가 확인한 최저 (<a class="cite" href="#src-d25">데일리25</a>)',990000]];
+ $('cmp').innerHTML=cmp.map(([n,how,v,lead])=>{const r=(v/now-1)*100,up=r>=0,a=Math.min(v,now),b=Math.max(v,now);
+  return `<li class="${lead?'lead':''}"><span class="an">${n}<small>${how}</small></span><span class="tr"><span class="seg" style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)})"></span><span class="now" style="left:${pc(now)}"></span><span class="dot" style="left:${pc(v)}"></span></span><span class="aw">${won(v)}원<small style="display:block;font-size:12px" class="${up?'up':'down'}">${up?'+':'−'}${Math.abs(r).toFixed(1)}%</small></span></li>`;}).join('');
+})();
+
+/* sankey */
+const RISKS=[
+ {id:'R1',t:'r',n:'폴란드 집중',d:'2027년 수출 매출의 50.8% 전망. K9 3차 계약 미체결 (<a class="cite" href="#src-et">이투데이</a>, <a class="cite" href="#src-ge">글로벌이코노믹</a>)',node:'land',p:0.62,i:0.86,ls:'r',dy:-16},
+ {id:'R2',t:'r',n:'유럽 역내 우선 조달',d:'SAFE 부품 원가 65% 역내 조건. 루마니아 장갑차 탈락 (<a class="cite" href="#src-nd">뉴데일리</a>, <a class="cite" href="#src-nt">뉴스토마토</a>)',node:'defx',p:0.72,i:0.68,ls:'l',dy:-14},
+ {id:'R3',t:'r',n:'대전 사고 입찰 제한',d:'기소 시 최대 1년 제한 가능. 11월 30일 작업중지 해제 (<a class="cite" href="#src-zd">ZDNet</a>, <a class="cite" href="#src-et">이투데이</a>)',node:'kr',p:0.42,i:0.7,ls:'l',dy:-14},
+ {id:'R4',t:'r',n:'자본 배분·차입',d:'KAI 약 2조2,500억원, 오스탈USA 협상, 별도 순차입금 4조9,459억원 (<a class="cite" href="#src-biz">비즈워치</a>, <a class="cite" href="#src-et">이투데이</a>, <a class="cite" href="#src-np">뉴스핌</a>, <a class="cite" href="#src-ic">인베스트조선</a>)',node:'co',p:0.8,i:0.54,ls:'l',dy:-40},
+ {id:'R5',t:'r',n:'원화 강세',d:'3분기 영업외손실 6,416억원 중 5,000억원 안팎이 외화 관련 손실로 추정 (<a class="cite" href="#src-kb">KB증권</a>)',node:'co',p:0.58,i:0.34,ls:'r',dy:0},
+ {id:'O1',t:'o',n:'폴란드 2차 물량 인도',d:'K9PL 146문 2027년 말까지 인도 (<a class="cite" href="#src-ge">글로벌이코노믹</a>)',node:'land',p:0.88,i:0.76,ls:'l',dy:16},
+ {id:'O2',t:'o',n:'미 육군 차륜형 자주포',d:'XM1776 시제품 최대 2억6,290만달러 (<a class="cite" href="#src-sj">시사저널</a>)',node:'defx',p:0.3,i:0.86,ls:'r',dy:14},
+ {id:'O3',t:'o',n:'사우디·UAE',d:'현지 법인과 K9 생산 협약, 본계약 전 (<a class="cite" href="#src-ins">인사이트</a>, <a class="cite" href="#src-tp">더퍼블릭</a>)',node:'land',p:0.36,i:0.56,ls:'l',dy:44},
+ {id:'O4',t:'o',n:'한국 국방비 증액',d:'GDP의 3.5% 장기 목표 (<a class="cite" href="#src-et">이투데이</a>)',node:'kr',p:0.6,i:0.22,ls:'r',dy:14}];
+(function(){
+ const svg=$('sankey');const S=3.4,GAP=12,TOP=52,H=100*S+5*GAP,NW=12;
+ const inputs=[{id:'ship',l:'조선 자재',sub:'포스코·현대제철 후판, 엔진',v:27.6},{id:'def',l:'지상방산 자재',sub:'매입처 비공개',v:18.1},{id:'aer',l:'항공 부품',sub:'GE, P&amp;W, 롤스로이스',v:8.6},{id:'sys0',l:'방산전자 자재',sub:'한화시스템',v:6.7},{id:'etc',l:'인건비·외주·기타',sub:'감가상각 포함',v:39.0}];
+ const types=[{id:'ocean',l:'해양',v:47.0},{id:'land',l:'지상방산',v:30.1},{id:'sys',l:'한화시스템',v:13.6},{id:'aero',l:'항공우주',v:9.3}];
+ const regions=[{id:'shipx',l:'해외 선주',v:40},{id:'defx',l:'해외 방산',v:20},{id:'engx',l:'해외 엔진사',v:6},{id:'kr',l:'국내',v:34}];
+ const M={ocean:{shipx:40,kr:7},land:{defx:17.3,kr:12.8},sys:{defx:2.7,kr:10.9},aero:{engx:6,kr:3.3}};
+ function col(nodes,x){const tot=nodes.reduce((a,n)=>a+n.v*S,0)+GAP*(nodes.length-1);let y=TOP+(H-tot)/2;nodes.forEach(n=>{n.x=x;n.y=y;n.h=n.v*S;n.o=0;n.i=0;y+=n.h+GAP;});}
+ col(inputs,200);col(types,650);col(regions,880);
+ const co={id:'co',l:'한화에어로스페이스',x:420,y:TOP+(H-100*S)/2,h:100*S,o:0,i:0,v:100};
+ const ALL={};[...inputs,...types,...regions,co].forEach(n=>ALL[n.id]=n);
+ let bands='',nodes='',labels='',markers='';
+ function link(a,b,v,cls,c,op,wa){const h=v*S,x0=a.x+(wa||NW),x1=b.x,y0=a.y+a.o,y1=b.y+b.i,xm=(x0+x1)/2;a.o+=h;b.i+=h;
+  bands+=`<path class="band ${cls}" d="M${x0},${y0}C${xm},${y0} ${xm},${y1} ${x1},${y1}L${x1},${y1+h}C${xm},${y1+h} ${xm},${y0+h} ${x0},${y0+h}Z" style="fill:${c}" fill-opacity="${op}"><title>${a.l} → ${b.l} ${v}%</title></path>`;}
+ inputs.forEach(n=>link(n,co,n.v,'f-'+n.id,'var(--bar)',.7));
+ types.forEach(n=>link(co,n,n.v,'f-'+n.id,'var(--peri)',.45,20));
+ types.forEach(t=>regions.forEach(r=>{const v=(M[t.id]||{})[r.id];if(v)link(t,r,v,`f-${t.id} f-${r.id}`,'var(--peri)',.28);}));
+ inputs.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${n.h}" rx="2" style="fill:var(--bar-2)"/>`;
+  labels+=T(n.x-12,n.y+n.h/2-4,n.l,{a:'end',c:'var(--t1)',f:'var(--f)',s:13,w:500})+T(n.x-12,n.y+n.h/2+12,n.sub+' · '+n.v+'%',{a:'end',f:'var(--f)'});});
+ nodes+=`<rect x="${co.x}" y="${co.y}" width="20" height="${co.h}" rx="4" style="fill:var(--hull)"/>`;
+ labels+=T(co.x+10,co.y-12,'한화에어로스페이스',{c:'var(--t1)',f:'var(--f)',s:14,w:500});
+ types.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${Math.max(2,n.h)}" rx="2" style="fill:var(--peri)"/>`;
+  labels+=`<text x="${n.x+NW+8}" y="${n.y+n.h/2+4}" style="fill:var(--t1);font-family:var(--f);font-size:12px;font-weight:500;paint-order:stroke;stroke:var(--page);stroke-width:4px;stroke-linejoin:round">${n.l} <tspan style="font-family:var(--mono);font-weight:400;font-size:11px;fill:var(--t2)">${n.v}%</tspan></text>`;});
+ regions.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${Math.max(2,n.h)}" rx="2" style="fill:var(--peri-ink)"/>`;
+  labels+=T(n.x+NW+12,n.y+n.h/2-2,n.l,{a:'start',c:'var(--t1)',f:'var(--f)',s:13,w:500})+T(n.x+NW+12,n.y+n.h/2+12,n.v+'%',{a:'start'});});
+ const hd=(x,s,a)=>T(x,24,s,{a:a||'middle',c:'var(--t3)',s:12,f:'var(--f)'});
+ labels+=hd(212,'비용 · 2025년 영업비용 비중','end')+hd(430,'회사')+hd(656,'매출 · 2025년 부문 비중')+hd(880,'고객 · 추정 비중','start');
+ RISKS.forEach(r=>{const n=ALL[r.node];let y=n.y+n.h/2+(r.dy||0);const x=inputs.includes(n)?n.x+NW+16:n.x-16;const risk=r.t==='r';
+  markers+=`<g class="marker" tabindex="0" data-id="${r.id}" data-node="${r.node}" role="button" aria-label="${r.id} ${r.n}"><title>${r.id} ${r.n}: ${r.d.replace(/<[^>]+>/g,"")}</title><circle cx="${x}" cy="${y}" r="11" style="fill:${risk?'var(--risk)':'var(--card)'};stroke:${risk?'var(--page)':'var(--peri-ink)'}" stroke-width="${risk?2:1.5}"/>${T(x,y+4,r.id,{c:risk?'var(--risk-ink)':'var(--peri-ink)',s:9.5,w:500})}</g>`;});
+ svg.innerHTML=`<g>${bands}</g><g>${nodes}</g><g>${labels}</g><g>${markers}</g>`;
+ $('risk-list').innerHTML=RISKS.map(r=>`<li data-id="${r.id}" data-node="${r.node}" tabindex="0"><span class="mk ${r.t}">${r.id}</span><div>${r.n}<small>${r.d}</small></div></li>`).join('');
+ function hl(node,id,on){svg.classList.toggle('dim',on);svg.querySelectorAll('.band').forEach(b=>b.classList.toggle('hl',on&&(b.classList.contains('f-'+node)||node==='co')));
+  document.querySelectorAll('#risk-list li').forEach(li=>li.classList.toggle('on',on&&li.dataset.id===id));}
+ document.querySelectorAll('.marker,#risk-list li').forEach(el=>{const f=on=>()=>hl(el.dataset.node,el.dataset.id,on);
+  el.addEventListener('mouseenter',f(true));el.addEventListener('mouseleave',f(false));el.addEventListener('focus',f(true));el.addEventListener('blur',f(false));});
+})();
+
+/* scatter */
+(function(){const w=600,h=340,P={l:44,r:24,t:20,b:40},iw=w-P.l-P.r,ih=h-P.t-P.b,X=v=>P.l+v*iw,Y=v=>P.t+(1-v)*ih;let s='';
+ s+=`<rect x="${X(.5)}" y="${Y(1)}" width="${iw/2}" height="${ih/2}" style="fill:var(--raised)"/>`;
+ [0,.25,.5,.75,1].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--hair)"/><line x1="${P.l}" x2="${w-P.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--hair)"/>`;});
+ s+=T(P.l+iw/2,h-12,'가능성 →',{f:'var(--f)',s:12})+`<text transform="translate(16 ${P.t+ih/2}) rotate(-90)" text-anchor="middle" style="fill:var(--t3);font-family:var(--f);font-size:12px">충격 →</text>`;
+ s+=T(X(.98),Y(.97)+12,'먼저 볼 것',{a:'end',f:'var(--f)',s:12,c:'var(--t2)'});
+ RISKS.forEach(r=>{const x=X(r.p),y=Y(r.i),risk=r.t==='r',left=r.ls==='l';
+  s+=`<circle cx="${x}" cy="${y}" r="12" style="fill:${risk?'var(--risk)':'var(--card)'};stroke:${risk?'var(--card)':'var(--peri-ink)'}" stroke-width="${risk?2:1.5}"><title>${r.id} ${r.n}</title></circle>`+T(x,y+4,r.id,{c:risk?'var(--risk-ink)':'var(--peri-ink)',s:10,w:500})+T(left?x-18:x+18,y+4,r.n,{a:left?'end':'start',c:'var(--t2)',f:'var(--f)',s:12});});
+ $('scatter').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="리스크와 기회의 가능성·충격 지도">${s}</svg>`;})();
+
+})();
+</script>
+</body>
+</html>
