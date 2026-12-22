@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[수정중] 라인메탈 기업 분석</title>
+<meta name="claude:search" content="독일 방산 기업 라인메탈(Rheinmetall, RHM)의 개인 기업 분석 리포트. 유로 주가와 12개월 목표 주가 추이, 수주잔고 780억 유로의 구성, 부문별 매출, 원가와 매출 흐름 다이어그램, 독일 가격 감사·F126 취소·중국 수출통제의 2·3차 파급, PER 기반 목표가 산정을 보라색 대시보드형 페이지로 정리했다. 장갑차와 조선소 크레인 실루엣이 히어로에 있다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction
+   Product: 조선과 국제 정세에 관심 있는 독자를 위해 한 개인이 쓰는 조선 기업 분석 글
+   Character: 차분함, 도면처럼 정확함, 약간 건조함
+   World: 조선소 도크와 선박 도면, 수선과 강판
+   Moments: 히어로의 선박 측면도, 구매·판매 흐름도
+   Signature: 흘수 눈금(draft mark). 섹션 번호와 선수에만 쓴다
+   Layout: 상단 내비 → Very Peri 히어로 장면(왼쪽 위 글, 아래 선박) → 숫자 줄 → 흰/회색 섹션 교대
+   Color: 표면은 graphite 중립 램프. Very Peri는 히어로 장면, 흐름도, 차트마다 핵심 한 곳에만. 마리골드는 리스크 의미색 */
+:root{
+  --page:#fafafa; --card:#ffffff; --raised:#f4f4f5; --hair:rgba(23,23,23,.08); --bar:#d4d4d8; --bar-2:#a1a1aa; --bar-3:#e4e4e7;
+  --t1:#171717; --t2:#525252; --t3:#737373;
+  --peri:#6667AB; --peri-ink:#4E4F8E; --peri-soft:#E6E6F3;
+  --scene:#6667AB; --scene-far:#7C7DB8; --sea:#5A5B9C; --hull:#2E2F5A; --deck:#F4F4F8;
+  --risk:#E9A23B; --risk-ink:#171717; --risk-soft:#FBEBD2;
+  --frost:rgba(250,250,250,.82);
+  --bull:#D93A49; --bull-soft:#FBE4E6; --bear:#2F6BD9; --bear-soft:#E3ECFB;
+  --f:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#141415; --card:#19191b; --raised:#232325; --hair:rgba(237,237,237,.08); --bar:#3f3f46; --bar-2:#71717a; --bar-3:#2e2e33;
+  --t1:#ededed; --t2:#a1a1a6; --t3:#85858b;
+  --peri:#8A8BD0; --peri-ink:#B4B5E8; --peri-soft:#2C2D4E;
+  --scene:#45467F; --scene-far:#55568F; --sea:#38396B; --hull:#17182F; --deck:#D9D9EA;
+  --risk:#F2B256; --risk-ink:#171717; --risk-soft:#3E3324;
+  --frost:rgba(20,20,21,.82); --bull:#F0646F; --bull-soft:#3B2226; --bear:#6B9BF2; --bear-soft:#1F2A40; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--t2);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--page)}
+h1,h2,h3{font-weight:500;color:var(--t1);margin:0;text-wrap:balance}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--frost);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .in{display:flex;align-items:center;gap:24px;height:56px}
+.word{font-size:16px;font-weight:500;color:var(--t1);white-space:nowrap}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:14px;color:var(--t2);text-decoration:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.links a:hover{background:var(--raised);color:var(--t1)}
+.links a:focus-visible{outline:2px solid var(--peri);outline-offset:-2px}
+
+/* hero scene */
+.hero{position:relative;background:var(--scene);color:#fff;overflow:hidden}
+.hero .in{position:relative;z-index:1;min-height:600px;display:flex;flex-direction:column;justify-content:flex-start;padding-block:96px 280px}
+.hero .txt{display:flex;flex-direction:column;gap:16px;max-width:560px}
+.kick{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.72)}
+.hero h1{color:#fff;font-size:56px;line-height:1.05;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:28px;color:rgba(255,255,255,.88);margin:0;max-width:36rem}
+.sub .ex{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-left:8px;white-space:nowrap}
+.ctas{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn.pri{background:#fff;color:var(--hull)}
+.btn.pri:hover{background:rgba(255,255,255,.88)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.alt:hover{background:rgba(255,255,255,.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta-row{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.66);display:flex;gap:16px;flex-wrap:wrap}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px;display:block}
+
+/* figure groups */
+.fgroup{display:flex;flex-direction:column;gap:16px;padding-block:40px 0}
+.fgroup + .fgroup{padding-top:32px}
+.fgroup .gl{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.figs .in.row.judge{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.figs .in.row.perf{padding-block:0}
+.senti{display:flex;gap:4px;margin-top:8px}
+.senti span{font-size:13px;height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;color:var(--t3);background:var(--raised)}
+.senti span.on.bull{background:var(--bull-soft);color:var(--bull);font-weight:500}
+.senti span.on.bear{background:var(--bear-soft);color:var(--bear);font-weight:500}
+.senti span.on.neu{background:var(--bar);color:var(--t1);font-weight:500}
+.up{color:var(--bull)} .down{color:var(--bear)}
+.figs .in.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs .in.row.val{padding-block:0;border-bottom:1px solid var(--hair);padding-bottom:32px}
+.fig a.more{font-size:13px;color:var(--peri-ink);text-decoration:none;margin-top:4px}
+.fig a.more:hover{text-decoration:underline}
+.rng{position:relative;height:6px;background:var(--raised);border-radius:4px;margin-top:12px}
+.rng .b{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.rng .m{position:absolute;top:-4px;width:2px;height:14px;background:var(--t1);border-radius:1px}
+.rng-l{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:8px}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.flag.warn{color:var(--t1)}
+.flag.warn::before{background:var(--risk)}
+.fig.warn .rng .m{background:var(--risk)}
+/* target price */
+.formula{display:grid;grid-template-columns:repeat(5,auto);align-items:end;justify-content:start;gap:8px 20px}
+.formula .term{display:flex;flex-direction:column;gap:4px;min-width:0}
+.formula .term .tl{font-size:13px;color:var(--t2)}
+.formula .term .tv{font-size:28px;line-height:1.1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.formula .term .tv small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.formula .term .tn{font-size:12.5px;color:var(--t3)}
+.formula .op{font-family:var(--mono);font-size:24px;color:var(--t3);padding-bottom:28px}
+.formula .term.res .tv{color:var(--peri-ink)}
+.eq{font-family:var(--mono);font-size:13px;color:var(--t2);background:var(--raised);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.sec.alt .eq{background:var(--card)}
+.adj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.adj li{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.adj li:last-child{border-bottom:0}
+.adj .an{color:var(--t1)}
+.adj .an small{display:block;color:var(--t3);font-size:13px}
+.adj .ap,.adj .aw{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.adj li.tot{font-weight:500}
+.cmp li{grid-template-columns:150px minmax(0,1fr) 120px}
+.cmp .tr{position:relative;height:6px;background:var(--raised);border-radius:4px}
+.sec.alt .cmp .tr{background:var(--bar-3)}
+.cmp .tr .seg{position:absolute;top:0;bottom:0;background:var(--bull-soft);border-radius:4px}
+.cmp .tr .dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--bar-2);transform:translateX(-50%)}
+.cmp li.lead .tr .dot{background:var(--peri)}
+.cmp .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--t1);transform:translateX(-50%)}
+.cta{background:var(--card);border-radius:16px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center}
+.sec.alt .cta{background:var(--page)}
+.cta h3{font-size:20px}
+.cta p{margin:4px 0 0;color:var(--t2);max-width:60ch}
+.cta .k{font-size:13px;color:var(--peri-ink)}
+.btn.dark{background:var(--t1);color:var(--page)}
+.btn.dark:hover{opacity:.88}
+.btn.line{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1px var(--bar)}
+.btn.line:hover{background:var(--raised)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--t2)}
+.chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.chip.ok::before{background:var(--peri)}
+.chip.part::before{background:var(--bar-2)}
+.chip.no::before{background:var(--risk)}
+.chip.risk::before{background:var(--risk)}
+.chip.opp::before{background:var(--peri)}
+.chip.mit::before{background:var(--t2)}
+.dhero{background:var(--scene);color:#fff}
+.dhero .in{padding-block:48px;display:flex;flex-direction:column;gap:12px}
+.dhero h1{color:#fff;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+.dhero .sub{font-size:17px;line-height:26px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sec.alt .rcard{background:var(--page)}
+.rcard h3{font-size:15px}
+.rcard p{margin:0;font-size:14px;color:var(--t2)}
+.rcard .src{font-size:12.5px;color:var(--t3)}
+@media (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}}
+.blist.lg li{grid-template-columns:104px minmax(0,1fr) 72px 88px}
+.srcs a{color:var(--peri-ink)}
+a.cite{color:inherit;text-decoration:underline;text-decoration-color:var(--bar-2);text-underline-offset:3px}
+a.cite:hover{color:var(--peri-ink);text-decoration-color:var(--peri)}
+.srcs li{scroll-margin-top:88px;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.srcs li:target{background:var(--peri-soft);color:var(--t1)}
+.pxp{gap:12px}
+.pxlg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2)}
+.pxlg span{display:inline-flex;align-items:center;gap:8px}
+.pxlg i{display:inline-block;flex:none}
+.pxlg .ln{width:18px;height:2px;background:var(--t1)}
+.pxlg .ln.dash{background:repeating-linear-gradient(90deg,var(--t2) 0 4px,transparent 4px 8px)}
+.pxlg .ln.mid{background:var(--bar-2)}
+.pxlg .ln.peri{background:var(--peri)}
+.pxlg .dot{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--t2)}
+.pxlg .dia{width:8px;height:8px;background:var(--bar-2);transform:rotate(45deg)}
+.pxlg .dia.risk{background:var(--risk)}
+.flow-scroll.px svg{min-width:760px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:.86em;height:.86em;border-radius:.2em;background:#fff;color:var(--scene);font-size:1em;vertical-align:-.04em;margin-right:.28em}
+.mark::after{content:"";}
+.hero .mark,.dhero .mark{font-size:.62em;width:1.3em;height:1.3em;border-radius:.3em;vertical-align:.18em}
+.logo{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:#fff;border-radius:.2em;height:1em;padding:0 .14em;vertical-align:-.14em;margin-right:.3em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.logo img{height:.72em;width:auto;display:block}
+.hero .logo,.dhero .logo{height:.92em;vertical-align:-.06em;border-radius:.16em}
+/* prose */
+.prose{display:flex;flex-direction:column;gap:20px;max-width:68ch}
+.prose p{margin:0;font-size:16px;line-height:1.75;color:var(--t1)}
+.prose .pl{display:block;font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:4px}
+.prose.guide p{color:var(--t2);font-size:15px;line-height:1.7}
+.prose .tagline{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.cap-w{max-width:760px}
+.cap-s{max-width:560px}
+/* figures */
+.figs .in.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:40px 24px}
+.fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig .k{font-size:14px;color:var(--t2)}
+.fig .v{font-size:32px;line-height:1;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:4px}
+.fig .v small{font-size:14px;color:var(--t3);font-weight:400;margin-left:4px}
+.fig .d{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.note{font-family:var(--mono);font-size:12px;color:var(--t3);padding-block:16px 40px}
+
+/* sections */
+.sec{padding-block:48px}
+.sec.alt{background:var(--card)}
+.sec .in{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.no{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.no::before{content:"";width:8px;height:16px;background:repeating-linear-gradient(to bottom,var(--peri) 0 2px,transparent 2px 4px)}
+.head h2{font-size:32px;line-height:1.15}
+.head p{margin:0;color:var(--t2)}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:3fr 2fr}
+.panel{background:var(--card);border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sec.alt .panel{background:var(--page)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ptop h3{font-size:16px}
+.dm{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--t2)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--t3);margin:0}
+
+/* body placeholders */
+.ph{border-radius:16px;padding:24px;background:var(--raised);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph .lab{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.ph p{margin:0;color:var(--t2);max-width:64ch}
+.ph ul{margin:0;padding-left:20px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+
+/* tldr */
+.tldr{list-style:none;margin:0;padding:0;background:var(--page);border-radius:16px}
+.tldr li{display:grid;grid-template-columns:48px 160px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 24px;border-bottom:1px solid var(--hair)}
+.tldr li:last-child{border-bottom:0}
+.tldr .n{font-family:var(--mono);font-size:12px;color:var(--peri-ink)}
+.tldr .t{color:var(--t1);font-weight:500}
+.tldr .g{color:var(--t3);font-size:14px}
+
+/* bar lists */
+.blist{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.blist li{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.blist .nm{color:var(--t1)}
+.blist .tr{height:6px;background:var(--raised);border-radius:4px;overflow:hidden}
+.sec.alt .blist .tr{background:var(--bar-3)}
+.blist .tr span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.blist li.lead .tr span{background:var(--peri)}
+.blist .vl{font-family:var(--mono);font-size:13px;color:var(--t2);text-align:right;font-variant-numeric:tabular-nums}
+.blist.wide li{grid-template-columns:56px minmax(0,1fr) 72px 56px}
+
+/* flow */
+.flow-scroll{overflow-x:auto}
+.flow-scroll svg{min-width:840px;width:100%;height:auto;display:block}
+.flow-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--t2);align-items:center}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:8px;vertical-align:1px}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:500;margin-right:8px;flex:none}
+.mk.r{background:var(--risk);color:var(--risk-ink)}
+.mk.o{background:var(--card);color:var(--peri-ink);box-shadow:inset 0 0 0 1.5px var(--peri-ink)}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;margin:0;padding:0}
+.risk-list li{display:flex;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--t1);transition:background-color .16s var(--ease)}
+.risk-list li.on,.risk-list li:focus-visible{background:var(--raised);outline:none}
+.risk-list li div{min-width:0}
+.risk-list li small{display:block;color:var(--t2);font-size:13px}
+.marker{cursor:pointer}
+.marker:focus{outline:none}
+.marker:focus-visible circle{stroke:var(--t1);stroke-width:3}
+.band{transition:opacity .2s var(--ease)}
+svg.dim .band{opacity:.12}
+svg.dim .band.hl{opacity:.9}
+
+/* ripple */
+.chains{display:flex;flex-direction:column;gap:24px}
+.chain{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.chain .lab{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:12px}
+.step{position:relative;background:var(--card);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .step{background:var(--page)}
+.step .o{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.step .t{font-size:14px;font-weight:500;color:var(--t1)}
+.step .s{font-size:13px;color:var(--t2)}
+.step.trig{box-shadow:inset 0 0 0 1.5px var(--peri)}
+.step.trig .o{color:var(--peri-ink)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--t3);border-right:1.5px solid var(--t3);transform:translate(0,-50%) rotate(45deg)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px 16px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:400;font-size:13px;color:var(--t3)}
+td:first-child{color:var(--t1);font-weight:500;white-space:nowrap}
+td.ph-cell{color:var(--t2)}
+.dir{font-family:var(--mono);font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;color:var(--t2)}
+.dir::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bar-2)}
+.dir.up::before{background:var(--peri)}
+.dir.down::before{background:var(--risk)}
+
+footer .in{padding-block:40px 56px;font-family:var(--mono);font-size:12px;color:var(--t3)}
+
+@media (max-width:900px){
+  .figs .in.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g32,.risk-list{grid-template-columns:minmax(0,1fr)}
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain .lab{padding:0}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translate(-50%,0) rotate(135deg)}
+  .tldr li{grid-template-columns:32px minmax(0,1fr);row-gap:4px}
+  .tldr .g{grid-column:2}
+  .sec{padding-block:32px}
+}
+@media (max-width:640px){
+  .figs .in.row.c3{grid-template-columns:minmax(0,1fr)}
+  .formula{grid-template-columns:minmax(0,1fr)}
+  .formula .op{padding:0}
+  .cmp li{grid-template-columns:minmax(0,1fr) 104px}
+  .cmp .tr{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:767px){
+  .hero .in{min-height:0;padding-block:48px 200px}
+  .hero h1{font-size:40px}
+  .sub{font-size:16px;line-height:24px}
+  .scene{height:200px}
+  .head h2{font-size:28px}
+}
+/* 한글이 섞인 작은 라벨은 본문 서체로: 고정폭 서체는 한글 사이 공백이 넓어진다 */
+.eq,.rng-l,.adj .ap,.adj .aw,.kick,.meta-row,.fig .d,.note,.fgroup .gl,.dm,.prose .pl,.prose .tagline,.ph .lab,.chain .lab,.step .o,.dir,footer .in{font-family:var(--f);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}
+.chip.bad::before{background:var(--risk)}
+#segments li{grid-template-columns:120px minmax(0,1fr) 64px 56px}
+#mix26 li{grid-template-columns:132px minmax(0,1fr) 40px}
+#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 150px;gap:8px}
+#costmix li{grid-template-columns:150px minmax(0,1fr) 64px 48px}
+@media (max-width:600px){#backlog li,#people li,#debt li,#contract li{grid-template-columns:minmax(0,1fr) 0 112px}#segments li,#costmix li{grid-template-columns:96px minmax(0,1fr) 56px 48px}#mix26 li{grid-template-columns:108px minmax(0,1fr) 32px}}
+
+.fig.tgt2 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig.tgt2 .pair>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fig.tgt2 .pair>div+div .v{color:var(--t2)}
+details.range{background:var(--card);border-radius:16px;padding:16px 24px;margin-top:12px}
+.sec.alt details.range{background:var(--card)}
+details.range summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+details.range[open] summary{margin-bottom:8px}
+details.range p{font-size:14px;color:var(--t2);margin:8px 0}
+#sens li{grid-template-columns:minmax(0,1fr) 96px 96px}
+#sens li.hd{font-size:12px;color:var(--t3);padding:6px 0}
+@media (max-width:600px){.fig.tgt2 .pair .v{font-size:26px}#sens li{grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px}details.range{padding:14px 16px}}
+
+.fig.tgt2 details.rv{margin-top:8px;font-size:13px;color:var(--t2)}
+.fig.tgt2 details.rv summary{cursor:pointer;color:var(--t1);font-weight:500}
+.fig.tgt2 details.rv ul{list-style:none;margin:8px 0 0;padding:0}
+.fig.tgt2 details.rv li{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:6px 0;border-top:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.fig.tgt2 details.rv li span+span{text-align:right}
+.fig.tgt2 details.rv li.hd{font-size:12px;color:var(--t3);border-top:0}
+.fig.tgt2 details.rv small{display:block;font-size:12px;color:var(--t3)}
+.fig.tgt2 details.rv p{margin:8px 0 0;font-size:13px;line-height:1.55}
+.pxlg .ln.peri.dot2{background:repeating-linear-gradient(90deg,var(--peri) 0 2px,transparent 2px 5px)}
+.pxlg i.band{width:18px;height:10px;background:var(--peri);opacity:.3;border-radius:2px}
+.fig.tgt2 details.rv summary .rg{display:flex;gap:12px;margin:6px 0 0 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.fig.tgt2 details.rv summary .rg b{font-weight:400;color:var(--t2);font-size:13px;min-width:56px}
+.logo.wide img{height:.46em}
+#ustats li{grid-template-columns:minmax(0,1fr) 0 130px;gap:8px}
+@media (max-width:600px){#ustats li{grid-template-columns:minmax(0,1fr) 0 104px}}
+#segments li{grid-template-columns:96px minmax(0,1fr) 56px 76px}
+
+.chip.no{font-family:var(--f);font-size:13px;color:var(--t2)}
+.chip.no::before{width:8px;height:8px;background:var(--risk)}
+.prose p a:not(.cite){color:var(--peri-ink)}
+#pxchart text{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+</style>
+</head>
+<body><!--sitebar--><style>.sitebar{background:light-dark(#fff,#141415);border-bottom:1px solid light-dark(rgba(23,23,23,.08),rgba(237,237,237,.08));font:14px/1 "Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;position:relative;z-index:31}.sitebar .sb{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));height:44px;display:flex;align-items:center;gap:16px}.sitebar a{color:light-dark(#525252,#a1a1a6);text-decoration:none;border-radius:6px;padding:6px 8px;transition:background-color .15s,color .15s}.sitebar a:hover{background:light-dark(#f1f1f3,#222225);color:light-dark(#171717,#ededed)}.sitebar a:focus-visible{outline:2px solid #6667AB;outline-offset:1px}.sitebar .wm{display:flex;align-items:center;gap:8px;color:light-dark(#171717,#ededed);font-weight:600;margin-left:-8px}.sitebar .wm svg{width:22px;height:22px;fill:light-dark(#16213A,#ededed)}.sitebar .wm circle{fill:light-dark(#2563EB,#4C82F7)}.sitebar nav{margin-left:auto;display:flex;gap:2px;font-size:13px}@media(max-width:420px){.sitebar .wm span{display:none}}</style><div class="sitebar"><div class="sb"><a class="wm" href="../../index.html" target="_top"><svg viewBox="316 318 392 392" aria-hidden="true"><path d="M613.1 624.2C665.9 571.3 673.4 563.4 679.3 554.4C696.1 529.0 703.3 504.9 703.4 474.5C703.4 434.1 688.9 399.4 660.1 371.0C633.9 345.2 602.1 331.6 564.5 330.3C532.9 329.3 506.9 336.4 481.2 353.3C471.4 359.7 465.5 365.3 409.7 420.9L348.8 481.5L360.2 492.3C374.5 505.9 379.3 508.5 390.5 508.5C405.1 508.5 402.9 510.2 459.5 454.0C512.8 401.0 514.7 399.4 530.3 393.5C565.8 380.2 607.1 393.1 629.6 424.7C650.4 453.7 650.3 494.3 629.3 523.8C623.7 531.7 555.4 601.0 553.2 601.0C552.4 601.0 536.8 586.2 518.6 568.1C482.3 532.1 480.1 530.4 465.6 527.3C449.0 523.8 429.1 530.0 417.2 542.3L413.9 545.7L483.2 614.8C521.3 652.8 552.7 684.0 553.0 684.0C553.3 684.0 580.4 657.1 613.1 624.2Z"/><circle cx="371.9" cy="641.4" r="52.3"/></svg><span>덤프 리서치</span></a><nav aria-label="사이트"><a href="../../index.html" target="_top">홈</a><a href="../../industries.html" target="_top">세컨드 오더</a><a href="../../tracker/" target="_top">목표가 추적판</a></nav></div></div><!--/sitebar-->
+<nav class="nav" aria-label="목차">
+  <div class="in">
+    <div class="word">라인메탈 분석</div>
+    <div class="links">
+      <a href="#company">개요</a><a href="#finance">재무</a><a href="#orders">수주·부문</a><a href="#flow">구매·판매</a><a href="#geo">정세</a><a href="#ripple">파급</a><a href="#riskmap">리스크</a><a href="#target">목표가</a><a href="#take">결론</a><a href="deep.html">심화 분석</a><a href="../" target="_top">산업 기초</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <span class="kick">기업 분석 · 방위산업 · 독일</span>
+      <h1><span class="logo wide" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgMjQiPjx0ZXh0IHg9IjEiIHk9IjE5IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjAiIGxldHRlci1zcGFjaW5nPSIwLjYiIGZpbGw9IiMxMTEiPlJIRUlOTUVUQUxMPC90ZXh0Pjwvc3ZnPg==" alt=""></span><span class="wip">[수정중]</span> 라인메탈</h1>
+      <p class="sub">수주잔고 780억 유로를 쌓고도 2026년 전망을 두 번 낮췄다. 모자란 것은 주문이 아니라 계약 서명과 인수 시험, 그리고 현금이다</p>
+      <div class="meta-row"><span>XETRA RHM · Rheinmetall AG</span><span>2026-12-22 작성 · 단위 유로</span><span>개인 견해, 투자 권유 아님</span></div>
+      <div class="ctas"><a class="btn pri" href="#orders">수주·부문 보기</a><a class="btn alt" href="#tldr">요약 읽기</a><a class="btn alt" href="deep.html">심화 분석 보기</a><a class="btn alt" href="../" target="_top">방산 산업 기초</a></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="궤도형 보병전투차 옆에 포탄이 줄지어 서 있고, 멀리 조선소 크레인과 건조 중인 군함이 보이는 실루엣">
+    <rect x="0" y="0" width="1600" height="320" style="fill:var(--scene)"/>
+    <path d="M0 226 Q200 200 400 218 T800 210 T1200 216 T1600 204 L1600 262 L0 262Z" style="fill:var(--scene-far)" fill-opacity=".7"/>
+    <!-- shipyard: gantry crane and hull -->
+    <g style="fill:var(--hull)" fill-opacity=".72">
+      <path d="M1130 258 L1142 92 L1152 92 L1160 258Z"/><path d="M1450 258 L1442 92 L1452 92 L1464 258Z"/>
+      <rect x="1100" y="80" width="400" height="13"/><rect x="1286" y="93" width="26" height="12"/>
+      <rect x="1293" y="105" width="2" height="54"/><rect x="1303" y="105" width="2" height="54"/>
+      <path d="M1176 218 L1440 218 L1418 258 L1196 258Z"/><rect x="1250" y="190" width="104" height="28"/><rect x="1276" y="168" width="44" height="22"/><rect x="1296" y="136" width="4" height="32"/><rect x="1368" y="204" width="26" height="14"/><rect x="1392" y="208" width="26" height="4"/>
+    </g>
+    <!-- infantry fighting vehicle -->
+    <g style="fill:var(--hull)">
+      <path d="M470 206 L520 176 L800 172 L822 184 L830 222 L486 226Z"/>
+      <path d="M596 172 L616 138 L738 136 L758 172Z"/><rect x="420" y="148" width="200" height="7" rx="2"/><rect x="404" y="145" width="22" height="13" rx="2"/>
+      <rect x="668" y="122" width="34" height="15" rx="3"/><rect x="744" y="98" width="2.5" height="40"/>
+      <path d="M476 222 H826 Q846 222 840 240 Q834 260 812 260 H502 Q480 260 470 242 Q462 226 476 222Z"/>
+    </g>
+    <g style="fill:var(--scene)" fill-opacity=".8"><circle cx="512" cy="242" r="12"/><circle cx="560" cy="243" r="12"/><circle cx="608" cy="243" r="12"/><circle cx="656" cy="243" r="12"/><circle cx="704" cy="243" r="12"/><circle cx="752" cy="243" r="12"/><circle cx="800" cy="242" r="12"/></g>
+    <g style="fill:var(--peri-soft)"><circle cx="685" cy="129" r="4"/><rect x="1298" y="132" width="3" height="5"/></g>
+    <rect x="0" y="258" width="1600" height="62" style="fill:var(--sea)"/>
+    <!-- shells waiting for lot acceptance: first ones cleared, the rest dim -->
+    <g style="fill:var(--peri-soft)"><path d="M904 258 V216 Q905 196 913 184 Q921 196 922 216 V258Z"/><path d="M934 258 V216 Q935 196 943 184 Q951 196 952 216 V258Z"/></g>
+    <g style="fill:var(--deck)" fill-opacity=".55"><path d="M964 258 V216 Q965 196 973 184 Q981 196 982 216 V258Z"/><path d="M994 258 V216 Q995 196 1003 184 Q1011 196 1012 216 V258Z"/><path d="M1024 258 V216 Q1025 196 1033 184 Q1041 196 1042 216 V258Z"/><path d="M1054 258 V216 Q1055 196 1063 184 Q1071 196 1072 216 V258Z"/></g>
+  </svg>
+</header>
+
+<section class="figs" aria-label="핵심 수치">
+  <div class="in fgroup"><span class="gl">주가와 판단 · 2026-12-21 Xetra 종가 기준, 단위 유로</span></div>
+  <div class="in row judge c3" id="judge"></div>
+  <div class="in fgroup"><span class="gl">주가와 목표 주가 추이 · 2025년 12월 ~ 12개월 목표 기간</span></div>
+  <div class="in"><div class="panel pxp">
+    <div class="flow-scroll px" id="pxchart"></div>
+    <div class="pxlg"><span><i class="ln"></i>주가, 일별 종가</span><span><i class="dot"></i>증권사 목표가와 평균</span><span><i class="ln peri"></i>필자 12개월 목표와 경로 [추측]</span><span><i class="ln peri dot2"></i>시장 기대 반영 주가 경로</span><span><i class="band"></i>시장 기대 반영 주가의 조건에 따른 가능 범위</span><span><i class="dia"></i>실적 발표</span><span><i class="dia risk"></i>회사·제도 사건</span></div>
+    <p class="cap">주가는 Xetra 일별 종가다(<a class="cite" href="#src-yf">Yahoo Finance</a>, <a class="cite" href="#src-boerse">boerse.de</a>). 12월 21일 종가는 791.50유로다(<a class="cite" href="#src-adhoc">ad-hoc-news</a>). 6월 24일에는 독일 정부의 F126 호위함 취소로(<a class="cite" href="#src-gbf">Global Banking</a>) 종가 기준 하루 18.7%, 11월 5일에는 두 번째 전망 하향으로 16.1% 내렸다(<a class="cite" href="#src-yf">Yahoo Finance</a>, 필자 계산). 증권사 목표가는 JP모건 5월 1,500유로(<a class="cite" href="#src-sole">Il Sole 24 Ore</a>), mwb 1,050유로(<a class="cite" href="#src-mwb">mwb research</a>), 베렌베르크 900유로와 도이체방크 1,350유로, JP모건 11월 930유로(<a class="cite" href="#src-akt">aktiencheck</a>), RBC 1,300유로(<a class="cite" href="#src-adhoc">ad-hoc-news</a>)이고, 평균 1,151유로와 최고 1,735유로는 22명 집계다(<a class="cite" href="#src-akt">aktiencheck</a>). 점선 경로는 실적 발표 때마다 목표가가 조금씩 반영된다고 가정한 필자의 그림이며 예측이 아니다. 연간 실적 발표일 3월 11일은 확인한 일정이고(<a class="cite" href="#src-fch">finanzen.ch</a>), 나머지 2027년 발표일은 2026년 일정을 기준으로 한 [추정]이다.</p>
+  </div></div>
+  <div class="in fgroup"><span class="gl">밸류에이션 · 막대는 라인메탈 자신의 2021~25년 연말 배수 범위, 세로선은 현재값 (<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산)</span></div>
+  <div class="in row val c3" id="val"></div>
+  <div class="in fgroup"><span class="gl">실적 · 계속사업 기준(IFRS), 유로</span></div>
+  <div class="in row perf" id="kpis"></div>
+  <div class="in"><div class="note">출처: 주가(<a class="cite" href="#src-yf">Yahoo Finance</a>, <a class="cite" href="#src-adhoc">ad-hoc-news</a>), 실적·재무상태(<a class="cite" href="#src-q3">3분기 보고서</a>), 연말 배수와 컨센서스(<a class="cite" href="#src-ms">MarketScreener</a>). 특정 회사와 직접 비교하지 않고 라인메탈 자신의 과거 배수를 기준으로 삼았다. 세 배수는 2025년 말의 정점(PER 70배, P/B 14.5배)에서 모두 크게 내려왔지만, 재무장 기대가 붙기 전인 2021~22년 수준(PER 12~17배, P/B 1.5~2.9배)보다는 여전히 높다(<a class="cite" href="#src-ms">MarketScreener</a>). 유럽 방산 업종 평균은 5월 18일 기준 28.6배였다(<a class="cite" href="#src-wt">WisdomTree</a>). 영업이익은 회사가 인수 무형자산 상각과 일회성 항목을 비용에 넣지 않은 기준으로 발표하는 값이다. 등락률과 배수 계산은 필자 계산이며, 목표 주가와 시장 분위기는 필자의 판단이다.</div></div>
+</section>
+
+<section class="sec alt" id="tldr">
+  <div class="in">
+    <div class="head"><span class="no">00</span><h2>요약</h2></div>
+    <ol class="tldr">
+      <li><span class="n">1</span><span class="t">현재 위치</span><span class="g">1~3분기 매출은 83.8억 유로로 38%, 영업이익은 13.4억 유로로 68% 늘었다(<a class="cite" href="#src-q3">3분기 보고서</a>). 그런데 주가는 연초의 절반인 791.5유로다(<a class="cite" href="#src-adhoc">ad-hoc-news</a>). 2026년 매출 전망을 140억~145억 유로에서 약 132억 유로로 두 번 낮췄기 때문이다(<a class="cite" href="#src-fy25">연간 실적 발표</a>, <a class="cite" href="#src-q3">3분기 보고서</a>).</span></li>
+      <li><span class="n">2</span><span class="t">병목의 위치</span><span class="g">전체 주문은 줄지 않았다. 수주잔고 780억 유로 가운데 확정 주문이 543억 유로로 1년 전보다 66% 많다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산). 다만 포탄은 생산 계획 축소를 수요 전망의 하향으로 읽는 시각이 있다(<a class="cite" href="#src-gw">Grosswald</a>). 막힌 곳은 독일 정부의 가격 감사, 포탄 로트의 인수 시험, 늦게 들어오는 선급금이다(<a class="cite" href="#src-call">3분기 콜</a>).</span></li>
+      <li><span class="n">3</span><span class="t">가장 큰 리스크</span><span class="g">가장 큰 고객이 가장 큰 변수다. 독일은 매출의 41%를 차지하는데(<a class="cite" href="#src-q3">3분기 보고서</a>), 6월에 F126 호위함을 취소해 잔고 21.5억 유로를 지웠고(<a class="cite" href="#src-q3">3분기 보고서</a>) 120억 유로가 넘는 복서 장갑차 계약의 가격을 다시 따지고 있다(<a class="cite" href="#src-cmd">자본시장 설명회</a>, <a class="cite" href="#src-call">3분기 콜</a>).</span></li>
+    </ol>
+    <div class="prose">
+      <span class="tagline">2026-12-22 작성 · 작성 시점 기준</span>
+      <p>라인메탈은 장갑차, 포탄, 방공포, 군용 전자장비를 만드는 독일 방산 기업이고, 2026년 2월 군함 조선소 NVL을 인수해 함정까지 손을 넓혔다(<a class="cite" href="#src-h1r">반기 보고서</a>). 유럽 재무장의 상징처럼 여겨지며 2025년 한 해 주가가 크게 올랐고, 2025년 말 주가는 그해 이익의 70배였다(<a class="cite" href="#src-ms">MarketScreener</a>). 2026년은 그 기대가 납기와 만난 해다. 6월에 F126 호위함 사업이 취소됐고(<a class="cite" href="#src-gw">Grosswald</a>), 11월 5일에는 복서 장갑차 계약 지연과 포탄 인수 시험 지연으로 매출 전망을 다시 낮췄으며(<a class="cite" href="#src-call">3분기 콜</a>), 11월 말 자본시장 설명회에서는 2030년 매출 목표를 인수를 뺀 기준 약 450억 유로에서 330억~370억 유로로 내렸다(<a class="cite" href="#src-gw">Grosswald</a>). 12월 21일에는 최고재무책임자가 개인 사유로 계약을 갱신하지 않는다고 발표했다(<a class="cite" href="#src-cfo">CFO 교체 발표</a>). 그 사이 실적 자체는 매출과 이익률이 모두 올랐다(<a class="cite" href="#src-q3">3분기 보고서</a>).</p>
+      <p>필자는 이 간격을 수요보다 전환 속도의 문제로 본다. 유럽의 예산은 유럽 안에서 생산하는 기업에 먼저 배정되고 있고(<a class="cite" href="#src-newdaily">뉴데일리</a>), 라인메탈은 그 규칙의 안쪽에 있다. 반대로 한 정부가 고객이자 가격 심사자이자 검사관인 시장에서는 잔고의 크기가 매출 시점을 보장하지 않는다. 필자는 2027년 매출을 165억 유로, 영업이익률을 18.5%로 가정했다. 컨센서스 매출 171억 유로(<a class="cite" href="#src-ms">MarketScreener</a>)보다 4% 낮다(필자 계산). 여기서 나온 주당순이익 36.6유로에 PER 24배를 곱하고, 현금 유출과 단일 고객 위험(−6%), 역내 생산 거점(+2%)을 반영한 12개월 목표 주가는 842유로로 현재가보다 6.4% 높다(필자 계산). 현재 주가가 2027년 이익을 대체로 반영하고 있다는 뜻이다. 2028년 이익까지 시장이 앞당겨 반영할 때의 시장 기대 반영 주가는 1,148유로다(<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산). 시장이 2028년 이익을 믿기 시작하려면 먼저 2027년 상반기에 서명과 현금이 확인돼야 한다. 시장 분위기는 약세로 판단한다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="company">
+  <div class="in">
+    <div class="head"><span class="no">01</span><h2>회사 개요</h2><p>자동차 부품과 방산을 함께 하던 회사가 방산만 남겼다. 지상장비와 탄약이 매출의 대부분이고, 전자와 방공, 함정이 새 축으로 붙었다.</p></div>
+    <div class="prose">
+      <p>라인메탈은 뒤셀도르프에 본사를 둔 상장사로, 지배주주가 없다. 유동 지분이 약 87%이고 뱅가드, 피델리티, 블랙록 같은 기관이 각각 2~3%를 가진 것으로 집계된다(<a class="cite" href="#src-mwb">mwb research</a>). 2025년 12월에는 자동차 부품 중심의 민수 사업을 중단사업으로 분류했고, 2026년 6월 투자회사 AEQUITA 계열에 잠정가 3.5억 유로로 팔기로 했다(<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-h1r">반기 보고서</a>). 그래서 이 글의 수치는 별도 설명이 없으면 방산만 남은 계속사업 기준이다. 2026년 2월 27일에는 군함 조선사 NVL 지분 100%를 15.15억 유로에 인수했다(<a class="cite" href="#src-h1r">반기 보고서</a>). 9월 말 직원은 계속사업 기준 3만845명으로 1년 전보다 23% 늘었다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산).</p>
+      <p>사업은 다섯 부문이다. 차량 부문은 푸마와 링스 보병전투차, 복서 장갑차, 군용 트럭을 만든다. 무기·탄약 부문은 155mm 포탄과 중구경탄, 전차포, 화약을 만들고 영업이익률이 23.4%로 가장 높다(<a class="cite" href="#src-q3">3분기 보고서</a>). 디지털 부문은 통신, 지휘체계, 병사 체계와 F-35 동체 생산을 맡고, 방공 부문은 스카이레인저 같은 기관포 방공 체계를 만든다. 함정 부문은 NVL 인수로 생겼다. 1~3분기 매출은 차량 39.0억, 무기·탄약 27.1억, 디지털 13.3억, 방공 7.3억, 함정 6.8억 유로였다(<a class="cite" href="#src-q3">3분기 보고서</a>). 이익은 무기·탄약에 몰려 있다. 이 부문은 부문 매출 합계의 29%로 부문 영업이익 합계의 45%를 냈다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산). 그래서 탄약 납품이 늦어지면 매출보다 이익이 더 크게 줄어든다.</p>
+    </div>
+      <div class="panel cap-s">
+        <div class="ptop"><h3>2026년 1~3분기 부문별 매출 구성</h3><span class="dm">억 유로 · 부문 합계 93.4억, 내부거래 차감 전 · 3분기 보고서</span></div>
+        <ul class="blist wide" id="segments"></ul>
+        <p class="cap">함정은 3월부터 연결됐다(<a class="cite" href="#src-h1r">반기 보고서</a>). 부문 간 내부거래를 빼면 그룹 매출은 83.8억 유로다(<a class="cite" href="#src-q3">3분기 보고서</a>).</p>
+      </div>
+  </div>
+</section>
+
+<section class="sec alt" id="finance">
+  <div class="in">
+    <div class="head"><span class="no">02</span><h2>재무 추이</h2><p>매출과 이익률은 꾸준히 올랐다. 문제는 연간 영업이익의 절반 안팎이 4분기에 몰리는 구조와, 이익보다 먼저 나간 현금이다.</p></div>
+    <div class="prose">
+      <p>매출은 2024년 77.2억 유로에서 2025년 99.4억 유로로 29% 늘었고, 영업이익률은 18.0%에서 18.5%가 됐다(<a class="cite" href="#src-fy25">연간 실적 발표</a>). 2026년 1~3분기에는 매출이 38%, 영업이익이 68% 늘어 영업이익률이 13.1%에서 16.0%로 올랐다(<a class="cite" href="#src-q3">3분기 보고서</a>). 그런데도 연간 전망은 두 번 내려갔다. 연초 140억~145억 유로였던 매출 전망(<a class="cite" href="#src-fy25">연간 실적 발표</a>)은 6월의 F126 취소를 반영해 8월에 137억~142억 유로(<a class="cite" href="#src-h1">반기 실적 발표</a>), 11월에는 복서 지연과 포탄 인수 지연, 데스티누스 합작 차질로 약 132억 유로가 됐다(<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-call">3분기 콜</a>). 이익률 전망도 제품 구성 변화 때문에 약 19%에서 18.5%로 내려갔다(<a class="cite" href="#src-q3">3분기 보고서</a>). 낮아진 전망을 맞추는 일도 쉽지 않다. 4분기 한 분기에 매출 48억 유로와 영업이익 11억 유로가 필요하다(<a class="cite" href="#src-akt">aktiencheck</a>). 2025년 4분기 매출 38.8억 유로보다 24% 많은 규모다(<a class="cite" href="#src-fy25">연간 실적 발표</a>, 필자 계산).</p>
+      <p>연말 집중은 이 회사의 오래된 특징이다. 2025년 4분기 영업이익률은 27.0%로 앞선 세 분기 평균 13.1%의 두 배였다(<a class="cite" href="#src-fy25">연간 실적 발표</a>, <a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산). 고정비가 큰 공장에서 납품이 연말에 몰리기 때문으로 본다 [추정]. 그래서 인수 시험이 몇 주만 밀려도 한 해 실적이 흔들린다. 현금은 더 급하다. 1~3분기 영업잉여현금흐름은 마이너스 17.0억 유로였고, 2025년 말 3.7억 유로였던 순현금은 9월 말 29.0억 유로의 순금융부채로 바뀌었다(<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-ar25">2025년 사업보고서</a>). NVL 인수와 배당, 재고 증가가 겹쳤고, 유동 금융부채는 1.3억 유로에서 23.8억 유로로 불었다(<a class="cite" href="#src-q3">3분기 보고서</a>). 다만 순금융부채는 최근 12개월 EBITDA의 1.08배로 아직 감당할 만한 수준이고, 회사는 신디케이트 신용한도를 7.5억에서 15억 유로로 늘렸다(<a class="cite" href="#src-q3">3분기 보고서</a>).</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>매출과 영업이익률</h3><span class="dm">억 유로, % · 연간 실적 발표, 3분기 보고서, 자본시장 설명회, 필자 계산</span></div>
+      <div class="legend"><span><i style="background:var(--bar)"></i>매출(억 유로)</span><span><i style="background:var(--peri)"></i>2027년 필자 가정 [추측]</span><span><i style="background:var(--t2)"></i>영업이익률(%, 오른쪽 축)</span></div>
+      <div class="chart" id="combo"></div>
+      <p class="cap">2030년은 회사 목표 330억~370억 유로의 중간값이다(<a class="cite" href="#src-cmd">자본시장 설명회</a>). 2026년 전망에서 이 값에 닿으려면 4년 동안 매년 약 28%씩 커야 한다(필자 계산).</p>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>분기 영업이익률</h3><span class="dm">% · 분기·반기 실적 발표, 필자 계산</span></div>
+        <ul class="blist lg" id="qopm"></ul>
+        <p class="cap">2026년 4분기 22.9%는 연간 전망(매출 약 132억 유로, 이익률 약 18.5%)에서 1~3분기 실적을 빼서 구했다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>재무상태</h3><span class="dm">3분기 보고서, 2025년 사업보고서</span></div>
+        <ul class="adj" id="backlog"></ul>
+        <p class="cap">재고가 9개월 동안 20.7억 유로 늘었는데 고객 선수금은 10.3억 유로 느는 데 그쳤다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="orders">
+  <div class="in">
+    <div class="head"><span class="no">03</span><h2>수주잔고와 부문</h2><p>780억 유로 안에 무엇이 들어 있고, 그중 얼마가 언제 매출이 되는지 나눠 본다.</p></div>
+    <div class="prose">
+      <p>회사가 발표하는 잔고 780억 유로는 두 종류를 합친 숫자다. 확정 주문이 543억 유로, 앞으로 호출될 것으로 보는 프레임 계약이 237억 유로다(<a class="cite" href="#src-q3">3분기 보고서</a>). 1년 사이 확정 주문은 327억에서 543억 유로로 늘고 프레임 계약은 그대로여서, 확정 비중이 58%에서 70%로 높아졌다(<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-call">3분기 콜</a>). 잔고의 질은 좋아진 셈이다. 확정 주문만으로도 2026년 매출 전망의 4.1배다(필자 계산). 다만 신규 수주는 분기마다 크게 출렁인다. 2분기에는 루마니아 57억 유로 계약이 들어와 113억 유로였고(<a class="cite" href="#src-ro">루마니아 계약 발표</a>, <a class="cite" href="#src-h1">반기 실적 발표</a>, <a class="cite" href="#src-q1">1분기 실적 발표</a>, 필자 계산), 3분기는 29억 유로로 매출 31억 유로보다 적었다(<a class="cite" href="#src-q3">3분기 보고서</a>). 회사는 연말 잔고 1,000억 유로를 예상했지만 복서 계약 없이는 어렵다고 인정했다(<a class="cite" href="#src-call">3분기 콜</a>).</p>
+      <p>매출로 바뀌는 속도는 부문마다 다르다. 차량 부문은 잔고 287억 유로로 가장 크지만 1~3분기 매출은 39억 유로다(<a class="cite" href="#src-q3">3분기 보고서</a>). 루마니아 링스 298대는 2028~30년에 인도되고(<a class="cite" href="#src-ro">루마니아 계약 발표</a>), 복서도 본격 인도는 2028년부터다(<a class="cite" href="#src-call">3분기 콜</a>). 디지털 부문은 잔고 204억 유로에 매출 13억 유로로 전환이 가장 느리다(<a class="cite" href="#src-q3">3분기 보고서</a>). 무기·탄약은 만들어 놓고도 넘기지 못한 물량이 문제다. 포탄 약 8만 발이 아직 팔 수 없는 상태이고(<a class="cite" href="#src-cmd">자본시장 설명회</a>), 회사는 품질 결함이 아니라 새 공장의 로트마다 시험을 다시 받아야 하고 고객의 시험 시설이 부족하기 때문이라고 설명한다(<a class="cite" href="#src-call">3분기 콜</a>). 연간 포탄 생산 목표도 150만 발에서 100만~110만 발로 낮췄다(<a class="cite" href="#src-cmd">자본시장 설명회</a>). 대신 비싼 장거리탄의 비중을 늘리는 방향이다(<a class="cite" href="#src-cmd">자본시장 설명회</a>). 방공은 규모가 작지만 매출이 63% 늘고 이익률이 18.5%로 가장 빠르게 좋아졌다(<a class="cite" href="#src-q3">3분기 보고서</a>).</p>
+    </div>
+    <div class="grid g32">
+      <div class="panel">
+        <div class="ptop"><h3>확정 주문과 프레임 계약</h3><span class="dm">억 유로 · 2025년 사업보고서, 3분기 보고서</span></div>
+        <div class="legend"><span><i style="background:var(--peri)"></i>확정 주문</span><span><i style="background:var(--bar)"></i>프레임 계약</span></div>
+        <div class="chart" id="geo-rev"></div>
+        <p class="cap">2026년 9월 말 잔고는 F126 취소분 21.5억 유로를 뺀 값이다(<a class="cite" href="#src-q3">3분기 보고서</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>주요 계약의 상태</h3><span class="dm">2026년 12월 기준</span></div>
+        <ul class="adj" id="ustats"></ul>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>분기 신규 수주와 매출</h3><span class="dm">억 유로 · 분기·반기 실적 발표, 필자 계산</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>신규 수주(프레임 포함)</span><span><i style="background:var(--peri)"></i>매출</span></div>
+        <div class="chart" id="steam"></div>
+        <p class="cap">신규 수주는 회사가 '라인메탈 노미네이션'으로 부르는 값으로, 확정 주문에 새 프레임 계약 금액을 더한 것이다(<a class="cite" href="#src-h1">반기 실적 발표</a>).</p>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>부문별 잔고와 매출</h3><span class="dm">억 유로 · 9월 말, 1~3분기 · 3분기 보고서</span></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>수주잔고</span><span><i style="background:var(--peri)"></i>1~3분기 매출</span></div>
+        <div class="chart" id="plat"></div>
+        <p class="cap">함정 매출은 3월부터의 7개월분이다(<a class="cite" href="#src-h1r">반기 보고서</a>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="flow">
+  <div class="in">
+    <div class="head"><span class="no">04</span><h2>구매·판매 구조</h2><p>왼쪽은 1~3분기 비용에서 차지하는 비중, 오른쪽은 매출에서 차지하는 비중이다. 주황 번호는 리스크, 테두리 번호는 기회 지점이다. 번호를 가리키면 연결된 흐름만 남는다.</p></div>
+    <div class="prose">
+      <p>비용의 57%가 재료비, 26%가 인건비다. 1~3분기 재료비는 46.9억, 인건비는 21.1억, 기타 영업비용은 10.8억, 상각비는 3.7억 유로였다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산). 재료 가운데 가장 민감한 것은 화약과 희토류다. 포탄을 날려 보내는 추진제는 니트로셀룰로스로 만들고, 그 원료인 면 린터는 유럽이 70% 넘게 중국에 기댄다고 파퍼거 최고경영자가 2024년에 밝힌 바 있다(<a class="cite" href="#src-dm">Defence Matters</a>). 라인메탈은 이 고리를 직접 만드는 쪽으로 움직였다. 2025년 독일 니트로셀룰로스 업체 하게도른을 인수하기로 했고(<a class="cite" href="#src-dm">Defence Matters</a>), 아샤우 공장에 3.5억 유로를 들여 추진제 설비를 짓는다(<a class="cite" href="#src-q3">3분기 보고서</a>). 그 전까지는 튀르키예, 호주, 미국에서 화약을 들여온다(<a class="cite" href="#src-gw">Grosswald</a>).</p>
+      <p>판매 쪽에서는 1~3분기 매출의 41%가 독일, 40%가 독일 밖 유럽이었다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산). 합치면 81%가 유럽이다. 독일 비중은 1년 전보다 3%포인트 높아졌다(<a class="cite" href="#src-q3pr">3분기 실적 발표</a>). 부문별 지역 배분은 공개되지 않아 필자가 추정했다 [추정]. 이 흐름에서 충격이 가장 큰 지점은 독일 정부(R1)다. 고객이 한 곳이면 예산이 늘어도 취소와 재협상의 위험이 한꺼번에 온다. 포탄 인수 시험(R2)은 이익률이 가장 높은 부문의 출구를 막고, 현금 유출(R3)은 그 결과가 재무제표에 나타난 모습이다. 포병 수요가 드론으로 옮겨간다는 견해(R7)도 같은 부문에 걸린다. 기회는 복서 계약 서명(O1)과 유럽 역내 생산(O2), 방공 수요(O3), 미국 XM30(O4)에 있다. O1과 R1이 같은 고객에게서 나온다는 점이 이 회사의 특징이다.</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>리소스 플로우</h3><span class="dm">비용과 매출 모두 1~3분기 기준, 부문별 지역 배분은 [추정] · 3분기 보고서</span></div>
+      <div class="flow-legend">
+        <span><span class="sw" style="background:var(--bar)"></span>비용</span>
+        <span><span class="sw" style="background:var(--peri);opacity:.55"></span>매출</span>
+        <span style="display:inline-flex;align-items:center"><span class="mk r">R</span>리스크</span>
+        <span style="display:inline-flex;align-items:center"><span class="mk o">O</span>기회</span>
+      </div>
+      <div class="flow-scroll"><svg id="sankey" viewBox="0 0 1040 500" role="img" aria-label="라인메탈 비용과 매출 흐름 다이어그램"></svg></div>
+      <ul class="risk-list" id="risk-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="geo">
+  <div class="in">
+    <div class="head"><span class="no">05</span><h2>규제와 국제 정세</h2><p>독일의 예산과 가격 심사, EU의 역내 우선 조달, 중국의 수출통제, 우크라이나 휴전 협상. 네 가지가 라인메탈의 매출과 비용 어디에 닿는지 본다. 방향 표시는 필자의 판단이다.</p></div>
+    <div class="prose">
+      <p>독일의 국방 예산은 빠르게 늘고 있다. 2027년 정규 국방비는 2026년 약 827억 유로에서 1,097억 유로로 늘고, 특별기금 296억 유로가 더해져 1,390억 유로를 넘는다(<a class="cite" href="#src-en">Euronews</a>). 재정 계획상 정규 국방비는 2030년 1,837억 유로까지 올라간다(<a class="cite" href="#src-en">Euronews</a>). 그런데 예산이 늘수록 심사는 까다로워졌다. 국방부는 총비용이 100억 유로에서 180억 유로로 불어난 F126 호위함을 취소했고, 주계약자를 맡겠다는 라인메탈의 128억 유로 제안도 거절했다(<a class="cite" href="#src-gw">Grosswald</a>). 복서 계약에서는 상세한 가격 감사를 하며 원가 계산에 이의를 제기하고 있다(<a class="cite" href="#src-call">3분기 콜</a>). 2026년 조달 예산 가운데 약 140억 유로는 쓰지 못하고 남을 것으로 보도됐다(<a class="cite" href="#src-gw">Grosswald</a>). 돈이 부족해서 늦어지는 것이 아니라 계약 과정이 병목이라는 뜻이다. 2027년 재정적자가 GDP의 5.25%, 국방 예외를 빼도 약 4%로 예상되고 EU의 초과적자 절차 가능성도 거론되는 만큼(<a class="cite" href="#src-en">Euronews</a>), 가격 심사는 앞으로도 느슨해지기 어렵다고 본다 [추측].</p>
+      <p>EU 차원에서 라인메탈은 규칙의 안쪽에 있다. 1,500억 유로 규모의 SAFE 대출은 부품 원가의 65% 이상을 우크라이나를 포함한 역내에서 조달하도록 요구하고(<a class="cite" href="#src-newdaily">뉴데일리</a>), <a href="../" target="_top">이 역내 우선 원칙</a>은 유럽에 공장을 가진 기업의 가격 협상력을 높인다. 루마니아의 57억 유로 계약이 대표 사례다. SAFE 틀에서 체결됐고, 생산의 절반 이상을 루마니아 안에서 하기로 했다(<a class="cite" href="#src-ro">루마니아 계약 발표</a>). 대가도 있다. 현지 공장과 협력업체 200곳 이상을 새로 묶어야 하고(<a class="cite" href="#src-ro">루마니아 계약 발표</a>), 루마니아 국방부는 이미 별도의 방공포 개량 사업에서 첫 물량이 인수 시험을 통과하지 못해 늦어졌다며 870만 유로의 지체상금을 청구했다(<a class="cite" href="#src-eco">Economy.ac</a>). 중국은 반대쪽에서 압박한다. EU의 21차 대러 제재가 발효된 다음 날인 7월 24일, 중국 상무부는 라인메탈을 포함한 유럽 14개 기관을 수출통제 명단에 올려 희토류를 포함한 이중용도 품목의 수출을 금지했다(<a class="cite" href="#src-gw">Grosswald</a>, <a class="cite" href="#src-spg">S&amp;P Global</a>). 제3국을 거친 재수출도 막았다(<a class="cite" href="#src-gw">Grosswald</a>). 회사는 희토류 재고가 4~5년치라고 밝혔다(<a class="cite" href="#src-gw">Grosswald</a>). 단기 충격은 작지만, 유럽의 제재가 유럽 방산 기업의 원료비로 돌아오는 통로가 열렸다는 점은 중장기 비용 요인이다 [추측].</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>지역</th><th>정책·사건</th><th>닿는 곳</th><th>방향</th></tr></thead>
+      <tbody>
+        <tr><td>독일 예산</td><td>2027년 국방비 1,390억 유로 초과, 2030년 정규 예산 1,837억 유로 계획 (<a class="cite" href="#src-en">Euronews</a>)</td><td class="ph-cell">매출의 41%, 전 부문</td><td><span class="dir up">기회</span></td></tr>
+        <tr><td>독일 조달 심사</td><td>F126 취소, 복서 가격 감사, 포탄 로트별 인수 시험 (<a class="cite" href="#src-gw">Grosswald</a>, <a class="cite" href="#src-call">3분기 콜</a>)</td><td class="ph-cell">함정·차량·탄약의 매출 시점과 이익률</td><td><span class="dir down">리스크</span></td></tr>
+        <tr><td>EU SAFE</td><td>역내 부품 65% 조건, 루마니아 57억 유로 계약 (<a class="cite" href="#src-newdaily">뉴데일리</a>, <a class="cite" href="#src-ro">루마니아 계약 발표</a>)</td><td class="ph-cell">차량·방공·함정의 유럽 매출</td><td><span class="dir up">기회</span></td></tr>
+        <tr><td>중국</td><td>7월 24일 이중용도 품목 수출 금지 명단 등재 (<a class="cite" href="#src-gw">Grosswald</a>, <a class="cite" href="#src-spg">S&amp;P Global</a>)</td><td class="ph-cell">희토류와 게르마늄 등 금속. 화약 원료의 포함 여부는 [확인 필요]</td><td><span class="dir down">리스크</span></td></tr>
+        <tr><td>우크라이나</td><td>러시아가 일방 발표한 세 차례 단기 휴전, 메르츠 총리 "봄에 기회" (<a class="cite" href="#src-akt">aktiencheck</a>)</td><td class="ph-cell">긴급 탄약 수요, 주가 배수</td><td><span class="dir">양면</span></td></tr>
+        <tr><td>미국</td><td>XM30 결정 2027년, 탬파 호위함 조선소 구상은 해군 선정이 조건 (<a class="cite" href="#src-call">3분기 콜</a>, <a class="cite" href="#src-gc">gCaptain</a>)</td><td class="ph-cell">미주 매출(1~3분기 9%)</td><td><span class="dir up">기회</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="ripple">
+  <div class="in">
+    <div class="head"><span class="no">06</span><h2>2·3차 파급</h2><p>사건 하나가 몇 단계를 거쳐 라인메탈의 실적과 주가에 닿는지. 단계마다 가설이며, 확인된 수치와 출처를 함께 적었다.</p></div>
+    <div class="prose">
+      <p>경로 A는 복서 가격 감사다. 1차로 계약 서명이 2027년 1분기로 밀리면서 2026년에 잡으려던 매출 일부가 빠졌다(<a class="cite" href="#src-call">3분기 콜</a>). 2차로 30억 유로가 넘는 선급금이 올해 들어오지 않게 됐다(<a class="cite" href="#src-gw">Grosswald</a>). 회사가 계약 전에 부품을 미리 주문해 둔 탓에 돈은 먼저 나갔다(<a class="cite" href="#src-die">Defence Industry Europe</a>). 3차로 회사는 현금 전환율 전망을 40% 이상에서 0%를 조금 넘는 수준으로 낮췄다(<a class="cite" href="#src-q3">3분기 보고서</a>). NVL 인수와 재고 때문에 이미 23.8억 유로로 늘어 있던 단기차입을 이 선급금으로 줄일 기회도 뒤로 밀렸다 [추측]. 한 정부의 가격 심사가 회사의 자금 계획까지 흔든 셈이다. 필자는 여기서 한 걸음 더 나간 파급도 본다. 독일이 이번 감사로 가격을 깎는 데 성공하면 같은 방식이 다른 대형 사업으로 번지고, 유럽 방산 업종 전체의 이익률 기대가 낮아질 수 있다 [추측].</p>
+      <p>경로 B는 중국의 수출통제다. 1차로 이중용도 품목의 직접 수입과 제3국 우회가 막혔다(<a class="cite" href="#src-gw">Grosswald</a>). 2차로 이미 시작한 화약 자급 투자의 필요성이 커졌다 [추측]. 아샤우 공장은 명단 등재 이틀 전에 착공했고, 루마니아 공장은 짓고 있으며 불가리아는 계획 단계다(<a class="cite" href="#src-gw">Grosswald</a>). 3차로 원가와 설비투자는 늘지만, 공급망을 스스로 가진 회사와 그렇지 못한 회사의 차이가 벌어진다. 화약을 사서 쓰는 업체의 납기까지 라인메탈의 증산 속도에 묶일 수 있다 [추측]. 경로 C는 F126 취소다. 1차로 잔고 21.5억 유로가 사라졌고(<a class="cite" href="#src-q3">3분기 보고서</a>), 2차로 함정 부문의 2030년 매출 목표가 약 50억에서 35억~40억 유로로 내려갔다(<a class="cite" href="#src-cmd">자본시장 설명회</a>). 취소 뒤 회사는 미국 사업을 구체화했다. 12월 18일 탬파 항만과 호위함 조선소 양해각서를 맺었지만, 미 해군의 선정이 조건이다(<a class="cite" href="#src-gc">gCaptain</a>). 자국에서 잃은 사업을 동맹국의 조선 능력 부족으로 메우려는 시도로 읽힌다 [추측].</p>
+    </div>
+    <div class="chains">
+      <div class="chain"><span class="lab">경로 A</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">독일의 복서 가격 감사</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">서명이 2027년 1분기로</span><span class="s">2026년 매출 전망 약 132억 유로로 하향 (<a class="cite" href="#src-call">3분기 콜</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">선급금 이연</span><span class="s">30억 유로 초과분이 2026년에 미입금 (<a class="cite" href="#src-gw">Grosswald</a>)</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">단기차입 상환 지연, 이익률 기대 하락</span><span class="s">유동 금융부채 23.8억 유로는 대부분 그 전에 늘어난 것 (<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-h1r">반기 보고서</a>) [추측]</span></div>
+      </div>
+      <div class="chain"><span class="lab">경로 B</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">중국 수출통제 명단 등재, 7월 24일</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">이중용도 품목 수입 차단</span><span class="s">제3국 재수출 포함 (<a class="cite" href="#src-gw">Grosswald</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">화약 자급의 필요성 확대</span><span class="s">아샤우 3.5억 유로 투자는 등재 전에 착공 (<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-gw">Grosswald</a>) [추측]</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">공급망 보유 여부로 업계 격차</span><span class="s">외부 구매 업체의 납기 부담 [추측]</span></div>
+      </div>
+      <div class="chain"><span class="lab">경로 C</span>
+        <div class="step trig"><span class="o">사건 · 확인</span><span class="t">F126 호위함 취소, 6월</span></div>
+        <div class="step"><span class="o">1차</span><span class="t">잔고 21.5억 유로 소멸</span><span class="s">2026년 매출 전망 3억 유로 하향 (<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-h1">반기 실적 발표</a>)</span></div>
+        <div class="step"><span class="o">2차</span><span class="t">함정 2030년 목표 축소</span><span class="s">약 50억 → 35억~40억 유로 (<a class="cite" href="#src-cmd">자본시장 설명회</a>)</span></div>
+        <div class="step"><span class="o">3차</span><span class="t">미국 조선 시장 타진</span><span class="s">탬파 양해각서, 해군 선정 조건 (<a class="cite" href="#src-gc">gCaptain</a>) [추측]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="riskmap">
+  <div class="in">
+    <div class="head"><span class="no">07</span><h2>리스크·기회 지도</h2><p>04의 번호를 가능성과 충격 크기로 배치했다. 위치는 필자의 판단이다.</p></div>
+    <div class="prose">
+      <p>우상단에는 독일 정부의 가격 감사와 취소(R1), 그리고 복서 계약 서명(O1)이 함께 있다. 같은 사건의 양면이기 때문이다. 회사는 2027년 1분기 서명을 예상하지만(<a class="cite" href="#src-call">3분기 콜</a>), 라인메탈 몫이 처음 알려진 약 124억 유로(<a class="cite" href="#src-cal">Calibre Defence</a>)에서 얼마나 줄지, 이익률이 어떻게 정해질지가 관건이다. 포탄 인수 시험(R2)은 회사 설명대로 시점의 문제일 가능성이 높지만, 2027년 초에도 풀리지 않으면 이익률이 가장 높은 부문의 신뢰가 흔들린다. 현금 유출(R3)은 4분기 입금으로 상당 부분 되돌려질 수 있다. 회사는 연간 영업잉여현금흐름이 플러스가 될 것으로 보는데(<a class="cite" href="#src-q3">3분기 보고서</a>), 그러려면 4분기에만 17억 유로가 넘는 현금이 들어와야 한다(필자 계산). 수요 자체를 의심하는 견해(R7)도 있다. 번스타인은 전장의 중심이 포병에서 드론으로 옮겨간다며 목표가를 1,000유로에서 950유로로 낮췄고, BofA는 장갑차와 포병의 성장 둔화를 들어 1,300유로에서 900유로로 낮췄다(<a class="cite" href="#src-adhoc">ad-hoc-news</a>). 필자는 확정 주문이 있는 2027년 실적보다 2030년 목표와 배수에 더 큰 위험이라고 본다 [추측].</p>
+      <p>우크라이나 휴전(R6)은 실적보다 주가 배수에 먼저 닿을 것으로 본다 [추측]. 주가는 이미 심리에 민감하다. 12월 16일에는 차익 실현과 업종·증시 약세, 2030년 목표에 대한 의구심이 겹쳐 하루 5.2% 내렸다(<a class="cite" href="#src-akt">aktiencheck</a>). 필자는 독일과 동유럽의 재무장이 러시아 억지를 전제로 짜여 있어 휴전만으로 예산이 바로 줄지는 않지만, 포탄 재고를 채우는 수요는 예산보다 먼저 줄 수 있다고 본다 [추측]. 기회 쪽에서는 유럽 역내 생산(O2)과 방공(O3)이 이미 숫자로 확인됐고, 미국 XM30(O4)은 가능성은 낮지만 성공하면 실적에 미치는 영향이 큰 기회다. 최종 후보는 두 곳이고(<a class="cite" href="#src-d1">Defense One</a>) 결정은 2027년으로 예정돼 있다(<a class="cite" href="#src-call">3분기 콜</a>). 이 판단이 틀릴 수 있는 조건은 두 가지다. 복서 계약이 초기 금액 그대로 서명돼 선급금이 한꺼번에 들어오는 경우, 그리고 반대로 독일이 F126처럼 복서 물량 자체를 줄이는 경우다.</p>
+    </div>
+    <div class="panel cap-w">
+      <div class="ptop"><h3>가능성과 충격</h3><span class="dm">위치는 필자 판단</span></div>
+      <div class="chart" id="scatter"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="target">
+  <div class="in">
+    <div class="head"><span class="no">08</span><h2>목표 주가 산정</h2><p>목표 주가는 향후 12개월 안에 도달할 것으로 보는 가격이다. 유럽 방산주는 다음 해나 그다음 해 이익에 배수를 곱하거나 현금흐름을 할인해 평가한다. 필자는 다음 해 주당순이익에 목표 PER을 곱하는 방식을 기본으로 쓰고, EV/EBITDA와 2030년 목표를 거꾸로 할인하는 방식으로 비교한다. 두 값을 낸다. 12개월 목표 주가는 2027년 이익에 기반한 값이고, 시장 기대 반영 주가는 같은 배수에 2028년 이익 기대를 넣은 값이다. 유로 단위에서 반올림한다.</p></div>
+    <div class="prose">
+      <p>증권사 목표가는 11월 이후 빠르게 내려왔다. 도이체방크는 1,650유로에서 1,350유로로, JP모건은 1,150유로에서 930유로로 낮췄고, 베렌베르크는 900유로다(<a class="cite" href="#src-akt">aktiencheck</a>). 22명 평균은 1,151유로, 범위는 880~1,735유로다(<a class="cite" href="#src-akt">aktiencheck</a>). 산정 방식이 공개된 mwb는 자본비용 8.3%의 현금흐름할인으로 1,048유로를 냈다(<a class="cite" href="#src-mwb">mwb research</a>). 컨센서스는 2027년 매출 171억 유로, EPS 44.1유로다(<a class="cite" href="#src-ms">MarketScreener</a>). 필자는 2027년 매출을 165억 유로로 잡았다. 2026년 전망보다 25% 많고 컨센서스보다 4% 적다(필자 계산). 2026년에서 밀린 포탄과 복서 초기 매출이 들어오지만, 2026년에 납품과 계약 지연으로 전망을 두 번 낮춘 점을 감안했다 [추측]. 영업이익률은 2025년 실적과 2026년 전망에 나온 18.5%를 그대로 뒀다(<a class="cite" href="#src-fy25">연간 실적 발표</a>, <a class="cite" href="#src-q3">3분기 보고서</a>). 이익률이 낮은 차량과 함정의 비중이 커지는 힘과 밀린 포탄이 팔리는 힘이 상쇄된다고 본 가정이다 [추측]. 영업이익 30.5억 유로에서 인수 무형자산 상각 2.2억 유로와 순이자 1.7억 유로를 빼고, 세율 27%와 비지배지분 12%를 적용하면 지배주주 순이익은 17.1억 유로다(필자 계산). 상각은 3분기 5,500만 유로를 1년으로 늘린 값이고, 순이자는 3분기 속도(연 약 2.1억 유로)와 복서 선급금이 들어온 뒤의 감소를 절충한 값이다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산) [추측]. 세율은 1~3분기 27.1%를 따랐다(<a class="cite" href="#src-q3">3분기 보고서</a>). 비지배지분은 1~3분기에 약 15%였지만 이익이 4분기에 몰리면서 2025년 연간으로는 약 12%로 끝난 점을 근거로 삼았다(<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-ar25">2025년 사업보고서</a>, 필자 계산). 주식 수 4,678만주(<a class="cite" href="#src-h1r">반기 보고서</a>)로 나눈 2027년 EPS는 36.6유로다(필자 계산).</p>
+      <p>필자의 EPS는 컨센서스보다 17% 낮다(필자 계산). 매출을 4% 낮게 잡았고 이익률도 더 보수적이다. 컨센서스 EBIT는 매출의 18.8%인데(<a class="cite" href="#src-ms">MarketScreener</a>), 인수 상각을 반영한 뒤의 값이라면 회사 기준 이익률로는 약 20%에 해당한다(필자 계산) [추정]. 이 경우 차이의 약 70%가 영업이익에서 나온다. 나머지는 이자와 비지배지분, EPS 기준의 차이로 보인다 [추정]. 회사가 발표하는 조정 EPS는 상각을 비용에 넣지 않은 값이라 1~3분기 기준으로 보고 EPS보다 2.17유로 높다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산). 목표 PER은 24배다. 12개월 뒤에는 2027년 이익이 거의 확정된 과거 실적이 되므로, 연말 주가를 그해 이익으로 나눈 라인메탈 자신의 이력과 비교하는 것이 맞다. 그 이력은 2021~25년에 12.4~70.0배였고 다섯 해의 중앙값은 23.8배다(<a class="cite" href="#src-ms">MarketScreener</a>). 2024~25년의 38~70배에는 재무장 기대가 크게 들어 있어 평균 대신 중앙값을 썼다. 이 두 해를 빼면 중앙값은 17.2배로 낮아지고 목표 주가는 604유로가 되므로, 24배는 재무장 이전보다 높은 성장을 전제한 배수다(필자 계산). 그래도 현재 주가가 필자의 2026년 추정 EPS 약 28.9유로의 27.4배인 것보다는 낮아, 배수가 12개월 동안 약 12% 내려간다고 본 셈이다(필자 계산) [추측]. 조정은 세 가지다. 현금이 이익을 따라오지 못하는 점에 −3%, 매출 가정에 넣지 않은 독일의 물량 축소와 가격 인하 위험에 −3%, 유럽 안의 생산 거점이 가져올 추가 수주 가능성에 +2%를 넣었다 [추측]. 결과는 842유로로 현재가보다 6.4% 높고 컨센서스 평균보다 27% 낮다(필자 계산). 6.4%는 가정 하나만 어긋나도 사라지는 폭이다. 2027년 매출이 155억 유로에 그치면 784유로, PER이 20배면 702유로다(필자 계산). 같은 배수와 조정에 이익만 컨센서스의 2028년 EPS 증가율 36%로 늘린 49.8유로를 넣으면 시장 기대 반영 주가 1,148유로가 된다(<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산). 시장이 12개월 뒤에 2028년 이익까지 앞당겨 쳐 줄 때의 가격이며, 2028년 말의 값으로 보고 연 10%로 한 해 할인하면 약 1,044유로다(필자 계산).</p>
+    </div>
+    <div class="panel">
+      <div class="ptop"><h3>1단계 · 기본 산식 (2027년 실적 기반)</h3><span class="dm">입력값은 필자 가정 [추측]</span></div>
+      <div class="formula">
+        <div class="term"><span class="tl">2027년 지배주주 EPS</span><span class="tv">36.6<small>유로</small></span><span class="tn">매출 165억 × 18.5%에서 상각·이자·세금·비지배지분 차감</span></div>
+        <span class="op">×</span>
+        <div class="term"><span class="tl">목표 PER</span><span class="tv">24<small>배</small></span><span class="tn">2021~25년 연말 배수의 중앙값 23.8배</span></div>
+        <span class="op">=</span>
+        <div class="term res"><span class="tl">기준 목표가</span><span class="tv">878<small>유로</small></span><span class="tn">조정 전</span></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ptop"><h3>2단계 · 필자 조정</h3><span class="dm">기준 목표가 대비</span></div>
+        <div class="chart" id="bridge"></div>
+      </div>
+      <div class="panel">
+        <div class="ptop"><h3>조정 요소</h3><span class="dm">크기는 필자 판단</span></div>
+        <ul class="adj" id="adj"></ul>
+      </div>
+    </div>
+    <div class="eq">12개월 목표 주가 (2027년 실적 기반) = 36.6유로 × 24배 × (1 − 4%) = 842유로 (EPS는 반올림 표시, 필자 계산)</div>
+    <div class="eq" style="margin-top:8px">시장 기대 반영 주가 (2028년 실적 기대 포함) = 49.8유로 × 24배 × (1 − 4%) = 1,148유로 (EPS는 반올림 표시, 필자 계산)</div>
+    <details class="range">
+      <summary>조건에 따른 가능 범위</summary>
+      <p>검토 단계에서 바꿔 넣어 본 변수를 하나씩 바꾼 결과다(필자 계산).</p>
+      <ul class="adj" id="sens"><li class="hd"><span class="an">바꾼 변수</span><span class="ap">12개월 목표</span><span class="aw">시장 기대 반영</span></li><li class="tot"><span class="an">본문 가정<small>매출 165억, 이익률 18.5%, PER 24배, 조정 −4%</small></span><span class="ap">842유로</span><span class="aw">1,148유로</span></li><li class=""><span class="an">2027년 매출 171억 유로<small>컨센서스(<a class="cite" href="#src-ms">MarketScreener</a>)</small></span><span class="ap">879유로</span><span class="aw">1,197유로</span></li><li class=""><span class="an">2027년 매출 155억 유로<small>4분기 매출이 모자라고 복서 서명이 늦어질 때</small></span><span class="ap">784유로</span><span class="aw">1,068유로</span></li><li class=""><span class="an">영업이익률 19.0%<small>검토자 A</small></span><span class="ap">869유로</span><span class="aw">1,184유로</span></li><li class=""><span class="an">영업이익률 17.5%<small>가격 감사가 이익률을 누를 때</small></span><span class="ap">790유로</span><span class="aw">1,077유로</span></li><li class=""><span class="an">PER 17.2배<small>2024~25년을 뺀 2021~23년 중앙값</small></span><span class="ap">604유로</span><span class="aw">823유로</span></li><li class=""><span class="an">PER 20배<small></small></span><span class="ap">702유로</span><span class="aw">957유로</span></li><li class=""><span class="an">PER 28배<small></small></span><span class="ap">983유로</span><span class="aw">1,339유로</span></li><li class=""><span class="an">비지배지분 14.6%<small>1~3분기 실제 비중</small></span><span class="ap">818유로</span><span class="aw">1,114유로</span></li><li class=""><span class="an">조정 0%<small>지연을 매출 가정에만 담았다고 볼 때</small></span><span class="ap">878유로</span><span class="aw">1,196유로</span></li></ul>
+      <p>주식 수 4,678만주와 세율 27%는 그대로 두고 변수 하나씩만 바꿨다(필자 계산).</p>
+    </details>
+    <div class="panel">
+      <div class="ptop"><h3>3단계 · 다른 방식과 비교</h3><span class="dm">세로선은 현재 주가 791.5유로</span></div>
+      <ul class="adj cmp" id="cmp"></ul>
+      <p class="cap">EV/EBITDA 방식은 2027년 EBITDA(영업이익 30.5억 + 감가상각 약 3.7억 유로 [추정])에 자기 이력의 중앙값인 11배(<a class="cite" href="#src-ms">MarketScreener</a>)를 곱하고 9월 말 순금융부채 29.0억 유로와 비지배지분 장부가 8.3억 유로를 뺐다(<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산). 복서 선급금이 들어오면 순부채가 줄어 이 값은 올라가고, 비지배지분을 장부가가 아닌 이익 기준으로 빼면 내려간다. 2030년 역산은 회사 목표의 중간값(매출 350억 유로, 이익률 20%)과 그보다 낮은 경우(260억 유로, 18%)에 PER 15배를 적용한 2029년 말 가격을 연 10%로 2년 할인했다(필자 계산) [추측]. 두 값은 2027년 말 기준이다. 오늘로 한 해 더 할인하면 1,037유로와 678유로이고 현재 주가는 그 사이의 낮은 쪽에 있다(필자 계산). 이익률 19%로 거꾸로 풀면 시장은 2030년 매출을 약 285억 유로로 보고 있는 셈이어서(필자 계산), 회사 목표를 할인해서 믿고 있다는 뜻으로 읽는다 [추측].</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="take">
+  <div class="in">
+    <div class="head"><span class="no">09</span><h2>결론</h2></div>
+    <div class="prose">
+      <p>작성 시점에서 확실한 것은 라인메탈의 매출과 이익률이 함께 오르고 있고(<a class="cite" href="#src-q3">3분기 보고서</a>), 유럽의 예산이 앞으로 몇 년 더 늘어난다는 점이다(<a class="cite" href="#src-en">Euronews</a>). 불확실한 것은 그 예산이 이 회사의 매출과 현금이 되는 속도다. 2026년의 두 번의 하향은 F126 취소, 복서 가격 감사, 포탄 인수 시험처럼 주로 고객 쪽 절차에서 나왔다. 미사일 합작 차질과 새 공장의 시험 부담처럼 회사 쪽 요인도 있었다(<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-call">3분기 콜</a>). 상당 부분은 회사가 통제할 수 없는 요인이지만, 고객 한 곳에 너무 많이 걸려 있다는 증거이기도 하다. 필자는 2027년 매출 165억 유로와 영업이익률 18.5%, PER 24배, 조정 −4%를 적용해 12개월 목표 주가를 현재가보다 6.4% 높은 842유로로 제시한다(필자 계산). 2028년 이익 기대까지 넣은 시장 기대 반영 주가는 1,148유로다(<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산). 시장 분위기는 약세로 판단한다. 종가는 20일 평균(782유로)을 막 넘었을 뿐 60일 평균(878유로), 120일 평균(977유로), 200일 평균(1,109유로)을 모두 밑돈다(<a class="cite" href="#src-yf">Yahoo Finance</a>, 필자 계산). 향후 확인할 지표는 세 가지다. 3월 11일 연간 실적에서 영업잉여현금흐름이 플러스로 돌아섰는지, 복서 계약이 1분기에 어떤 금액으로 서명되는지, 인수 시험을 기다리던 포탄이 상반기 매출로 잡히는지다.</p>
+      <p>2025년의 시장은 예산을 곧 매출로 읽었고, 2026년 말의 시장은 잔고가 제때 매출이 될지 의심한다. 필자는 앞의 기대도 지금의 의심도 다소 지나치다고 본다 [추측]. 확정 주문 543억 유로는 실제이고(<a class="cite" href="#src-q3">3분기 보고서</a>), 유럽 안에서 이만한 규모로 포탄과 장갑차를 함께 만들 수 있는 회사는 많지 않다. 다만 방산에서 가격을 정하는 쪽은 결국 정부다. 재무장이 급할 때는 납기가 가격을 이겼지만, 예산이 커지고 적자가 쌓이면 정부는 가격을 다시 본다. 라인메탈의 2027년은 그 전환을 처음으로 겪는 해가 될 것이고, 이 회사에 매겨질 배수는 잔고의 크기보다 독일 정부와 맺는 계약의 조건에서 정해질 것이다 [추측].</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="deep-cta">
+  <div class="in">
+    <div class="cta">
+      <div><span class="k">심화 분석</span><h3>재무제표로 다시 보기</h3><p>이익이 68% 느는 동안 현금이 더 빠져나간 이유, 1년 안에 갚아야 할 빚 23.8억 유로, 인수 넉 달 만에 핵심 사업을 잃은 조선소의 영업권, 순이익의 약 15%를 가져가는 비지배지분까지 확인한다.</p></div>
+      <a class="btn dark" href="deep.html">심화 분석 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="src">
+  <div class="in">
+    <div class="head"><span class="no">10</span><h2>출처</h2></div>
+    <div class="ph"><span class="lab">주요 출처 · 확인하지 못한 내용은 [확인 필요], 필자의 추론은 [추측]. 자본시장 설명회 수치는 기계 전사본과 요약에서 옮겨 원문 자료와 다를 수 있다. 로고는 공식 CI 대신 회사 이름을 글자로 그렸다.</span><ul class="srcs">
+      <li id="src-yf"><b>Yahoo Finance</b>: <a href="https://finance.yahoo.com/quote/RHM.DE/history/">RHM.DE 일별 종가 (2025-12-16~2026-12-15)</a></li>
+      <li id="src-boerse"><b>boerse.de</b>: <a href="https://www.boerse.de/historische-kurse/Rheinmetall-Aktie/DE0007030009">Xetra 일별 종가 (2026-11-23~12-18)</a></li>
+      <li id="src-adhoc"><b>ad-hoc-news</b>: <a href="https://www.ad-hoc-news.de/boerse/news/vorboerse/rheinmetall-aktie-bei-794-00-euro-0-32-prozent-hoeher/70694364">12월 21일 Xetra 종가 791.50유로 (12-22)</a>, <a href="https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/rheinmetall-s-2030-reset-draws-a-wave-of-target-cuts-with-a-eur-738-million-romanian-order-as-the/70578764">RBC·JP모건·DZ·UBS 목표가 하향 (12-02)</a>, <a href="https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/rheinmetall-slips-as-brokers-reprice-the-artillery-to-drone-shift/70544456">번스타인·BofA·골드만 목표가 (11-20)</a>, <a href="https://ad-hoc-news.de/boerse/news/corporate-news/rheinmetall-stock-bundeswehr-places-artillery-order-above-eur-1-billion/70689435">독일군 포탄 10억 유로 초과 주문 (12-17)</a></li>
+      <li id="src-gbf"><b>Global Banking</b>: <a href="https://www.globalbankingandfinance.com/rheinmetall-shares-sink-berlin-axes-warship-deal-shifting/">F126 취소로 주가 급락, 로이터 재전송 (06-24)</a></li>
+      <li id="src-sole"><b>Il Sole 24 Ore</b>: <a href="https://en.ilsole24ore.com/art/in-frankfurt-rheinmetall-continues-to-fall-the-jp-morgan-axe-AIiOKRxC">JP모건 중립 하향, 2,130→1,500유로 (05-08)</a></li>
+      <li id="src-mwb"><b>mwb research</b>: <a href="https://downloads.research-hub.de/2026-11-05-Rheinmetall-Q3___u7ihznyh.pdf">3분기 리뷰: 보유, 목표가 1,050유로, DCF (11-05)</a></li>
+      <li id="src-akt"><b>aktiencheck</b>: <a href="https://aktiencheck.de/artikel/rheinmetall-aktie-prognose-smart155-kursziele-880-bis-1735-euro-18-dezember-2026">증권사 9곳 목표가와 22명 평균 1,151유로 (12-18)</a>, <a href="https://aktiencheck.de/en/artikel/rheinmetall-aktie-prognose-2027-22-12-2026">4분기에 필요한 매출 48억 유로, 2027년 컨센서스 (12-22)</a>, <a href="https://aktiencheck.de/artikel/warum-stuerzt-rheinmetall-aktie-heute-ab-vier-gruende-16-dezember-2026">12월 16일 급락 이유 네 가지</a>, <a href="https://aktiencheck.de/en/artikel/weihnachtswaffenruhe-ukraine-drei-feuerpausen-null-frieden-was-das-fuer">성탄절 휴전 일정과 방산주 (12-22)</a>, <a href="https://aktiencheck.de/en/artikel/ukraine-frieden-merz-sieht-eine-chance-im-fruehjahr-was-heisst-das-fuer-die">메르츠 총리 "봄에 평화 기회" (12-22)</a></li>
+      <li id="src-fch"><b>finanzen.ch</b>: <a href="https://www.finanzen.ch/nachrichten/aktien/rheinmetall-aktie-kursbewegung-21-12-2026-1035061928">52주 최고·최저, 다음 실적일 2027-03-11 (12-21)</a></li>
+      <li id="src-ms"><b>MarketScreener</b>: <a href="https://www.marketscreener.com/quote/stock/RHEINMETALL-AG-436527/finances/">컨센서스 추정 2026~28 (12-19)</a>, <a href="https://www.marketscreener.com/quote/stock/RHEINMETALL-AG-436527/valuation/?iSubCodezb=120974301">연말 배수 2021~25</a></li>
+      <li id="src-q3"><b>3분기 보고서</b>: <a href="https://www.rheinmetall.com/Rheinmetall%20Group/Investor%20Relations/Ver%C3%B6ffentlichungen/2026/Q3/Rheinmetall-Quarterly-Statement-2026-Q3.pdf">2026년 3분기 보고서, 1~9월 (11-05)</a>, <a href="https://www.rheinmetall.com/Rheinmetall%20Group/Investor%20Relations/Ver%C3%B6ffentlichungen/2026/Q3/2026-11-05-Rheinmetall-Conference-Call-Q3-2026.pdf">3분기 컨퍼런스콜 자료</a></li>
+      <li id="src-wt"><b>WisdomTree</b>: <a href="https://www.wisdomtree.com/lu/insights/blog/european-defence-strong-fundamentals-behind-a-soft-market">유럽 방산 업종 PER 28.6배 (2026-05-18)</a></li>
+      <li id="src-fy25"><b>연간 실적 발표</b>: <a href="https://www.rheinmetall.com/en/media/news-watch/news/2026/03/2026-03-11-rheinmetall-presents-annual-report-for-2025">2025년 연간 실적 (2026-03-11)</a></li>
+      <li id="src-gw"><b>Grosswald</b>: <a href="https://www.grosswald.org/germany-cancels-f126-frigate-programme-eight-meko-a-200-deu-tkms/">F126 취소 이유와 비용 (06)</a>, <a href="https://www.grosswald.org/china-mofcom-export-control-list-rheinmetall-14-eu-entities-rare-earths-dual-use-21st-package/">중국 상무부 수출통제 명단 14곳 (07-24)</a>, <a href="https://www.grosswald.org/signal-no-199-rheinmetalls-shell-plan-from-1-5-million-a-year-to-about-one-million/">포탄 계획 150만→약 100만 발, 독일 예산 (11-27)</a></li>
+      <li id="src-call"><b>3분기 콜</b>: <a href="https://stockanalysis.com/quote/etr/RHM/transcripts/535888-q3-2026/">2026년 3분기 컨퍼런스콜 녹취 (11-05)</a></li>
+      <li id="src-cmd"><b>자본시장 설명회</b>: <a href="https://stockanalysis.com/quote/etr/RHM/transcripts/683576-cmd-2026/">2026 자본시장 설명회 녹취, 기계 전사본 (11-26~27)</a></li>
+      <li id="src-h1r"><b>반기 보고서</b>: <a href="https://www.rheinmetall.com/Rheinmetall%20Group/Investor%20Relations/Ver%C3%B6ffentlichungen/2026/Q2/Rheinmetall-Half-Yearly-Financial-Report-2026.pdf">2026년 반기 재무보고서</a></li>
+      <li id="src-cfo"><b>CFO 교체 발표</b>: <a href="https://www.rheinmetall.com/en/media/news-watch/news/2026/12/2026-12-21-change-in-the-role-of-cfo-at-rheinmetall">최고재무책임자 교체 (12-21)</a></li>
+      <li id="src-newdaily"><b>뉴데일리</b>: <a href="https://biz.newdaily.co.kr/site/data/html/2026/09/16/2026091600107.html">SAFE 역내 부품 65% 조건 (09-16)</a></li>
+      <li id="src-h1"><b>반기 실적 발표</b>: <a href="https://www.rheinmetall.com/Rheinmetall%20Group/Presse/News/Documents/2026/08/2026-08-06-Rheinmetall-News-Half-Yearly-Financial-Report-H1.pdf">2026년 상반기 실적 (08-06)</a></li>
+      <li id="src-ar25"><b>2025년 사업보고서</b>: <a href="https://www.rheinmetall.com/Rheinmetall%20Group/Investor%20Relations/Ver%C3%B6ffentlichungen/2026/GB/Rheinmetall-Annual-Report-2025.pdf">Annual Report 2025</a></li>
+      <li id="src-ro"><b>루마니아 계약 발표</b>: <a href="https://www.rheinmetall.com/en/media/news-watch/news/2026/06/2026-06-02-major-historic-contract-in-romania-worth-5-7-billion">루마니아 57억 유로 계약 (06-02)</a></li>
+      <li id="src-q1"><b>1분기 실적 발표</b>: <a href="https://www.rheinmetall.com/Rheinmetall%20Group/Presse/News/Documents/2026/05/2026-05-07-Rheinmetall-News-Quarterly-Statement-Q1.pdf">2026년 1분기 실적 (05-07)</a></li>
+      <li id="src-dm"><b>Defence Matters</b>: <a href="https://defencematters.eu/europes-gunpowder-bottleneck/">유럽의 화약 병목: 중국산 면 린터 의존</a></li>
+      <li id="src-q3pr"><b>3분기 실적 발표</b>: <a href="https://www.rheinmetall.com/Rheinmetall%20Group/Presse/News/Documents/2026/11/2026-11-05-Rheinmetall-News-Quarterly-Statement-Q3.pdf">2026년 1~9월 실적 보도자료 (11-05)</a></li>
+      <li id="src-en"><b>Euronews</b>: <a href="https://www.euronews.com/2026/11/27/german-bundestag-approves-record-2027-budget-as-borrowing-hits-210bn">독일 2027년 예산 통과, 국방 1,390억 유로 (11-27)</a></li>
+      <li id="src-eco"><b>Economy.ac</b>: <a href="https://economy.ac/review/2026/11/202611300601">루마니아 지체상금 청구와 납기 (11-30)</a></li>
+      <li id="src-spg"><b>S&amp;P Global</b>: <a href="https://www.spglobal.com/energy/en/news-research/latest-news/metals/072426-china-bans-rare-earth-exports-to-14-european-companies">중국, 유럽 14개 기관에 희토류 등 이중용도 수출 금지 (07-24)</a></li>
+      <li id="src-gc"><b>gCaptain</b>: <a href="https://gcaptain.com/rheinmetall-eyes-tampa-frigate-shipyard-contingent-on-u-s-navy-selection/">탬파 호위함 조선소 구상, 해군 선정이 조건 (12-18)</a></li>
+      <li id="src-die"><b>Defence Industry Europe</b>: <a href="https://defence-industry.eu/rheinmetall-says-price-audit-could-delay-bundestag-approval-of-boxer-deal-until-early-2027/">가격 감사로 복서 승인 2027년 초로 지연 (11-07)</a></li>
+      <li id="src-cal"><b>Calibre Defence</b>: <a href="https://www.calibredefence.co.uk/arminius-boxer-contract-rheinmetall-knds/">아르미니우스 복서 계약 구조 (08-07)</a></li>
+      <li id="src-d1"><b>Defense One</b>: <a href="https://www.defenseone.com/business/2023/06/army-picks-two-finalists-replace-bradley/387946/">XM30 최종 후보 두 곳: 제너럴다이내믹스, 아메리칸 라인메탈 (2023-06)</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="in">쓰레기산의 왕 · 기업 분석 · 2026-12-22 기준 개인 견해</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=(v,d=1)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const won=v=>Math.round(v).toLocaleString('ko-KR');
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||'var(--t3)'};font-family:${o.f||'var(--mono)'};font-size:${o.s||11}px;font-weight:${o.w||400}" text-anchor="${o.a||'middle'}">${s}</text>`;
+
+/* figures */
+const kpis=[
+ {k:'매출, 2026년 1~3분기',v:'83.8',u:'억 유로',d:'+38% · 2026년 전망 약 132억 유로, 연초 140억~145억에서 두 번 하향 (<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-fy25">연간 실적 발표</a>)'},
+ {k:'영업이익, 2026년 1~3분기',v:'13.4',u:'억 유로',d:'영업이익률 16.0%, 1년 전 13.1% · 연간 전망 약 18.5% (<a class="cite" href="#src-q3">3분기 보고서</a>)'},
+ {k:'수주잔고, 2026년 9월 말',v:'780',u:'억 유로',d:'+38% · 확정 주문 543억, 프레임 계약 237억. 2026년 매출 전망의 5.9배 (<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산)'},
+ {k:'영업잉여현금흐름, 1~3분기',v:'−17.0',u:'억 유로',d:'계속사업 기준, 1년 전 −8.0억 · 9월 말 순금융부채 29.0억 (<a class="cite" href="#src-q3">3분기 보고서</a>)'}];
+$('judge').innerHTML=`
+ <div class="fig"><span class="k">현재 주가</span><span class="v">791.5<small>유로</small></span><span class="d"><span class="up">+1.9%</span> vs 12-18 종가 · 종가 기준 11월 20일 저점 693.4유로 대비 +14.1%, 1월 19일 고점 1,920유로 대비 −58.8% (<a class="cite" href="#src-adhoc">ad-hoc-news</a>, <a class="cite" href="#src-yf">Yahoo Finance</a>, 필자 계산)</span></div>
+ <div class="fig tgt2"><div class="pair"><div><span class="k">12개월 목표 주가 · 2027년 실적 기반</span><span class="v">842<small>유로</small></span><span class="d"><span class="up">+6.4%</span> vs 현재 주가 (필자 추정)</span></div><div><span class="k">시장 기대 반영 주가 · 2028년 실적 기대 포함</span><span class="v">1,148<small>유로</small></span><span class="d"><span class="up">+45.0%</span> · 컨센서스 평균 1,151유로 (<a class="cite" href="#src-akt">aktiencheck</a>)</span></div></div><details class="rv"><summary>조건에 따른 가능 범위<span class="rg"><b>12개월</b>842~888유로</span><span class="rg"><b>시장 기대</b>1,148~1,209유로</span></summary><ul><li class="hd"><span>조건</span><span>12개월 목표</span><span>시장 기대 반영</span></li><li><span>필자 (검토자 C의 입력 반영)<small>인수 상각 2.2억, 순이자 1.7억 유로: 3분기 속도와 복서 선급금 유입을 함께 본 값</small></span><span>842유로</span><span>1,148유로</span></li><li><span>초안 필자안<small>인수 상각 2.0억, 순이자 1.3억 유로</small></span><span>861유로</span><span>1,174유로</span></li><li><span>검토자 A (사실·출처)<small>2027년 영업이익률 19.0%: 밀린 포탄은 이익률이 가장 높은 부문의 물량. 상각·이자는 초안과 같음</small></span><span>888유로</span><span>1,209유로</span></li><li><span>검토자 B (요청·규칙)<small>초안에 동의. 매출이 컨센서스보다 4% 낮고 이익률 개선을 미리 넣지 않음</small></span><span>861유로</span><span>1,174유로</span></li><li><span>검토자 C (반박)<small>상각과 이자를 3분기 속도에 맞춤 (본문에 채택)</small></span><span>842유로</span><span>1,148유로</span></li></ul><p>시장 기대 값은 각 산식에 2028년 EPS(2027년 × 60.12/44.12, 컨센서스 증가율)를 넣은 값이다(<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산).</p></details><a class="more" href="#target">산정 방식과 범위 보기</a></div>
+ <div class="fig"><span class="k">시장 분위기, 필자 판단</span><div class="senti" role="img" aria-label="약세"><span class="bull">강세</span><span class="neu">중립</span><span class="on bear">약세</span></div><span class="d">연초 대비 약 절반. 종가가 60·120·200일 평균 아래에 있고, 11월 이후 목표가 하향이 이어졌다 (<a class="cite" href="#src-yf">Yahoo Finance</a>, <a class="cite" href="#src-akt">aktiencheck</a>, 필자 계산)</span></div>`;
+const vals=[
+ {k:'PER',u:'배',v:27.0,lo:12.4,hi:70.0,min:0,max:75,rl:'2021~25년 말 12.4~70.0배, 중앙값 23.8배 (<a class="cite" href="#src-ms">MarketScreener</a>)',d:'최근 12개월 계속사업 EPS 29.34유로 · 컨센서스 2027년 EPS 기준 17.9배 (<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-fy25">연간 실적 발표</a>, <a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산)'},
+ {k:'P/B',u:'배',v:6.95,lo:1.49,hi:14.5,min:0,max:16,rl:'2021~25년 말 1.49~14.5배 (<a class="cite" href="#src-ms">MarketScreener</a>)',d:'9월 말 BPS 113.9유로, 지배주주 자본 53.3억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-h1r">반기 보고서</a>, 필자 계산)',dp:2},
+ {k:'EV/EBITDA',u:'배',v:14.9,lo:4.0,hi:32.6,min:0,max:35,rl:'2021~25년 말 4.0~32.6배 (<a class="cite" href="#src-ms">MarketScreener</a>)',d:'최근 12개월 EBITDA 약 26.9억 유로, 순금융부채 29.0억 유로 가산 (<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산)'}];
+$('val').innerHTML=vals.map(o=>{const pc=x=>((x-o.min)/(o.max-o.min)*100).toFixed(1)+'%';const hi=o.v>o.hi,lo=o.v<o.lo,low=(o.v-o.lo)/(o.hi-o.lo)<.1,top=(o.v-o.lo)/(o.hi-o.lo)>.85;
+ return `<div class="fig${hi||top?' warn':''}"><span class="k">${o.k}</span><span class="v">${o.v.toFixed(o.dp||1)}<small>${o.u}</small></span><span class="d">${o.d}</span>
+ <div class="rng" aria-hidden="true"><span class="b" style="left:${pc(o.lo)};width:calc(${pc(o.hi)} - ${pc(o.lo)})"></span><span class="m" style="left:${pc(o.v)}"></span></div>
+ <div class="rng-l"><span>${o.rl}</span></div>
+ <span class="flag${lo||low?' warn':''}">${hi?'자기 이력보다 높음':lo?'자기 이력 하단 아래':low?'자기 이력 바닥권':top?'자기 이력 상단':'자기 이력 범위 안'}</span></div>`;}).join('');
+$('kpis').innerHTML=kpis.map(o=>`<div class="fig"><span class="k">${o.k}</span><span class="v">${o.v}<small>${o.u}</small></span><span class="d">${o.d}</span></div>`).join('');
+
+/* price + target chart, day 0 = 2025-12-01 */
+(function(){
+const DAY=s=>Math.round((new Date(s+'T00:00:00Z')-Date.UTC(2025,11,1))/864e5);
+const daily=[["2025-12-16", 1502.0], ["2025-12-17", 1527.0], ["2025-12-18", 1550.0], ["2025-12-19", 1559.5], ["2025-12-22", 1545.0], ["2025-12-23", 1541.0], ["2025-12-29", 1526.0], ["2025-12-30", 1561.0], ["2026-01-02", 1602.0], ["2026-01-05", 1752.0], ["2026-01-06", 1740.5], ["2026-01-07", 1825.0], ["2026-01-08", 1851.0], ["2026-01-09", 1900.0], ["2026-01-12", 1890.0], ["2026-01-13", 1904.0], ["2026-01-14", 1899.0], ["2026-01-15", 1913.5], ["2026-01-16", 1902.0], ["2026-01-19", 1920.0], ["2026-01-20", 1909.0], ["2026-01-21", 1853.5], ["2026-01-22", 1790.5], ["2026-01-23", 1830.0], ["2026-01-26", 1791.0], ["2026-01-27", 1850.0], ["2026-01-28", 1845.0], ["2026-01-29", 1795.5], ["2026-01-30", 1781.5], ["2026-02-02", 1729.0], ["2026-02-03", 1760.5], ["2026-02-04", 1679.5], ["2026-02-05", 1571.0], ["2026-02-06", 1604.5], ["2026-02-09", 1649.0], ["2026-02-10", 1629.0], ["2026-02-11", 1592.0], ["2026-02-12", 1579.5], ["2026-02-13", 1609.0], ["2026-02-16", 1620.0], ["2026-02-17", 1611.5], ["2026-02-18", 1694.0], ["2026-02-19", 1743.5], ["2026-02-20", 1740.0], ["2026-02-23", 1701.5], ["2026-02-24", 1724.5], ["2026-02-25", 1682.0], ["2026-02-26", 1674.0], ["2026-02-27", 1663.5], ["2026-03-02", 1627.5], ["2026-03-03", 1580.0], ["2026-03-04", 1638.5], ["2026-03-05", 1547.0], ["2026-03-06", 1592.5], ["2026-03-09", 1625.0], ["2026-03-10", 1653.0], ["2026-03-11", 1520.5], ["2026-03-12", 1550.5], ["2026-03-13", 1592.5], ["2026-03-16", 1624.5], ["2026-03-17", 1635.0], ["2026-03-18", 1605.5], ["2026-03-19", 1550.0], ["2026-03-20", 1503.0], ["2026-03-23", 1483.0], ["2026-03-24", 1471.5], ["2026-03-25", 1486.5], ["2026-03-26", 1436.0], ["2026-03-27", 1379.5], ["2026-03-30", 1409.5], ["2026-03-31", 1444.5], ["2026-04-01", 1581.5], ["2026-04-02", 1570.5], ["2026-04-07", 1531.0], ["2026-04-08", 1578.0], ["2026-04-09", 1550.2], ["2026-04-10", 1463.8], ["2026-04-13", 1495.4], ["2026-04-14", 1486.6], ["2026-04-15", 1515.2], ["2026-04-16", 1497.2], ["2026-04-17", 1495.2], ["2026-04-20", 1475.8], ["2026-04-21", 1431.0], ["2026-04-22", 1422.8], ["2026-04-23", 1407.0], ["2026-04-24", 1319.2], ["2026-04-27", 1345.8], ["2026-04-28", 1343.2], ["2026-04-29", 1338.0], ["2026-04-30", 1355.8], ["2026-05-04", 1388.2], ["2026-05-05", 1435.4], ["2026-05-06", 1441.6], ["2026-05-07", 1341.6], ["2026-05-08", 1218.4], ["2026-05-11", 1185.6], ["2026-05-12", 1162.0], ["2026-05-13", 1121.6], ["2026-05-14", 1143.2], ["2026-05-15", 1120.0], ["2026-05-18", 1172.0], ["2026-05-19", 1207.0], ["2026-05-20", 1233.6], ["2026-05-21", 1209.4], ["2026-05-22", 1227.2], ["2026-05-25", 1243.6], ["2026-05-26", 1237.2], ["2026-05-27", 1232.8], ["2026-05-28", 1284.0], ["2026-05-29", 1293.4], ["2026-06-01", 1207.0], ["2026-06-02", 1190.0], ["2026-06-03", 1200.4], ["2026-06-04", 1190.2], ["2026-06-05", 1209.8], ["2026-06-08", 1199.8], ["2026-06-09", 1207.2], ["2026-06-10", 1197.2], ["2026-06-11", 1220.0], ["2026-06-12", 1205.6], ["2026-06-15", 1150.2], ["2026-06-16", 1145.6], ["2026-06-17", 1170.2], ["2026-06-18", 1178.6], ["2026-06-19", 1202.6], ["2026-06-22", 1189.4], ["2026-06-23", 1166.6], ["2026-06-24", 949.0], ["2026-06-25", 949.0], ["2026-06-26", 946.6], ["2026-06-29", 970.9], ["2026-06-30", 990.5], ["2026-07-01", 1050.6], ["2026-07-02", 1115.0], ["2026-07-03", 1093.4], ["2026-07-06", 1130.0], ["2026-07-07", 1111.6], ["2026-07-08", 1058.8], ["2026-07-09", 1013.2], ["2026-07-10", 992.0], ["2026-07-13", 979.2], ["2026-07-14", 979.9], ["2026-07-15", 976.1], ["2026-07-16", 963.9], ["2026-07-17", 984.2], ["2026-07-20", 990.3], ["2026-07-21", 995.4], ["2026-07-22", 1007.8], ["2026-07-23", 1017.0], ["2026-07-24", 1037.6], ["2026-07-27", 1050.6], ["2026-07-28", 1086.8], ["2026-07-29", 1153.4], ["2026-07-30", 1139.6], ["2026-07-31", 1140.0], ["2026-08-03", 1175.0], ["2026-08-04", 1200.8], ["2026-08-05", 1200.6], ["2026-08-06", 1159.0], ["2026-08-07", 1146.4], ["2026-08-10", 1142.2], ["2026-08-11", 1142.2], ["2026-08-12", 1168.2], ["2026-08-13", 1164.6], ["2026-08-14", 1202.0], ["2026-08-17", 1214.0], ["2026-08-18", 1213.8], ["2026-08-19", 1178.8], ["2026-08-20", 1162.2], ["2026-08-21", 1155.4], ["2026-08-24", 1125.2], ["2026-08-25", 1118.2], ["2026-08-26", 1138.8], ["2026-08-27", 1173.2], ["2026-08-28", 1154.6], ["2026-08-31", 1110.8], ["2026-09-01", 1079.8], ["2026-09-02", 1090.4], ["2026-09-03", 1070.2], ["2026-09-04", 1034.0], ["2026-09-07", 1020.8], ["2026-09-08", 1051.8], ["2026-09-09", 1012.4], ["2026-09-10", 1016.4], ["2026-09-11", 990.6], ["2026-09-14", 996.7], ["2026-09-15", 1028.6], ["2026-09-16", 1013.0], ["2026-09-17", 1016.2], ["2026-09-18", 1011.8], ["2026-09-21", 1010.6], ["2026-09-22", 991.4], ["2026-09-23", 1025.0], ["2026-09-24", 990.0], ["2026-09-25", 982.4], ["2026-09-28", 966.3], ["2026-09-29", 960.4], ["2026-09-30", 956.4], ["2026-10-01", 945.8], ["2026-10-02", 956.9], ["2026-10-05", 980.2], ["2026-10-06", 953.0], ["2026-10-07", 926.2], ["2026-10-08", 934.9], ["2026-10-09", 939.1], ["2026-10-12", 962.2], ["2026-10-13", 953.4], ["2026-10-14", 983.3], ["2026-10-15", 1026.0], ["2026-10-16", 1090.2], ["2026-10-19", 1059.8], ["2026-10-20", 1054.0], ["2026-10-21", 1020.0], ["2026-10-22", 1015.0], ["2026-10-23", 1019.0], ["2026-10-26", 1034.2], ["2026-10-27", 1025.2], ["2026-10-28", 1012.0], ["2026-10-29", 1048.2], ["2026-10-30", 1037.6], ["2026-11-02", 1000.0], ["2026-11-03", 1004.8], ["2026-11-04", 1003.4], ["2026-11-05", 841.5], ["2026-11-06", 812.7], ["2026-11-09", 845.4], ["2026-11-10", 853.3], ["2026-11-11", 794.1], ["2026-11-12", 772.6], ["2026-11-13", 765.5], ["2026-11-16", 769.7], ["2026-11-17", 760.9], ["2026-11-18", 744.2], ["2026-11-19", 725.6], ["2026-11-20", 693.4], ["2026-11-23", 725.2], ["2026-11-24", 734.5], ["2026-11-25", 735.8], ["2026-11-26", 765.7], ["2026-11-27", 791.1], ["2026-11-30", 774.4], ["2026-12-01", 766.2], ["2026-12-02", 769.1], ["2026-12-03", 765.4], ["2026-12-04", 800.2], ["2026-12-07", 778.1], ["2026-12-08", 771.0], ["2026-12-09", 789.6], ["2026-12-10", 814.0], ["2026-12-11", 811.0], ["2026-12-14", 801.4], ["2026-12-15", 834.3], ["2026-12-16", 790.8], ["2026-12-17", 787.3], ["2026-12-18", 776.4], ["2026-12-21", 791.5]].map(([s,v])=>[DAY(s),v]);
+const cons=[['2026-05-08',1500,'JP모건 1,500',0,-9],['2026-11-05',1050,'mwb 1,050',1,-10],['2026-11-10',900,'베렌베르크 900',1,18],['2026-11-26',1300,'RBC 1,300',1,18],['2026-11-30',1350,'도이체방크 1,350',1,-9],['2026-11-30',930,'JP모건 930',0,-9],['2026-12-18',1735,'최고 1,735',1,-8],['2026-12-18',1151,'평균 1,151',0,-9]];
+const now=DAY('2026-12-22'),end=DAY('2027-12-22'),cur=791.5,tgt=842,mkt=1148,mlo=1148,mhi=1209;
+const ev=[['2026-03-11','4Q25','e',0],['2026-05-07','1Q26','e',0],['2026-08-06','2Q26','e',0],['2026-11-05','3Q26','e',0],
+ ['2026-06-24','F126 취소','p',1],['2026-07-24','중국 수출통제 명단','p',2],['2026-11-27','2030 목표 하향','p',1],
+ ['2027-03-11','4Q26','f',0],['2027-05-06','1Q27','f',0],['2027-08-05','2Q27','f',0],['2027-11-04','3Q27','f',0],['2027-03-31','복서 계약 [추정]','p',2]];
+const w=1100,h=400,P={l:64,r:120,t:20,b:84},t0=0,t1=DAY('2028-01-01'),ih=h-P.t-P.b,YM=2000,Y0=400;
+const x=t=>P.l+(t-t0)/(t1-t0)*(w-P.l-P.r),y=v=>P.t+(1-(v-Y0)/(YM-Y0))*ih;let s='';
+[400,800,1200,1600,2000].forEach(v=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(v)+4,v.toLocaleString('ko-KR')+'유로',{a:'end'});});
+for(let m=0;m<25;m+=2){const yr=2025+Math.floor((m+11)/12),mo=(m+11)%12;const t=DAY(`${yr}-${String(mo+1).padStart(2,'0')}-01`);s+=T(x(t),h-P.b+18,`${String(yr).slice(2)}.${String(mo+1).padStart(2,'0')}`);}
+s+=`<rect x="${x(now)}" y="${P.t}" width="${x(end)-x(now)}" height="${ih}" style="fill:var(--raised)" opacity=".6"/>`;
+s+=`<line x1="${x(now)}" x2="${x(now)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--t3)" stroke-dasharray="2 3"/>`+T(x(now)-6,P.t+14,'작성일 12-22',{a:'end',f:'var(--f)',s:12})+T(x(end)-6,P.t+14,'12개월 목표 기간',{a:'end',f:'var(--f)',s:12});
+const pl=a=>a.map(([t,v],i)=>`${i?'L':'M'}${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+s+=`<path d="${pl(daily)}" fill="none" style="stroke:var(--t1)" stroke-width="1.6"/>`;
+s+=T(x(DAY('2026-01-19')),y(1920)-10,'주가',{f:'var(--f)',s:12,c:'var(--t1)',w:500});
+cons.forEach(([s0,v,l,r,dy])=>{const t=DAY(s0);s+=`<circle cx="${x(t)}" cy="${y(v)}" r="4.5" style="fill:var(--card);stroke:var(--t2)" stroke-width="1.5"><title>${l} (${won(v)}유로)</title></circle>`+T(x(t)+(r?-8:8),y(v)+dy,l,{a:r?'end':'start',f:'var(--f)',s:12,c:'var(--t2)'});});
+const fut=ev.filter(e=>e[2]==='f').map(e=>DAY(e[0]));const lin=(v,t)=>cur+(v-cur)*(t-now)/(end-now);const path=[[now,cur],...fut.map(t=>[t,lin(tgt,t)]),[end,tgt]];const mpath=[[now,cur],...fut.map(t=>[t,lin(mkt,t)]),[end,mkt]];
+const rib=(lo,hi)=>{const ts=[now,...fut,end];return pl(ts.map(t=>[t,lin(hi,t)]))+' '+ts.slice().reverse().map(t=>`L${x(t).toFixed(1)},${y(lin(lo,t)).toFixed(1)}`).join(' ')+' Z';};
+s+=`<path d="${rib(mlo,mhi)}" style="fill:var(--peri)" opacity=".16"><title>조건에 따른 시장 기대 반영 가능 범위 ${won(mlo)}~${won(mhi)}유로</title></path>`;
+s+=`<line x1="${x(now)}" x2="${x(end)}" y1="${y(tgt)}" y2="${y(tgt)}" style="stroke:var(--peri)" stroke-width="2"/>`;
+s+=`<path d="${pl(path)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+path.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="3.5" style="fill:var(--peri)"/>`;});
+s+=`<circle cx="${x(now)}" cy="${y(cur)}" r="4" style="fill:var(--t1)"/>`;
+s+=`<path d="${pl(mpath)}" fill="none" style="stroke:var(--peri)" stroke-width="1.5" stroke-dasharray="2 3"><title>시장 기대 반영 주가 경로 ${won(mkt)}유로</title></path>`;
+mpath.slice(1,-1).forEach(([t,v])=>{s+=`<circle cx="${x(t)}" cy="${y(v)}" r="2.5" style="fill:var(--card);stroke:var(--peri)" stroke-width="1.2"><title>${won(v)}유로</title></circle>`;});
+s+=T(x(end)+8,y(mkt)-4,won(mkt),{a:'start',c:'var(--peri-ink)',w:400,s:13})+T(x(end)+8,y(mkt)+12,'시장 기대 반영',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(end)+8,y(tgt)+12,won(tgt),{a:'start',c:'var(--peri-ink)',w:500,s:13})+T(x(end)+8,y(tgt)+28,'12개월 목표',{a:'start',f:'var(--f)',s:11.5,c:'var(--peri-ink)'});
+s+=T(x(now)+8,y(cur)+20,fmt(cur,1),{a:'start',c:'var(--t1)',w:500});
+const by=h-P.b+38;s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${by-14}" y2="${by-14}" style="stroke:var(--hair)"/>`;
+ev.forEach(([d0,l,k,row])=>{const t=DAY(d0),xx=x(t),yy=by+row*16;const c=k==='p'?'var(--risk)':k==='f'?'var(--peri)':'var(--bar-2)';
+ s+=`<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${h-P.b}" style="stroke:${c}" stroke-width="1" opacity="${k==='p'?.45:.2}"/>`;
+ s+=`<rect x="${xx-4}" y="${by-18}" width="8" height="8" transform="rotate(45 ${xx} ${by-14})" style="fill:${c}"/>`+T(xx,yy+6,l,{f:'var(--f)',s:11.5,c:k==='p'?'var(--t1)':'var(--t2)',a:row?'start':'middle'});});
+$('pxchart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="라인메탈 주가와 목표 주가 추이, 2025년 12월부터 12개월 목표 기간까지">${s}</svg>`;const el=$('pxchart');requestAnimationFrame(()=>{el.scrollLeft=Math.max(0,x(now)/w*el.scrollWidth-el.clientWidth*.6);});})();
+
+/* revenue mix by division, 9M26 */
+const seg=[['차량',41.7,'39.0억'],['무기·탄약',29.0,'27.1억'],['디지털',14.2,'13.3억'],['방공',7.8,'7.3억'],['함정',7.3,'6.8억']];
+$('segments').innerHTML=seg.map(([n,v,m],i)=>`<li class="${i===0?'lead':''}"><span class="nm">${n}</span><span class="tr"><span style="width:${v/45*100}%"></span></span><span class="vl">${fmt(v)}%</span><span class="vl">${m}</span></li>`).join('');
+
+/* quarterly operating margin */
+const qo=[['1Q25',10.6,''],['2Q25',13.4,''],['3Q25',14.8,''],['4Q25',27.0,'연말 집중'],['1Q26',11.6,''],['2Q26',17.1,''],['3Q26',17.5,''],['4Q26E',22.9,'전망에서 역산',1]];
+$('qopm').innerHTML=qo.map(([y,v,n,lead])=>`<li class="${lead?'lead':''}"><span class="nm">${y}</span><span class="tr"><span style="width:${v/30*100}%"></span></span><span class="vl">${fmt(v)}%</span><span class="vl" style="font-family:var(--f);font-size:12px">${n}</span></li>`).join('');
+
+/* balance sheet */
+const bl=[['재고, 2026년 9월 말','2025년 말 47.2억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>)','67.9억 유로'],['고객 선수금(계약부채), 9월 말','2025년 말 56.4억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>)','66.7억 유로'],['유동 금융부채, 9월 말','2025년 말 1.3억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>)','23.8억 유로'],['현금, 9월 말','2025년 말 16.5억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>)','6.4억 유로'],['순금융부채, 9월 말','2025년 말은 순현금 3.7억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>, <a class="cite" href="#src-ar25">2025년 사업보고서</a>)','29.0억 유로']];
+$('backlog').innerHTML=bl.map(([n,d,v],i)=>`<li class="${i===4?'tot':''}"><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');
+
+/* contracts */
+const us=[['독일 · 아르미니우스 복서','라인메탈 몫 120억 유로 초과, 가격 감사로 서명 2027년 1분기 예상 (<a class="cite" href="#src-cmd">자본시장 설명회</a>, <a class="cite" href="#src-call">3분기 콜</a>)','서명 전'],['루마니아 · 링스·방공·함정','장갑차 298대 포함, 2028~30년 인도 (<a class="cite" href="#src-ro">루마니아 계약 발표</a>)','57억 유로'],['독일 · 푸마 200대','사업 전체 35억 유로 가운데 라인메탈 몫 (<a class="cite" href="#src-q3">3분기 보고서</a>)','20억 유로'],['독일 · 155mm 포탄','12월 17일 호출 주문, 2029년 말까지 인도 (<a class="cite" href="#src-adhoc">ad-hoc-news</a>)','10억 유로+'],['영국 · 육군 훈련 사업','(<a class="cite" href="#src-q3">3분기 보고서</a>)','약 10억 유로'],['독일 · F126 호위함','6월 취소, 잔고에서 차감 (<a class="cite" href="#src-q3">3분기 보고서</a>)','−21.5억 유로'],['미국 · XM30 보병전투차','시제차 8대 중 1대 인도, 2027년 결정 (<a class="cite" href="#src-call">3분기 콜</a>)','경쟁 중']];
+$('ustats').innerHTML=us.map(([n,d,v])=>`<li><span class="an">${n}<small>${d}</small></span><span class="ap"></span><span class="aw">${v}</span></li>`).join('');
+
+function frame(w,h,P,yMin,yMax,ticks,labels,yFmt,right){
+  const iw=w-P.l-P.r, ih=h-P.t-P.b, y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;let s='';
+  ticks.forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--hair)" stroke-width="1"/>`+T(P.l-8,y(t)+4,yFmt(t),{a:'end'});});
+  if(right)right.ticks.forEach(t=>{const yy=P.t+(1-(t-right.min)/(right.max-right.min))*ih;s+=T(w-P.r+8,yy+4,right.fmt(t),{a:'start'});});
+  const bw=iw/labels.length;labels.forEach((l,i)=>{s+=T(P.l+bw*i+bw/2,h-P.b+20,l);});
+  return {s,y,bw,iw,ih};}
+function gbars(id,L,series,yMax,ticks,label,w,h,lab){
+ const P={l:56,r:16,t:28,b:32};const F=frame(w,h,P,0,yMax,ticks,L,v=>v.toLocaleString('ko-KR'));let s=F.s;const n=series.length,bw=F.bw*(n>1?.3:.4);
+ L.forEach((l,i)=>{const x=P.l+F.bw*i+(F.bw-(bw*n+6*(n-1)))/2;
+  series.forEach(([vals,c,nm,ink],j)=>{const v=vals[i];const xx=x+j*(bw+6);
+   s+=`<rect x="${xx}" y="${F.y(v)}" width="${bw}" height="${Math.max(1,F.y(0)-F.y(v))}" rx="3" style="fill:${c}"><title>${l} ${nm} ${v.toLocaleString('ko-KR')}${lab}</title></rect>`;
+   s+=T(xx+bw/2,F.y(v)-6,Math.round(v).toLocaleString('ko-KR'),{c:ink?'var(--peri-ink)':'var(--t3)',w:ink?500:400,s:11});});});
+ $(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${s}</svg>`;}
+
+/* main chart: revenue + operating margin */
+(function(){const L=['2024','2025','2026 전망','2027 필자 가정','2030 회사 목표'],rev=[77,99,132,165,350],om=[18.0,18.5,18.5,18.5,20];
+ const w=1100,h=320,P={l:60,r:48,t:20,b:32};
+ const F=frame(w,h,P,0,400,[0,100,200,300,400],L,v=>v.toLocaleString('ko-KR'),{min:0,max:40,ticks:[0,10,20,30,40],fmt:v=>v+'%'});let s=F.s;const yr=v=>P.t+(1-v/40)*F.ih;
+ rev.forEach((v,i)=>{const x=P.l+F.bw*i+F.bw*.3,bw=F.bw*.4,last=i===3;s+=`<rect x="${x}" y="${F.y(v)}" width="${bw}" height="${F.y(0)-F.y(v)}" rx="4" style="fill:${last?'var(--peri)':'var(--bar)'}"><title>${L[i]} 매출 ${v.toLocaleString('ko-KR')}억 유로, 영업이익률 ${om[i]}%</title></rect>`;
+  s+=T(x+bw/2,last?F.y(v)+20:F.y(v)-8,v.toLocaleString('ko-KR'),{c:last?'#fff':'var(--t2)',w:last?500:400});});
+ const pts=om.map((v,i)=>[P.l+F.bw*i+F.bw/2,yr(v)]);
+ let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;}
+ s+=`<path d="${d}" fill="none" style="stroke:var(--t2)" stroke-width="1.75"/>`;
+ pts.forEach((q,i)=>{const last=i===3;s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${last?4:2.5}" style="fill:var(--t2)"><title>${L[i]} 영업이익률 ${om[i]}%</title></circle>`;
+  s+=T(q[0]+(last?30:22),q[1]-6,om[i]+'%',{c:last?'var(--t1)':'var(--t3)',w:last?500:400,a:'start'});});
+ $('combo').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="매출과 영업이익률, 2024년~2030년 목표">${s}</svg>`;})();
+
+/* backlog: firm vs frame */
+gbars('geo-rev',['2024년 말','2025년 9월','2025년 말','2026년 9월'],[[[307,327,408,543],'var(--peri)','확정 주문',1],[[162,240,229,237],'var(--bar)','프레임 계약']],600,[0,200,400,600],'확정 주문과 프레임 계약 잔고',640,280,'억 유로');
+
+/* nomination vs sales */
+gbars('steam',['1Q25','2Q25','3Q25','1Q26','2Q26','3Q26'],[[[107,20,33,49,113,29],'var(--bar)','신규 수주'],[[18,19,23,19,33,31],'var(--peri)','매출',1]],120,[0,40,80,120],'분기 신규 수주와 매출',640,280,'억 유로');
+
+/* backlog vs 9M sales by division */
+gbars('plat',['차량','무기·탄약','디지털','방공','함정'],[[[287,256,204,41,39],'var(--bar)','수주잔고'],[[39,27,13,7,7],'var(--peri)','1~3분기 매출',1]],300,[0,100,200,300],'부문별 수주잔고와 매출',640,280,'억 유로');
+
+/* target price: bridge, adjustments, comparison */
+(function(){const base=878,res=842;
+ const adj=[['현금 전환','1~3분기 영업잉여현금흐름 −17.0억 유로, 단기차입 23.8억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>) [추측]',-3],['독일 단일 고객','매출의 41%가 독일. 지연은 매출 가정에 넣었고 여기서는 물량 축소와 가격 인하 위험만 뺌 (<a class="cite" href="#src-q3">3분기 보고서</a>) [추측]',-3],['유럽 역내 생산 거점','이미 받은 계약이 아니라 EU 자금이 붙는 추가 수주 가능성 (<a class="cite" href="#src-ro">루마니아 계약 발표</a>) [추측]',2],['납품 지연','2027년 매출 165억 유로 가정에 반영',0],['중국 수출통제','회사 재고 4~5년치 주장. 별도 조정 없음 (<a class="cite" href="#src-gw">Grosswald</a>)',0]];
+ const sg=p=>p>0?'+':p<0?'−':'';
+ let rows=adj.map(([n,why,p])=>`<li><span class="an">${n}<small>${why}</small></span><span class="ap ${p>0?'up':p<0?'down':''}">${sg(p)}${Math.abs(p)}%</span><span class="aw">${sg(p)}${won(Math.abs(base*p/100))}</span></li>`).join('');
+ const tot=adj.reduce((a,x)=>a+x[2],0);
+ rows+=`<li class="tot"><span class="an">조정 합계</span><span class="ap ${tot>0?'up':tot<0?'down':''}">${tot?sg(tot):''}${Math.abs(tot)}%</span><span class="aw">${tot?sg(tot):''}${won(Math.abs(base*tot/100))}</span></li>`;
+ $('adj').innerHTML=rows;
+ const w=560,h=300,P={l:64,r:16,t:24,b:56},yMin=800,yMax=920,iw=w-P.l-P.r,ih=h-P.t-P.b,y=v=>P.t+(1-(v-yMin)/(yMax-yMin))*ih;
+ const cols=[['기준',base,'base'],...adj.map(([n,,p])=>[n,base*p/100,p>0?'pos':p<0?'neg':'zero']),['목표',res,'res']];
+ const bw=iw/cols.length;let s='',acc=0;
+ [800,840,880,920].forEach(t=>{s+=`<line x1="${P.l}" x2="${w-P.r}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--hair)"/>`+T(P.l-8,y(t)+4,t.toLocaleString('ko-KR'),{a:'end'});});
+ cols.forEach(([n,v,k],i)=>{const x=P.l+bw*i+bw*.2,ww=bw*.6;let y0,y1,c;
+  if(k==='base'||k==='res'){y0=y(yMin);y1=y(v);c=k==='res'?'var(--peri)':'var(--bar)';acc=k==='base'?v:acc;}
+  else{const a=acc,b=acc+v;y0=y(Math.min(a,b));y1=y(Math.max(a,b));c=v>0?'var(--bull)':v<0?'var(--bear)':'var(--bar-2)';
+   s+=`<line x1="${x-bw*.4}" x2="${x}" y1="${y(a)}" y2="${y(a)}" style="stroke:var(--bar-2)" stroke-dasharray="2 2"/>`;acc=b;}
+  s+=`<rect x="${x}" y="${y1}" width="${ww}" height="${Math.max(2,y0-y1)}" rx="3" style="fill:${c}"><title>${n} ${won(v)}유로</title></rect>`;
+  const lab=k==='base'||k==='res'?won(v):k==='zero'?'0':(v>0?'+':'−')+won(Math.abs(v));
+  s+=T(x+ww/2,y1-6,lab,{c:k==='res'?'var(--peri-ink)':'var(--t2)',w:k==='res'?500:400,s:10});
+  s+=`<text x="${x+ww/2}" y="${h-P.b+16}" text-anchor="end" transform="rotate(-30 ${x+ww/2} ${h-P.b+16})" style="fill:var(--t3);font-family:var(--f);font-size:11px;cursor:default"><title>${n}</title>${n.length>8?n.slice(0,8)+'…':n}</text>`;});
+ s+=T(P.l-8,12,'세로축 800유로부터',{a:'start',f:'var(--f)'});
+ $('bridge').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="기준 목표가에서 조정 후 목표가까지">${s}</svg>`;
+ const now=791.5,lo=600,hi=1800,pc=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+ const cmp=[['12개월 목표 · 2027년 실적 기반','2027년 EPS 36.6유로 × 24배, 조정 −4% (필자 계산)',842,true],['시장 기대 반영 · 2028년 실적 기대 포함','2028년 EPS 49.8유로 × 24배, 조정 −4% (<a class="cite" href="#src-ms">MarketScreener</a>, 필자 계산)',1148,true],['EV/EBITDA 11배','2027년 EBITDA 34.2억 유로, 9월 말 순금융부채·비지배지분 차감 (<a class="cite" href="#src-q3">3분기 보고서</a>, 필자 계산) [추정]',725],['2030년 목표를 이룰 때','매출 350억·이익률 20%, PER 15배를 연 10%로 2년 할인 (<a class="cite" href="#src-cmd">자본시장 설명회</a>, 필자 계산)',1141],['2030년 목표에 크게 못 미칠 때','매출 260억·이익률 18%, 나머지 같은 조건 (필자 계산) [추측]',746],['최고 목표가 (12-18)','22명 집계 (<a class="cite" href="#src-akt">aktiencheck</a>)',1735],['도이체방크 (11-30)','매수, 1,650→1,350유로 (<a class="cite" href="#src-akt">aktiencheck</a>)',1350],['컨센서스 22명 평균 (12-18)','매수 16, 보유 6 (<a class="cite" href="#src-akt">aktiencheck</a>)',1151],['mwb research (11-05)','보유, DCF 1,048유로 (<a class="cite" href="#src-mwb">mwb research</a>)',1050],['JP모건 (11-30)','중립, 1,150→930유로 (<a class="cite" href="#src-akt">aktiencheck</a>)',930],['최저 목표가 (12-18)','22명 집계 (<a class="cite" href="#src-akt">aktiencheck</a>)',880]];
+ $('cmp').innerHTML=cmp.map(([n,how,v,lead])=>{const up=((v/now-1)*100).toFixed(1),a=Math.min(v,now),b=Math.max(v,now);
+  return `<li class="${lead?'lead':''}"><span class="an">${n}<small>${how}</small></span><span class="tr"><span class="seg" style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)})"></span><span class="now" style="left:${pc(now)}"></span><span class="dot" style="left:${pc(v)}"></span></span><span class="aw">${won(v)}유로<small style="display:block;font-size:12px" class="${v>=now?'up':'down'}">${v>=now?'+':'−'}${Math.abs(up)}%</small></span></li>`;}).join('');
+})();
+
+/* sankey */
+const RISKS=[
+ {id:'R1',t:'r',n:'독일 가격 감사와 계약 취소',d:'복서 계약 서명이 2027년 1분기로 밀렸고, F126 취소로 잔고 21.5억 유로가 사라졌다 (<a class="cite" href="#src-call">3분기 콜</a>, <a class="cite" href="#src-q3">3분기 보고서</a>)',node:'de',p:0.7,i:0.8,ls:'l',dy:-10},
+ {id:'R2',t:'r',n:'포탄 인수 시험 병목',d:'포탄 약 8만 발이 인수 대기. 새 공장 로트의 시험이 길어졌다 (<a class="cite" href="#src-cmd">자본시장 설명회</a>, <a class="cite" href="#src-call">3분기 콜</a>)',node:'wa',p:0.62,i:0.6,ls:'l',dy:-14},
+ {id:'R3',t:'r',n:'현금 유출과 단기차입',d:'1~3분기 영업잉여현금흐름 −17.0억 유로, 유동 금융부채 23.8억 유로 (<a class="cite" href="#src-q3">3분기 보고서</a>)',node:'co',p:0.5,i:0.66,ls:'l',dy:-60},
+ {id:'R4',t:'r',n:'중국 수출통제 명단',d:'7월 24일 이중용도 품목 수출 금지 대상. 희토류 재고는 4~5년치라고 회사가 밝혔다 (<a class="cite" href="#src-gw">Grosswald</a>, <a class="cite" href="#src-spg">S&amp;P Global</a>)',node:'mat',p:0.35,i:0.48,ls:'l',dy:-30},
+ {id:'R5',t:'r',n:'함정 부문의 빈자리',d:'NVL을 15.15억 유로에 인수한 지 넉 달 만에 핵심 사업이 취소됐다 (<a class="cite" href="#src-h1r">반기 보고서</a>, <a class="cite" href="#src-gw">Grosswald</a>)',node:'nv',p:0.45,i:0.4,ls:'l',dy:0},
+ {id:'R6',t:'r',n:'우크라이나 휴전',d:'긴급 탄약 수요와 투자 심리. 메르츠 총리는 이르면 2027년 봄을 언급했다 (<a class="cite" href="#src-akt">aktiencheck</a>)',node:'oth',p:0.36,i:0.3,ls:'l',dy:0},
+ {id:'R7',t:'r',n:'드론의 포병 대체',d:'번스타인은 포병에서 드론으로의 이동, BofA는 장갑차·포병 성장 둔화를 들어 목표가를 낮췄다 (<a class="cite" href="#src-adhoc">ad-hoc-news</a>)',node:'wa',p:0.45,i:0.88,ls:'l',dy:18},
+ {id:'O1',t:'o',n:'복서 계약 서명',d:'라인메탈 몫 120억 유로 초과, 선급금 30억 유로 초과 (<a class="cite" href="#src-cmd">자본시장 설명회</a>, <a class="cite" href="#src-gw">Grosswald</a>)',node:'vs',p:0.72,i:0.68,ls:'r',dy:-26},
+ {id:'O2',t:'o',n:'유럽 역내 생산과 SAFE',d:'루마니아 57억 유로 계약의 절반 이상을 현지에서 생산 (<a class="cite" href="#src-ro">루마니아 계약 발표</a>)',node:'eu',p:0.66,i:0.5,ls:'r',dy:0},
+ {id:'O3',t:'o',n:'방공 수요',d:'1~3분기 매출 +63%, 영업이익률 18.5% (<a class="cite" href="#src-q3">3분기 보고서</a>)',node:'ad',p:0.74,i:0.36,ls:'r',dy:0},
+ {id:'O4',t:'o',n:'미국 XM30',d:'브래들리 후속 최종 후보 2곳 (<a class="cite" href="#src-d1">Defense One</a>). 약 450억 달러 규모로 거론되며 결정은 2027년 (<a class="cite" href="#src-call">3분기 콜</a>)',node:'am',p:0.25,i:0.73,ls:'r',dy:0}];
+(function(){
+ const svg=$('sankey');const S=3.4,GAP=12,TOP=52,H=100*S+5*GAP,NW=12;
+ const inputs=[{id:'mat',l:'재료비',sub:'강재·화약·전자부품·외주',v:57},{id:'lab',l:'인건비',sub:'계속사업 3만845명',v:26},{id:'etc',l:'기타 영업비용',sub:'시설·용역·연구 등',v:13},{id:'da',l:'상각비',sub:'설비·인수 무형자산',v:4}];
+ const types=[{id:'vs',l:'차량',v:42},{id:'wa',l:'무기·탄약',v:29},{id:'ds',l:'디지털',v:14},{id:'ad',l:'방공',v:8},{id:'nv',l:'함정',v:7}];
+ const regions=[{id:'de',l:'독일',v:41},{id:'eu',l:'독일 외 유럽',v:40},{id:'am',l:'미주',v:9},{id:'as',l:'아시아·중동',v:5},{id:'oth',l:'기타',v:5}];
+ const M={vs:{eu:17,de:19,am:4,as:1,oth:1},wa:{eu:12,de:10,am:2,as:3,oth:2},ds:{eu:5,de:7,am:2},ad:{eu:5,de:1,as:1,oth:1},nv:{eu:1,de:4,am:1,oth:1}};
+ function col(nodes,x){const tot=nodes.reduce((a,n)=>a+n.v*S,0)+GAP*(nodes.length-1);let y=TOP+(H-tot)/2;nodes.forEach(n=>{n.x=x;n.y=y;n.h=n.v*S;n.o=0;n.i=0;y+=n.h+GAP;});}
+ col(inputs,200);col(types,650);col(regions,880);
+ const co={id:'co',l:'라인메탈',x:420,y:TOP+(H-100*S)/2,h:100*S,o:0,i:0,v:100};
+ const ALL={};[...inputs,...types,...regions,co].forEach(n=>ALL[n.id]=n);
+ let bands='',nodes='',labels='',markers='';
+ function link(a,b,v,cls,c,op,wa){const h=v*S,x0=a.x+(wa||NW),x1=b.x,y0=a.y+a.o,y1=b.y+b.i,xm=(x0+x1)/2;a.o+=h;b.i+=h;
+  bands+=`<path class="band ${cls}" d="M${x0},${y0}C${xm},${y0} ${xm},${y1} ${x1},${y1}L${x1},${y1+h}C${xm},${y1+h} ${xm},${y0+h} ${x0},${y0+h}Z" style="fill:${c}" fill-opacity="${op}"><title>${a.l} → ${b.l} ${v}%</title></path>`;}
+ inputs.forEach(n=>link(n,co,n.v,'f-'+n.id,'var(--bar)',.7));
+ types.forEach(n=>link(co,n,n.v,'f-'+n.id,'var(--peri)',.45,20));
+ types.forEach(t=>regions.forEach(r=>{const v=(M[t.id]||{})[r.id];if(v)link(t,r,v,`f-${t.id} f-${r.id}`,'var(--peri)',.28);}));
+ inputs.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${n.h}" rx="2" style="fill:var(--bar-2)"/>`;
+  labels+=T(n.x-12,n.y+n.h/2-4,n.l,{a:'end',c:'var(--t1)',f:'var(--f)',s:13,w:500})+T(n.x-12,n.y+n.h/2+12,n.sub+' · '+n.v+'%',{a:'end',f:'var(--f)'});});
+ nodes+=`<rect x="${co.x}" y="${co.y}" width="20" height="${co.h}" rx="4" style="fill:var(--hull)"/>`;
+ labels+=T(co.x+10,co.y-12,'라인메탈',{c:'var(--t1)',f:'var(--f)',s:14,w:500});
+ types.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${Math.max(2,n.h)}" rx="2" style="fill:var(--peri)"/>`;
+  labels+=`<text x="${n.x+NW+8}" y="${n.y+n.h/2+4}" style="fill:var(--t1);font-family:var(--f);font-size:12px;font-weight:500;paint-order:stroke;stroke:var(--page);stroke-width:4px;stroke-linejoin:round">${n.l} <tspan style="font-family:var(--mono);font-weight:400;font-size:11px;fill:var(--t2)">${n.v}%</tspan></text>`;});
+ regions.forEach(n=>{nodes+=`<rect x="${n.x}" y="${n.y}" width="${NW}" height="${Math.max(2,n.h)}" rx="2" style="fill:var(--peri-ink)"/>`;
+  labels+=T(n.x+NW+12,n.y+n.h/2+4,n.l+' '+n.v+'%',{a:'start',c:'var(--t1)',f:'var(--f)',s:13,w:500});});
+ const hd=(x,s,a)=>T(x,24,s,{a:a||'middle',c:'var(--t3)',s:12,f:'var(--f)'});
+ labels+=hd(212,'비용 · 1~3분기 비중','end')+hd(430,'회사')+hd(656,'매출 · 부문')+hd(880,'지역 · 1~3분기 비중','start');
+ RISKS.forEach(r=>{const n=ALL[r.node];let y=n.y+n.h/2+(r.dy||0);const x=inputs.includes(n)?n.x+NW+16:n.x-16;const risk=r.t==='r';
+  markers+=`<g class="marker" tabindex="0" data-id="${r.id}" data-node="${r.node}" role="button" aria-label="${r.id} ${r.n}"><title>${r.id} ${r.n}: ${r.d.replace(/<[^>]+>/g,"")}</title><circle cx="${x}" cy="${y}" r="11" style="fill:${risk?'var(--risk)':'var(--card)'};stroke:${risk?'var(--page)':'var(--peri-ink)'}" stroke-width="${risk?2:1.5}"/>${T(x,y+4,r.id,{c:risk?'var(--risk-ink)':'var(--peri-ink)',s:9.5,w:500})}</g>`;});
+ svg.innerHTML=`<g>${bands}</g><g>${nodes}</g><g>${labels}</g><g>${markers}</g>`;
+ $('risk-list').innerHTML=RISKS.map(r=>`<li data-id="${r.id}" data-node="${r.node}" tabindex="0"><span class="mk ${r.t}">${r.id}</span><div>${r.n}<small>${r.d}</small></div></li>`).join('');
+ function hl(node,id,on){svg.classList.toggle('dim',on);svg.querySelectorAll('.band').forEach(b=>b.classList.toggle('hl',on&&(b.classList.contains('f-'+node)||node==='co')));
+  document.querySelectorAll('#risk-list li').forEach(li=>li.classList.toggle('on',on&&li.dataset.id===id));}
+ document.querySelectorAll('.marker,#risk-list li').forEach(el=>{const f=on=>()=>hl(el.dataset.node,el.dataset.id,on);
+  el.addEventListener('mouseenter',f(true));el.addEventListener('mouseleave',f(false));el.addEventListener('focus',f(true));el.addEventListener('blur',f(false));});
+})();
+
+/* scatter */
+(function(){const w=600,h=340,P={l:44,r:24,t:20,b:40},iw=w-P.l-P.r,ih=h-P.t-P.b,X=v=>P.l+v*iw,Y=v=>P.t+(1-v)*ih;let s='';
+ s+=`<rect x="${X(.5)}" y="${Y(1)}" width="${iw/2}" height="${ih/2}" style="fill:var(--raised)"/>`;
+ [0,.25,.5,.75,1].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${h-P.b}" style="stroke:var(--hair)"/><line x1="${P.l}" x2="${w-P.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(--hair)"/>`;});
+ s+=T(P.l+iw/2,h-12,'가능성 →',{f:'var(--f)',s:12})+`<text transform="translate(16 ${P.t+ih/2}) rotate(-90)" text-anchor="middle" style="fill:var(--t3);font-family:var(--f);font-size:12px">충격 →</text>`;
+ s+=T(X(.98),Y(.97)+12,'먼저 볼 것',{a:'end',f:'var(--f)',s:12,c:'var(--t2)'});
+ RISKS.forEach(r=>{const x=X(r.p),y=Y(r.i),risk=r.t==='r',left=r.ls==='l';
+  s+=`<circle cx="${x}" cy="${y}" r="12" style="fill:${risk?'var(--risk)':'var(--card)'};stroke:${risk?'var(--card)':'var(--peri-ink)'}" stroke-width="${risk?2:1.5}"><title>${r.id} ${r.n}</title></circle>`+T(x,y+4,r.id,{c:risk?'var(--risk-ink)':'var(--peri-ink)',s:10,w:500})+T(left?x-18:x+18,y+4,r.n,{a:left?'end':'start',c:'var(--t2)',f:'var(--f)',s:12});});
+ $('scatter').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="리스크와 기회의 가능성·충격 지도">${s}</svg>`;})();
+
+})();
+</script>
+</body>
+</html>
