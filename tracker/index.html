@@ -42,7 +42,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   };
   const all = () => Object.keys(DRAW).forEach(run);
   document.addEventListener('DOMContentLoaded', all);
-  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1798029482').then((r) => { if (!r.ok) throw 0; return r.json(); })
+  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1798066286').then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((j) => { SRC[k] = j; ST[k] = 'ok'; all(); }).catch(() => { ST[k] = 'error'; all(); }));
   let w = 0; addEventListener('resize', () => { clearTimeout(w); w = setTimeout(() => dash.draw('chart'), 150); });
 })();
