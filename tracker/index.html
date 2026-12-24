@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <title>목표가 추적판 · 덤프 리서치</title>
 <meta name="description" content="분석한 기업의 12개월 목표가와 시장 기대 반영 목표가를 매일 종가와 비교하는 추적판. 방향 일치, 목표 진행률, 일봉·월봉 차트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   };
   const all = () => Object.keys(DRAW).forEach(run);
   document.addEventListener('DOMContentLoaded', all);
-  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1798084521').then((r) => { if (!r.ok) throw 0; return r.json(); })
+  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1798084817').then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((j) => { SRC[k] = j; ST[k] = 'ok'; all(); }).catch(() => { ST[k] = 'error'; all(); }));
   let w = 0; addEventListener('resize', () => { clearTimeout(w); w = setTimeout(() => dash.draw('chart'), 150); });
 })();
