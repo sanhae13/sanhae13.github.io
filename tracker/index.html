@@ -42,7 +42,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   };
   const all = () => Object.keys(DRAW).forEach(run);
   document.addEventListener('DOMContentLoaded', all);
-  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1798498281').then((r) => { if (!r.ok) throw 0; return r.json(); })
+  ['prices', 'targets'].forEach((k) => fetch('data/' + k + '.json?v=1798512767').then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((j) => { SRC[k] = j; ST[k] = 'ok'; all(); }).catch(() => { ST[k] = 'error'; all(); }));
   let w = 0; addEventListener('resize', () => { clearTimeout(w); w = setTimeout(() => dash.draw('chart'), 150); });
 })();
@@ -86,8 +86,17 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   :root[data-theme="dark"] .tk-brand svg .pk { fill: #4C82F7; }
   .tk-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
   .tk-title { font-family: var(--tk-f); font-weight: 500; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
-  .tk-take { margin: 4px 0 0; font-size: 17px; line-height: 1.6; max-width: 68ch; }
-  .tk-take b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .tk-issues { margin: 8px 0 4px; padding: 14px 18px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); display: grid; gap: 8px; }
+  .tk-issues-h { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .tk-issues-h b { white-space: nowrap; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+  .tk-issues-h span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .tk-issues ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .tk-issues li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; line-height: 1.5; }
+  .tk-issues li .nm { font-weight: var(--cds-font-weight-medium); }
+  .tk-issues li .tag { font-size: var(--cds-font-size-caption); padding: 1px 8px; border-radius: 999px; background: var(--color-bg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tk-issues li .tag.tk-up { color: var(--tk-up); } .tk-issues li .tag.tk-down { color: var(--tk-down); }
+  .tk-issues li .tx { color: var(--color-fg-muted); }
+  .tk-issues .none { color: var(--color-fg-muted); }
   .tk-asof { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .tk-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
   .tk-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); min-width: 0; }
@@ -228,7 +237,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   <header class="tk-head" id="top">
     <span class="tk-eyebrow">분석한 기업 · 12개월 목표가 추적</span>
     <h1 class="tk-title">목표가 추적판</h1>
-    <p class="tk-take" data-draw="take">—</p>
+    <section class="tk-issues" data-draw="take" aria-label="주요 이슈">—</section>
     <span class="tk-asof">기준: <span data-draw="asof">—</span> 종가 · 매일 장 마감 후 갱신</span>
   </header>
 
@@ -325,8 +334,12 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
       const after = rows.filter((r) => r.date > t.basis_date);
       const maxHigh = after.length ? Math.max(...after.map((r) => r.high)) : null;
       const pct = (a, b) => Math.round((a / b - 1) * 1000) / 10;
-      const hitBase = maxHigh !== null && maxHigh >= t.target_base;
-      const hitMarket = maxHigh !== null && maxHigh >= t.target_market;
+      const touched = (rs, tg) => rs.some((r) => (tg >= t.basis_price ? r.high >= tg : r.low <= tg));
+      const before = after.filter((r) => r.date < last.date);
+      const hitBase = touched(after, t.target_base);
+      const hitMarket = touched(after, t.target_market);
+      const newHit = hitMarket && !touched(before, t.target_market) ? '시장 기대 목표 첫 도달' : hitBase && !touched(before, t.target_base) ? '12개월 목표 첫 도달' : null;
+      const notes = (Array.isArray(t.issues) ? t.issues : []).filter((x) => x && x.d === last.date).map((x) => x.text);
       const call = Math.sign(t.target_base - t.basis_price);
       const move = Math.sign(last.close - t.basis_price);
       const over = call > 0 ? last.close > t.target_base * 1.05 : call < 0 ? last.close < t.target_base * 0.95 : false;
@@ -334,6 +347,7 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
       return {
         code: t.code, name: t.name, date: last.date, close: last.close,
         chg_pct: prev ? pct(last.close, prev.close) : null,
+        new_hit: newHit, notes: notes,
         basis_date: t.basis_date, basis_price: t.basis_price,
         ret_pct: pct(last.close, t.basis_price),
         target_base: t.target_base, up_base: pct(t.target_base, last.close),
@@ -391,17 +405,27 @@ body{margin:0;background:light-dark(#f6f6f7,#121213);color:light-dark(#171717,#e
   dash.draw('take', (el) => {
     const s = dash.data('summary');
     if (s.status !== 'ok' || !s.data || !s.data.length) { el.textContent = s.status === 'error' ? '주가를 불러오지 못했습니다.' : '—'; return; }
-    const rows = [...s.data].sort((a, b) => b.up_base - a.up_base);
     el.replaceChildren();
-    rows.forEach((r, i) => {
-      const jo = ((c) => (c >= 0xAC00 && c <= 0xD7A3 ? ((c - 0xAC00) % 28 ? '은' : '는') : '은'))(r.name.charCodeAt(r.name.length - 1));
-      el.append(r.name + jo + ' 12개월 목표까지 ');
-      const b = document.createElement('b'); b.textContent = tkPct(r.up_base); window.tkMark(b, 'up_base', r.code);
-      el.append(b, '');
-      el.append(i < rows.length - 1 ? ', ' : ' 남았습니다. ');
+    const d = s.data.map((r) => r.date).sort().pop();
+    const h = document.createElement('div'); h.className = 'tk-issues-h';
+    const hb = document.createElement('b'); hb.textContent = '주요 이슈';
+    h.append(hb, tkSpan(d3.utcFormat('%-m월 %-d일')(d3.utcParse('%Y-%m-%d')(d)) + ' · ±5% 넘는 등락, 목표가 첫 도달, 주요 뉴스만', null));
+    el.append(h);
+    const items = [];
+    s.data.forEach((r) => {
+      const tags = [];
+      if (r.chg_pct != null && Math.abs(r.chg_pct) >= 5) tags.push([(r.chg_pct > 0 ? '급등 ' : '급락 ') + tkPct(r.chg_pct), tkCls(r.chg_pct)]);
+      if (r.new_hit) tags.push([r.new_hit, '']);
+      if (!tags.length && !(r.notes && r.notes.length)) return;
+      const li = document.createElement('li');
+      li.append(tkSpan(r.name, 'nm'));
+      tags.forEach(([t, c]) => li.append(tkSpan(t, 'tag' + (c ? ' ' + c : ''))));
+      (r.notes || []).forEach((n) => li.append(tkSpan(n, 'tx')));
+      if (r.date !== d) li.append(tkSpan('(' + r.date.slice(5).replace('-', '/') + ' 종가)', 'tx'));
+      items.push(li);
     });
-    const hits = rows.filter((r) => r.hit !== '미도달');
-    el.append(hits.length ? '기준일 이후 목표가에 닿은 종목: ' + hits.map((r) => r.name).join(', ') + '.' : '아직 목표가에 닿은 종목은 없습니다.');
+    if (items.length) { const ul = document.createElement('ul'); ul.append(...items); el.append(ul); }
+    else el.append(tkSpan('특별한 내용 없음', 'none'));
   });
 
   dash.draw('acc', (el) => {
