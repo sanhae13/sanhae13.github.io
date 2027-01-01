@@ -98,7 +98,7 @@
   /* ---------- 화면: 숨은 버튼, 로그인 창, 전환 막대 ---------- */
   var CSS = ':host{all:initial}*{box-sizing:border-box;font-family:"Inter","IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}' +
     '[hidden]{display:none!important}' +
-    '.h{position:absolute;top:0;right:0;width:16px;height:44px;opacity:0;border:0;padding:0;background:none;cursor:default;z-index:60}' +
+    '.h{position:absolute;top:0;right:0;width:16px;height:44px;opacity:0;border:0;padding:0;background:none;color:#8a8a90;cursor:pointer;z-index:60;transition:opacity .15s}.h:hover{opacity:.7}.h svg{display:block;width:14px;height:14px;margin:auto}@media(min-width:1280px){.h{width:32px}}' +
     '.p{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:61;display:flex;gap:2px;align-items:center;padding:4px;border-radius:10px;background:light-dark(#fff,#222225);border:1px solid light-dark(rgba(23,23,23,.14),rgba(237,237,237,.16))}' +
     '.p button{border:0;background:none;color:light-dark(#525252,#b4b4ba);font-size:13px;line-height:1;padding:9px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}' +
     '.p button:hover{background:light-dark(#f1f1f3,#2e2e32)}.p button[aria-pressed=true]{background:#6667AB;color:#fff}' +
@@ -122,7 +122,8 @@
     if (document.getElementById('dr-host')) return;
     var host = el('div', { id: 'dr-host' }), root = host.attachShadow({ mode: 'open' });
     root.appendChild(el('style', { text: CSS }));
-    root.appendChild(el('button', { class: 'h', tabindex: '-1', 'aria-hidden': 'true', type: 'button', onclick: function () { dialog(root); } }));
+    var hb = root.appendChild(el('button', { class: 'h', tabindex: '-1', 'aria-hidden': 'true', type: 'button', onclick: function () { dialog(root); } }));
+    hb.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>';
     if (ls('dr_in')) {
       var on = D.swapped;
       root.appendChild(el('div', { class: 'p', role: 'group', 'aria-label': '수정 중 글 보기' }, [
